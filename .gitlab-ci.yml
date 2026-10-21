@@ -1,5 +1,14 @@
 image: maven:3-eclipse-temurin-17
 
+variables:
+  MAVEN_OPTS: >-
+    - Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository
+    - Dhttp.proxyHost=$PROXY_HOST
+    - Dhttp.proxyPort=$PROXY_PORT
+    - Dhttps.proxyHost=$PROXY_HOST
+    - Dhttps.proxyPort=$PROXY_PORT
+    - Dhttp.nonProxyHosts=localhost|127.0.0.1|*.u-paris.fr
+
 stages:
   - build
   - quality

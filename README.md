@@ -132,6 +132,3 @@ Serveur GitLab : ...
 Projet académique — Licence libre MIT (voir fichier [LICENSE](./LICENSE)).
 
 ---
-
-PROXY_HOST : 194.254.199.96
-PROXY_PORT : 3128
