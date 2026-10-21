@@ -1,13 +1,7 @@
-image: maven:3-eclipse-temurin-17
+image: maven:3-eclipse-temurin-25
 
 variables:
-  MAVEN_OPTS: >-
-    - Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository
-    - Dhttp.proxyHost=$PROXY_HOST
-    - Dhttp.proxyPort=$PROXY_PORT
-    - Dhttps.proxyHost=$PROXY_HOST
-    - Dhttps.proxyPort=$PROXY_PORT
-    - Dhttp.nonProxyHosts=localhost|127.0.0.1|*.u-paris.fr
+  MAVEN_OPTS: "-Dmaven.repo.local=$CI_PROJECT_DIR/.m2/repository"
 
 stages:
   - build
@@ -17,6 +11,16 @@ stages:
 cache:
   paths:
     - .m2/repository
+
+before_script:
+  - |
+    if echo "$CI_RUNNER_TAGS" | grep -q "local"; then
+      echo "Runner avec tag 'local' détecté. Configuration sans proxy."
+    else
+      echo "Runner sans tag 'local'. Configuration avec proxy."
+      mkdir -p $HOME/.m2
+      echo "<settings><proxies><proxy><id>ci-proxy</id><active>true</active><protocol>http</protocol><host>$PROXY_HOST</host><port>$PROXY_PORT</port><nonProxyHosts>localhost|127.0.0.1|*.u-paris.fr</nonProxyHosts></proxy></proxies></settings>" > $HOME/.m2/settings.xml
+    fi
 
 compile:
   stage: build
