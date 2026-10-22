@@ -3,69 +3,136 @@ package com.hs.model;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.HashMap;
 
 import javax.imageio.ImageIO;
 
+/**
+ * Classe Level permettant de représenter un niveau.
+ * 
+ * @since 0.1
+ * 
+ * @version 0.1
+ */
 public class Level {
     
     // ==================== ATTRIBUTS ==================== //
 
-    private BufferedImage image;
-    private final int levelNumber;
-    private final HashMap<String, Integer> colors;
+    /** Image du niveau */private final BufferedImage image;
+    /** Numéro du niveau */private final int levelNumber;
+    /** Association d'un Pixel à sa présence*/private final HashMap<Pixel, Integer> pixels;
+    /** Liste des Box*/private final ArrayList<Box> box;
 
-    // ================== CONSTRUCTEUR ================== //
+    // ================== CONSTRUCTEURS ================== //
 
+    /**
+     * Constructeur d'un Level.
+     * 
+     * @param levelNumber Numéro du niveau
+     * 
+     * @since 0.1
+     */
     public Level(int levelNumber) {
         this.levelNumber = levelNumber;
         this.image = this.loadImage("level-" + this.levelNumber + ".png");
-        this.colors = new HashMap<>();
+        this.pixels = new HashMap<>();
+        this.box = new ArrayList<>();
 
         this.createHashMap();
+        this.createBox();
     }
 
     // ==================== ACCESSEURS =================== //
 
+    /**
+     * Getter de l"image.
+     * 
+     * @return L'image
+     * 
+     * @since 0.1
+     */
     public BufferedImage getLevelImage() {
         return this.image;
     }
 
+    /**
+     * Getter du numéro du niveau.
+     * 
+     * @return Le numéro du niveau
+     * 
+     * @since 0.1
+     */
     public int getLevelNumber() {
         return this.levelNumber;
     }
 
-    public HashMap<String, Integer> getColors() {
-        return this.colors;
+    /**
+     * Getter de l'association des Pixels à leur présence.
+     * 
+     * @return L'association
+     * 
+     * @since 0.1
+     */
+    public HashMap<Pixel, Integer> getPixels() {
+        return this.pixels;
+    }
+
+    /**
+     * Getter de la liste de Box.
+     * 
+     * @return La liste des Box
+     * 
+     * @since 0.1
+     */
+    public ArrayList<Box> getBox() {
+        return this.box;
     }
 
     // ==================== METHODES ===================== //
 
-    private String getPixelColor(int x, int y) {
-        int pixel = this.image.getRGB(x, y);
-
-        int red = (pixel >> 16) & 0xff;
-        int green = (pixel >> 8) & 0xff;
-        int blue = pixel & 0xff;
-
-        return red + " " + green + " " + blue;
-    }
-
+    /**
+     * Méthode pour créer l'association Pixel-présence.
+     * 
+     * @since 0.1
+     */
     private void createHashMap() {
         for (int i = 0; i < this.image.getWidth(); i++) {
             for (int j = 0; j < this.image.getHeight(); j++) {
-                String color = this.getPixelColor(i, j);
+                int rgb = this.image.getRGB(i, j);
 
-                Integer count = this.colors.get(color);
+                Pixel pixel = new Pixel(rgb);
+                Integer count = this.pixels.get(pixel);
                 if (count == null) {
-                    this.colors.put(color, 1);
+                    this.pixels.put(pixel, 1);
                 } else {
-                    this.colors.replace(color, count + 1);
+                    this.pixels.replace(pixel, count + 1);
                 }
             }
         }
     }
 
+    /**
+     * Méthode pour créer la liste des Box.
+     * 
+     * @since 0.1
+     */
+    private void createBox() {
+        for (HashMap.Entry<Pixel, Integer> entry : this.pixels.entrySet()) {
+            Integer i = entry.getValue();
+            while (i > 0) {
+                int n = Math.min(i, Box.MAX_REST);
+                this.box.add(new Box(entry.getKey(), n));
+                i -= n;
+            }
+        }
+    }
+
+    /**
+     * Méthode pour charger l'image.
+     * 
+     * @since 0.1
+     */
     private BufferedImage loadImage(String name) {
         try {
             URL url = this.getClass().getResource("/levels/" + name);
@@ -79,4 +146,6 @@ public class Level {
         }
         return null;
     }
+
+    // =============== METHODES REDEFINIES =============== //
 }

@@ -1,30 +1,90 @@
 package com.hs.view.panels;
 
+import java.awt.BorderLayout;
+
 import javax.swing.JComboBox;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
 import com.hs.view.GameView;
 
+/**
+ * Classe SettingsPanel permettant d'afficher le menu.
+ * 
+ * @since 0.1
+ * 
+ * @version 0.1
+ */
 public class SettingsPanel extends JPanel {
     
-    private GameView view;
+    // ==================== ATTRIBUTS ==================== //
 
-    private JComboBox<Integer> comboBox;
+    /** GameView principale */private GameView view;
 
+    /** Choix du niveau */private JComboBox<Integer> comboBox;
+
+    // ================== CONSTRUCTEURS ================== //
+
+    /**
+     * Constructeur de SettingsPanel.
+     * 
+     * @param view GameView principale
+     * 
+     * @since 0.1
+     */
     public SettingsPanel(GameView view) {
         this.view = view;
 
-        this.createComponents();
+        this.createComboBoxSection();
+
+        this.setupLayout();
     }
 
-    private void createComponents() {
-        this.comboBox = new JComboBox<>(new Integer[] { 1, 2, 3, 4 });
+    // ==================== ACCESSEURS =================== //
+
+    /**
+     * Getter de la GameView.
+     * 
+     * @return La GameView principale
+     * 
+     * @since 0.1
+     */
+    public GameView getView() {
+        return this.view;
+    }
+
+    // ==================== METHODES ===================== //
+
+    /**
+     * Méthode de création de la section du choix des niveaux.
+     * 
+     * @since 0.1
+     */
+    private void createComboBoxSection() {
+        this.comboBox = new JComboBox<>(new Integer[] { 1, 2, 3, 4, 5, 6 });
         this.comboBox.addActionListener(e -> this.eventChooseLevel());
-
-        this.add(this.comboBox);
     }
 
+    /**
+     * Méthode d'organisation des composants.
+     * 
+     * @since 0.1
+     */
+    private void setupLayout() {
+        this.setLayout(new BorderLayout());
+
+        this.add(this.comboBox, BorderLayout.NORTH);
+    }
+
+    // =============== METHODES REDEFINIES =============== //
+
+    // ==================== EVENEMENTS =================== //
+
+    /**
+     * Evenement du choix du niveau.
+     * 
+     * @since 0.1
+     */
     private void eventChooseLevel() {
         Integer selected = (Integer) this.comboBox.getSelectedItem();
         if (selected != null) {
