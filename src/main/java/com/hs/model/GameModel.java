@@ -1,5 +1,7 @@
 package com.hs.model;
 
+import java.util.ArrayList;
+
 import com.hs.view.GameView;
 
 /**
@@ -14,6 +16,9 @@ public final class GameModel {
     // ==================== ATTRIBUTS ==================== //
 
     /** GameView principale */public GameView view;
+    
+    /** Nombre de niveaux totaux */public static final int NUMBER_LEVELS = 6;
+    /** Liste des Levels */private final ArrayList<Level> levels;
 
     // ================== CONSTRUCTEURS ================== //
 
@@ -24,6 +29,9 @@ public final class GameModel {
      * @since 0.1
      */
     public GameModel() {
+        this.levels = new ArrayList<>(NUMBER_LEVELS);
+
+        this.createLevels();
     }
 
     // ==================== ACCESSEURS =================== //
@@ -39,7 +47,30 @@ public final class GameModel {
         this.view = view;
     }
 
+    /**
+     * Getter de la liste des Levels.
+     * 
+     * @return La liste des Levels
+     * 
+     * @since 0.1
+     */
+    public ArrayList<Level> getLevels() {
+        return this.levels;
+    }
+
     // ==================== METHODES ===================== //
+
+    /**
+     * Méthode pour créer les niveaux.
+     * 
+     * @since 0.1
+     */
+    private void createLevels() {
+        this.levels.add(null);
+        for (int i = 1; i <= NUMBER_LEVELS; i++) {
+            this.levels.add(new Level(i));
+        }
+    }
 
     // =============== METHODES REDEFINIES =============== //
 }

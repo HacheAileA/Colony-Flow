@@ -81,14 +81,18 @@ public class SettingsPanel extends JPanel {
     // ==================== EVENEMENTS =================== //
 
     /**
-     * Evenement du choix du niveau.
+     * Evenement lors du choix du niveau.
      * 
      * @since 0.1
      */
     private void eventChooseLevel() {
         Integer selected = (Integer) this.comboBox.getSelectedItem();
         if (selected != null) {
-            SwingUtilities.invokeLater(() -> this.view.setPanel(this.view.getLevelPanel(selected)));
+            SwingUtilities.invokeLater(() -> {
+                this.view.setLevelPanel(selected);
+                this.view.getLevelPanel().setupLayout();
+                this.view.setPanel(this.view.getLevelPanel());
+            });
         }
     }
 }

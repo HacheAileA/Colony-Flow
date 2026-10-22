@@ -27,10 +27,9 @@ public class LevelPanel extends JPanel {
 
     /** GameView principale */private GameView view;
 
-    /** Niveau en cours */private final Level level;
+    /** Niveau en cours */private Level level;
 
     /** Panel de l'image */private JPanel levelSection;
-    /** Panel du trou */private JPanel holeSection;
     /** Panel des Box */private JPanel boxSection;
 
     // ================== CONSTRUCTEURS ================== //
@@ -39,23 +38,27 @@ public class LevelPanel extends JPanel {
      * Constructeur de LevelPanel.
      * 
      * @param view GameView principale
-     * @param levelNumber Numéro du niveau
      * 
      * @since 0.1
      */
-    public LevelPanel(GameView view, int levelNumber) {
-        this.view = view;
+    public LevelPanel(GameView view) {
+        this(view, null);
+    }
 
-        this.level = new Level(levelNumber);
-        
+    /**
+     * Constructeur de LevelPanel.
+     * 
+     * @param view GameView principale
+     * @param level Niveau
+     * 
+     * @since 0.1
+     */
+    public LevelPanel(GameView view, Level level) {
+        this.view = view;
+        this.level = level;
+
         //System.out.println(this.level.getPixels());
         //System.out.println(this.level.getBox());
-
-        this.createLevelSection();
-        this.createHoleSection();
-        this.createBoxSection();
-
-        this.setupLayout();
     }
     
     // ==================== ACCESSEURS =================== //
@@ -82,6 +85,17 @@ public class LevelPanel extends JPanel {
         return this.level;
     }
 
+    /**
+     * Setter du Level.
+     * 
+     * @param level Nouveau Level
+     * 
+     * @since 0.1
+     */
+    public void setLevel(Level level) {
+        this.level = level;
+    }
+
     // ==================== METHODES ===================== //
 
     /**
@@ -96,15 +110,6 @@ public class LevelPanel extends JPanel {
         JLabel levelNumberLabel = new JLabel("Niveau " + (String.valueOf(this.level.getLevelNumber())));
 
         this.levelSection.add(levelNumberLabel);
-    }
-
-    /**
-     * Méthode de création de la section du trou.
-     * 
-     * @since 0.1
-     */
-    private void createHoleSection() {
-        this.holeSection = new JPanel();
     }
 
     /**
@@ -125,15 +130,17 @@ public class LevelPanel extends JPanel {
     }
 
     /**
-     * Méthode d'organisation des composants.
+     * Méthode de création et d'organisation des composants.
      * 
      * @since 0.1
      */
-    private void setupLayout() {
+    protected void setupLayout() {
         this.setLayout(new BorderLayout());
 
+        this.createLevelSection();
+        this.createBoxSection();
+
         this.add(this.levelSection, BorderLayout.NORTH);
-        this.add(this.holeSection, BorderLayout.CENTER);
         this.add(this.boxSection, BorderLayout.SOUTH);
     }
 

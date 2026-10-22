@@ -1,7 +1,5 @@
 package com.hs.view;
 
-import java.util.ArrayList;
-
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
@@ -9,6 +7,7 @@ import javax.swing.UIManager;
 
 import com.hs.controller.GameController;
 import com.hs.model.GameModel;
+import com.hs.model.Level;
 import com.hs.view.panels.LevelPanel;
 import com.hs.view.panels.SettingsPanel;
 
@@ -34,10 +33,8 @@ public final class GameView extends JFrame {
     /** GameModel principal */public final GameModel model;
     /** GameController principal */public GameController controller;
 
-    /** Nombre de niveaux totaux */private static final int NUMBER_LEVELS = 6;
-
     /** SettingsPanel */private SettingsPanel settingsPanel;
-    /** Liste des LevelPanel */private final ArrayList<LevelPanel> levels = new ArrayList<>(NUMBER_LEVELS);
+    /** LevelPanel */private LevelPanel levelPanel;
 
     // =================== CONSTRUCTEUR ================== //
 
@@ -51,6 +48,7 @@ public final class GameView extends JFrame {
      */
     public GameView(GameModel model) {
         this.model = model;
+        this.model.setView(this);
 
         try {
             UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
@@ -94,14 +92,23 @@ public final class GameView extends JFrame {
     /**
      * Getter du LevelPanel.
      * 
-     * @param number Le numéro du niveau
-     * 
      * @return Le LevelPanel
      * 
      * @since 0.1
      */
-    public LevelPanel getLevelPanel(Integer number) {
-        return this.levels.get(number);
+    public LevelPanel getLevelPanel() {
+        return this.levelPanel;
+    }
+
+    /**
+     * Setter du LevelPanel.
+     * 
+     * @param number Numéro du niveau
+     * 
+     * @since 0.1
+     */
+    public void setLevelPanel(Integer number) {
+        this.levelPanel.setLevel(new Level(number));
     }
 
     /**
@@ -123,14 +130,7 @@ public final class GameView extends JFrame {
      * @since 0.1
      */
     private void createPanels() {
-
-        // === LEVELS === //
-        this.levels.add(null);
-        for (int i = 1; i <= NUMBER_LEVELS; i++) {
-            this.levels.add(new LevelPanel(this, i));
-        }
-
-        // === SETTINGS === //
+        this.levelPanel = new LevelPanel(this);
         this.settingsPanel = new SettingsPanel(this);
     }
 
