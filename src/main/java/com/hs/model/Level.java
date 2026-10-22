@@ -131,6 +131,8 @@ public class Level {
     /**
      * Méthode pour charger l'image.
      * 
+     * @param name Nom du fichier
+     * 
      * @since 0.1
      */
     private BufferedImage loadImage(String name) {
