@@ -60,13 +60,12 @@ public final class GameView extends JFrame {
             this.setTitle("Colony Flow");
             this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
-            this.pack();
-            this.setSize(X_SCREEN_SIZE, Y_SCREEN_SIZE);
-            this.setResizable(false);
-            this.setLocation(X_POSITION, Y_POSITION);
-
             this.createPanels();
             this.setPanel(this.settingsPanel);
+
+            this.pack();
+            this.setResizable(false);
+            this.setLocationRelativeTo(null);
 
             this.setFocusable(true);
             this.setVisible(true);
@@ -143,6 +142,8 @@ public final class GameView extends JFrame {
      */
     public void setPanel(JPanel panel) {
         this.setContentPane(panel);
+        this.pack();
+        this.setLocationRelativeTo(null);
         this.refresh();
     }
 
