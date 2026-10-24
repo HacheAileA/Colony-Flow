@@ -69,7 +69,28 @@ public class SettingsPanel extends JPanel {
     }
 
     // ==================== METHODES ===================== //
+    /**
+     * Méthode de création des composants du menu.
+     * 
+     * @since 0.1
+     */
+    private void createComponents() {
+        this.titleLabel = new JLabel("COLONY FLOW", JLabel.CENTER);
+        this.titleLabel.setFont(new Font("Arial", Font.BOLD, 40));
 
+        this.playButton = new JButton("Jouer");
+        this.settingsButton = new JButton("Paramètres");
+        this.quitButton = new JButton("Quitter");
+
+        Dimension buttonSize = new Dimension(200, 40);
+        this.playButton.setPreferredSize(buttonSize);
+        this.settingsButton.setPreferredSize(buttonSize);
+        this.quitButton.setPreferredSize(buttonSize);
+
+        this.playButton.addActionListener(e -> this.eventPlay());
+        this.settingsButton.addActionListener(e -> this.eventSettings());
+        this.quitButton.addActionListener(e -> this.eventQuit());
+    }
    
     /**
      * Méthode de création de la section du choix des niveaux.
