@@ -152,5 +152,32 @@ public class SettingsPanel extends JPanel {
         }
     }
 
+     /**
+     * Evenement lors du clic sur le bouton Jouer (Choix du niveau).
+     * 
+     * @since 0.1
+     */
+    private void eventPlay() {
+        Integer[] levels = { 1, 2, 3, 4, 5, 6 };
+        Integer selected = (Integer) JOptionPane.showInputDialog(
+            this,
+            "Choisissez un niveau :",
+            "Sélection du niveau",
+            JOptionPane.QUESTION_MESSAGE,
+            null,
+            levels,
+            levels[0]
+        );
+
+        if (selected != null) {
+            SwingUtilities.invokeLater(() -> {
+                this.view.setLevelPanel(selected);
+                this.view.getLevelPanel().setupLayout();
+                this.view.setPanel(this.view.getLevelPanel());
+            });
+        }
+    }
+
+
     
 }
