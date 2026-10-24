@@ -31,6 +31,12 @@ public class SettingsPanel extends JPanel {
 
     /** Choix du niveau */private JComboBox<Integer> comboBox;
 
+    /** Titre du jeu */private JLabel titleLabel;
+
+    /** Bouton Jouer */private JButton playButton;
+    /** Bouton Paramètres */private JButton settingsButton;
+    /** Bouton Quitter */private JButton quitButton;
+
 
     // ================== CONSTRUCTEURS ================== //
 
