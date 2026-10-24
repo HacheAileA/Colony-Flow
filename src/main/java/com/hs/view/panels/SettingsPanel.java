@@ -1,7 +1,15 @@
 package com.hs.view.panels;
 
-import java.awt.BorderLayout;
 
+
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JComboBox;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
@@ -23,6 +31,7 @@ public class SettingsPanel extends JPanel {
 
     /** Choix du niveau */private JComboBox<Integer> comboBox;
 
+
     // ================== CONSTRUCTEURS ================== //
 
     /**
@@ -36,7 +45,7 @@ public class SettingsPanel extends JPanel {
         this.view = view;
 
         this.createComboBoxSection();
-
+        this.createComponents();
         this.setupLayout();
     }
 
@@ -55,6 +64,7 @@ public class SettingsPanel extends JPanel {
 
     // ==================== METHODES ===================== //
 
+   
     /**
      * Méthode de création de la section du choix des niveaux.
      * 
@@ -71,9 +81,7 @@ public class SettingsPanel extends JPanel {
      * @since 0.1
      */
     private void setupLayout() {
-        this.setLayout(new BorderLayout());
-
-        this.add(this.comboBox, BorderLayout.NORTH);
+        this.setLayout(new GridBagLayout());
     }
 
     // =============== METHODES REDEFINIES =============== //
@@ -95,4 +103,6 @@ public class SettingsPanel extends JPanel {
             });
         }
     }
+
+    
 }
