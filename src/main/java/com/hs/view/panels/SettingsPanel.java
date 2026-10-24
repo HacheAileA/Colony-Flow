@@ -188,4 +188,13 @@ public class SettingsPanel extends JPanel {
     }
 
     
+    /**
+     * Evenement lors du clic sur le bouton Quitter.
+     * 
+     * @since 0.1
+     */
+    private void eventQuit() {
+        System.exit(0);
+    }
+
 }
