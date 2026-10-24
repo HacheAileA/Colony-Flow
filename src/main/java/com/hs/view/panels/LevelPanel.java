@@ -137,6 +137,7 @@ public class LevelPanel extends JPanel {
     protected void setupLayout() {
         this.setLayout(new BorderLayout());
 
+        this.setPreferredSize(new java.awt.Dimension(800, 800));
         this.createLevelSection();
         this.createBoxSection();
 
@@ -158,7 +159,10 @@ public class LevelPanel extends JPanel {
         super.paintComponent(g);
         BufferedImage image = this.level.getLevelImage();
         if (image != null) {
-            g.drawImage(image, 300, 300, 500, 500, this);
+            int imgSize = 500;
+            int x = (this.getWidth() - imgSize) / 2;
+            int y = (this.getHeight() - imgSize) / 2;
+            g.drawImage(image, x, y, imgSize, imgSize, this);
         }
     }
 }
