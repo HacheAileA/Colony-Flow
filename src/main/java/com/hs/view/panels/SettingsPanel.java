@@ -109,7 +109,28 @@ public class SettingsPanel extends JPanel {
      */
     private void setupLayout() {
         this.setLayout(new GridBagLayout());
+        this.setPreferredSize(new Dimension(800, 800));
+
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.gridx = 0;
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        
+        gbc.gridy = 0;
+        gbc.insets = new Insets(0, 0, 60, 0);
+        this.add(this.titleLabel, gbc);
+
+        gbc.insets = new Insets(10, 0, 10, 0);
+        
+        gbc.gridy = 1;
+        this.add(this.playButton, gbc);
+
+        gbc.gridy = 2;
+        this.add(this.settingsButton, gbc);
+
+        gbc.gridy = 3;
+        this.add(this.quitButton, gbc);
     }
+
 
     // =============== METHODES REDEFINIES =============== //
 
