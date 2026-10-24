@@ -178,6 +178,14 @@ public class SettingsPanel extends JPanel {
         }
     }
 
+    /**
+     * Evenement lors du clic sur le bouton Paramètres.
+     * 
+     * @since 0.1
+     */
+    private void eventSettings() {
+        JOptionPane.showMessageDialog(this, "En cours de dev !");
+    }
 
     
 }
