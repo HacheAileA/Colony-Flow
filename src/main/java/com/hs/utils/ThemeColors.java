@@ -1,0 +1,29 @@
+package com.hs.utils;
+
+import java.awt.Color;
+
+/**
+ * Classe ThemeColors permettant de récupérer le thème de couleur.
+ * 
+ * @since 0.1
+ * 
+ * @version 0.1
+ */
+public abstract class ThemeColors {
+    
+    /**
+     * Méthode de récupération du thème de couleur.
+     * 
+     * @param color Couleur d'entrée
+     * 
+     * @since 0.1
+     */
+    public static boolean isLightColor(Color color) {
+        if (color == null) {
+            return false;
+        }
+        double luminance = (color.getRed() * 0.2126) + (color.getGreen() * 0.7152) + (color.getBlue() * 0.0722);
+
+        return luminance >= 128.0;
+    }
+}

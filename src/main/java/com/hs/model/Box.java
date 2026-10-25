@@ -11,7 +11,8 @@ public class Box {
 
     // ==================== ATTRIBUTS ==================== //
 
-    /** Valeur indiquant le nombre maximal d'insecte par boîte */public static final int MAX_REST = 200;
+    /** Valeur indiquant le nombre minimal d'insecte par boîte */public static final int MIN_INSECT = 100;
+    /** Valeur indiquant le nombre maximal d'insecte par boîte */public static final int MAX_INSECT = 200;
     
     /** Pixel correspondant */private final Pixel pixel;
     /** Nombre d'insecte restant */private int rest;

@@ -121,7 +121,7 @@ public class Level {
         for (HashMap.Entry<Pixel, Integer> entry : this.pixels.entrySet()) {
             Integer i = entry.getValue();
             while (i > 0) {
-                int n = Math.min(i, Box.MAX_REST);
+                int n = Math.min(i, Box.MAX_INSECT);
                 this.box.add(new Box(entry.getKey(), n));
                 i -= n;
             }

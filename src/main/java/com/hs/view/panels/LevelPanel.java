@@ -2,6 +2,7 @@ package com.hs.view.panels;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Graphics;
 import java.awt.GridBagLayout;
@@ -12,6 +13,7 @@ import javax.swing.JPanel;
 
 import com.hs.model.Box;
 import com.hs.model.Level;
+import com.hs.utils.ThemeColors;
 import com.hs.view.GameView;
 
 /**
@@ -56,9 +58,6 @@ public class LevelPanel extends JPanel {
     public LevelPanel(GameView view, Level level) {
         this.view = view;
         this.level = level;
-
-        //System.out.println(this.level.getPixels());
-        //System.out.println(this.level.getBox());
     }
     
     // ==================== ACCESSEURS =================== //
@@ -123,8 +122,13 @@ public class LevelPanel extends JPanel {
 
         for (Box box : this.level.getBox()) {
             JPanel boxPanel = new JPanel();
-            boxPanel.setBackground(new Color(box.getPixel().getBits()));
-            boxPanel.add(new JLabel(String.valueOf(box.getRest())));
+            Color color = new Color(box.getPixel().getBits());
+            boxPanel.setBackground(color);
+
+            JLabel textLabel = new JLabel(String.valueOf(box.getRest()));
+            textLabel.setForeground(ThemeColors.isLightColor(color) ? Color.BLACK : Color.WHITE);
+            boxPanel.add(textLabel);
+
             this.boxSection.add(boxPanel);
         }
     }
@@ -137,7 +141,7 @@ public class LevelPanel extends JPanel {
     protected void setupLayout() {
         this.setLayout(new BorderLayout());
 
-        this.setPreferredSize(new java.awt.Dimension(800, 800));
+        this.setPreferredSize(new Dimension(800, 800));
         this.createLevelSection();
         this.createBoxSection();
 
