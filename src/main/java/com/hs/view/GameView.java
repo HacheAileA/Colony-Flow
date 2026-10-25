@@ -22,12 +22,6 @@ public final class GameView extends JFrame {
 
     // ==================== LAYOUT CONSTANTS ============= //
 
-    /** Taille horizontale de la fenêtre */private final int X_SCREEN_SIZE = (int) this.getToolkit().getScreenSize().getWidth() / 2;
-    /** Taille verticale de la fenêtre */private final int Y_SCREEN_SIZE = (int) this.getToolkit().getScreenSize().getHeight();
-
-    /** Position horizontale de la fenêtre */private final int X_POSITION = 0;
-    /** Position verticale de la fenêtre */private final int Y_POSITION = 0;
-
     // ==================== ATTRIBUTS ==================== //
 
     /** GameModel principal */public final GameModel model;
