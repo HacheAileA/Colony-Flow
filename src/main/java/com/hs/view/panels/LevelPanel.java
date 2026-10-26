@@ -5,11 +5,15 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Graphics;
+import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
+import java.awt.GridLayout;
 import java.awt.image.BufferedImage;
 
+import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 
 import com.hs.model.Box;
 import com.hs.model.Level;
@@ -33,6 +37,8 @@ public class LevelPanel extends JPanel {
 
     /** Panel de l'image */private JPanel levelSection;
     /** Panel des Box */private JPanel boxSection;
+    /** Panel des Box visibles*/private JPanel boxVisibleSection;
+    /** Panel des Box cachées */private JPanel boxHiddenSection;
 
     // ================== CONSTRUCTEURS ================== //
 
@@ -103,12 +109,34 @@ public class LevelPanel extends JPanel {
      * @since 0.1
      */
     private void createLevelSection() {
-        this.levelSection = new JPanel();
-        this.levelSection.setLayout(new GridBagLayout());
+        this.levelSection = new JPanel(new GridBagLayout()) {
+
+            /**    (non-Javadoc)
+             * Méthode d'affichage de l'image.
+             * 
+             * @see javax.swing.JComponent#paintComponent(java.awt.Graphics)
+             * 
+             * @since 0.1
+             */
+            @Override
+            protected void paintComponent(Graphics g) {
+                super.paintComponent(g);
+                BufferedImage image = LevelPanel.this.level.getLevelImage();
+                if (image != null) {
+                    int imgSize = 500;
+                    int x = (this.getWidth() - imgSize) / 2;
+                    int y = (this.getHeight() - imgSize) / 2;
+                    g.drawImage(image, x, y, imgSize, imgSize, this);
+                }
+            }
+        };
 
         JLabel levelNumberLabel = new JLabel("Niveau " + (String.valueOf(this.level.getLevelNumber())));
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.weighty = 1.0;
+        gbc.anchor = GridBagConstraints.NORTH;
 
-        this.levelSection.add(levelNumberLabel);
+        this.levelSection.add(levelNumberLabel, gbc);
     }
 
     /**
@@ -117,20 +145,34 @@ public class LevelPanel extends JPanel {
      * @since 0.1
      */
     private void createBoxSection() {
-        this.boxSection = new JPanel();
-        this.boxSection.setLayout(new FlowLayout());
+        this.boxSection = new JPanel(new BorderLayout(0, 10));
+
+        this.boxVisibleSection = new JPanel(new FlowLayout());
+
+        this.boxHiddenSection = new JPanel(new GridLayout(0, Level.MAX_BOX_HIDDEN));
+
+        int count = 0;
 
         for (Box box : this.level.getBox()) {
-            JPanel boxPanel = new JPanel();
+            JButton boxButton = new JButton(String.valueOf(box.getRest()));
+            boxButton.setPreferredSize(new Dimension(60, 60));
+            boxButton.setHorizontalAlignment(SwingConstants.CENTER);
+            boxButton.setVerticalAlignment(SwingConstants.CENTER);
+
             Color color = new Color(box.getPixel().getBits());
-            boxPanel.setBackground(color);
+            boxButton.setBackground(color);
+            boxButton.setForeground(ThemeColors.isLightColor(color) ? Color.BLACK : Color.WHITE);
 
-            JLabel textLabel = new JLabel(String.valueOf(box.getRest()));
-            textLabel.setForeground(ThemeColors.isLightColor(color) ? Color.BLACK : Color.WHITE);
-            boxPanel.add(textLabel);
-
-            this.boxSection.add(boxPanel);
+            if (count < Level.MAX_BOX_VISIBLE) {
+                this.boxVisibleSection.add(boxButton);
+                count++;
+            } else {
+                this.boxHiddenSection.add(boxButton);
+            }
         }
+
+        this.boxSection.add(this.boxVisibleSection, BorderLayout.NORTH);
+        this.boxSection.add(this.boxHiddenSection, BorderLayout.SOUTH);
     }
 
     /**
@@ -145,28 +187,9 @@ public class LevelPanel extends JPanel {
         this.createLevelSection();
         this.createBoxSection();
 
-        this.add(this.levelSection, BorderLayout.NORTH);
+        this.add(this.levelSection, BorderLayout.CENTER);
         this.add(this.boxSection, BorderLayout.SOUTH);
     }
 
     // =============== METHODES REDEFINIES =============== //
-
-    /**    (non-Javadoc)
-     * Méthode d'affichage de l'image.
-     * 
-     * @see javax.swing.JComponent#paintComponent(java.awt.Graphics)
-     * 
-     * @since 0.1
-     */
-    @Override
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
-        BufferedImage image = this.level.getLevelImage();
-        if (image != null) {
-            int imgSize = 500;
-            int x = (this.getWidth() - imgSize) / 2;
-            int y = (this.getHeight() - imgSize) / 2;
-            g.drawImage(image, x, y, imgSize, imgSize, this);
-        }
-    }
 }

@@ -23,6 +23,8 @@ public class Level {
     /** Numéro du niveau */private final int levelNumber;
     /** Association d'un Pixel à sa présence*/private final HashMap<Pixel, Integer> pixels;
     /** Liste des Box*/private final ArrayList<Box> box;
+    /** Nombre maximal de Box visibles */public static final int MAX_BOX_VISIBLE = 5;
+    /** Nombre maximal de Box cachées */public static final int MAX_BOX_HIDDEN = 4;
 
     // ================== CONSTRUCTEURS ================== //
 

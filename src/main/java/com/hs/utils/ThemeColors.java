@@ -16,6 +16,8 @@ public abstract class ThemeColors {
      * 
      * @param color Couleur d'entrée
      * 
+     * @return La couleur noire ou blanche
+     * 
      * @since 0.1
      */
     public static boolean isLightColor(Color color) {
