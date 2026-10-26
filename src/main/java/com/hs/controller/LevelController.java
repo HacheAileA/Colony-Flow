@@ -1,5 +1,7 @@
 package com.hs.controller;
 
+import java.util.Iterator;
+
 import com.hs.model.Box;
 import com.hs.model.Level;
 import com.hs.model.Pixel;
@@ -19,16 +21,27 @@ public final class LevelController {
     // ==================== METHODES ===================== //
 
     protected void organizeBoxOrder(Level level) {
-        int count = 0;
-        /*for (int i = 0; i < level.getLevelImage().getWidth(); i++) {
+        for (int i = 0; i < level.getLevelImage().getWidth(); i++) {
             for (int j = 0; j < level.getLevelImage().getHeight(); j++) {
                 int rgb = level.getLevelImage().getRGB(i, j);
                 Pixel pixel = new Pixel(rgb);
+
+                Iterator<Box> it = level.getBoxVisibles().iterator();
+                while (it.hasNext()) {
+                    Box box = it.next();
+
+                    if (box.getPixel().equals(pixel) && box.getRest() > 0) {
+                        level.getLevelImage().setRGB(i, j, -1);
+                        box.decrementeRest();
+
+                        if (box.getRest() == 0) {
+                            it.remove();
+                        }
+                        break;
+                    }
+                }
             }
         }
-        */
-
-        System.out.println("Pixels accessibles : " + count);
     }
 
     protected void chooseBox(Level level, Box box) {

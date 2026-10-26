@@ -11,15 +11,13 @@ public class Pixel {
     
     // ==================== ATTRIBUTS ==================== //
 
-    /** Couleur avec 8-bits de précision */private final int bits;
+    /** Couleur avec 8-bits de précision */private int bits;
     /** Pixel ciblé par un insecte */private boolean isTarget;
-    
-    /** Pixel vide */public static final int EMPTY_BITS = 0;
 
     // ================== CONSTRUCTEURS ================== //
 
     public Pixel() {
-        this(0);
+        this(-1);
     }
 
     /**
@@ -60,8 +58,12 @@ public class Pixel {
 
     // ==================== METHODES ===================== //
 
-    public boolean isEmptyPixel() {
-        return this.bits == 0;
+    public boolean isEmpty() {
+        return this.bits == -1;
+    }
+
+    public void setEmpty() {
+        this.bits = -1;
     }
 
     // =============== METHODES REDEFINIES =============== //

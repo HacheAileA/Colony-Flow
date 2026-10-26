@@ -57,6 +57,10 @@ public class Box {
         return this.rest;
     }
 
+    public void decrementeRest() {
+        this.rest = Math.max(0, this.rest - 1);
+    }
+
     public boolean isVisible() {
         return this.isVisible;
     }

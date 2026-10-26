@@ -172,6 +172,8 @@ public class LevelPanel extends JPanel {
             count++;
         }
         
+        //System.out.println(this.level);
+
         this.boxSection.add(this.boxVisibleSection, BorderLayout.NORTH);
         this.boxSection.add(this.boxHiddenSection, BorderLayout.SOUTH);
     }
