@@ -1,6 +1,8 @@
 package com.hs.controller;
 
+import com.hs.model.Box;
 import com.hs.model.Level;
+import com.hs.model.Pixel;
 
 public final class LevelController {
 
@@ -17,6 +19,31 @@ public final class LevelController {
     // ==================== METHODES ===================== //
 
     protected void organizeBoxOrder(Level level) {
-        System.out.println(level.getLevelNumber());
+        int count = 0;
+        /*for (int i = 0; i < level.getLevelImage().getWidth(); i++) {
+            for (int j = 0; j < level.getLevelImage().getHeight(); j++) {
+                int rgb = level.getLevelImage().getRGB(i, j);
+                Pixel pixel = new Pixel(rgb);
+            }
+        }
+        */
+
+        System.out.println("Pixels accessibles : " + count);
+    }
+
+    protected void chooseBox(Level level, Box box) {
+        if (box != null && !box.isVisible() && level.getBoxHidden().contains(box)) {
+            if (level.getBoxVisibles().size() < Level.MAX_BOX_VISIBLE) {
+                level.getBoxVisibles().add(box);
+                level.getBoxHidden().remove(box);
+
+                box.setVisible();
+                System.out.println("[LOG] Déplacement de la box : " + box);
+            } else {
+                System.out.println("[LOG] Aucune place disponible pour la box : " + box);
+            }
+        } else {
+            System.out.println("[LOG] Impossible de choisir la box : " + box);
+        }
     }
 }

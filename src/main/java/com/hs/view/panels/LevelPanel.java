@@ -166,12 +166,12 @@ public class LevelPanel extends JPanel {
             GridBagConstraints gbc = new GridBagConstraints();
             gbc.gridx = count % Level.MAX_BOX_HIDDEN;
             gbc.gridy = count / Level.MAX_BOX_HIDDEN;
-            gbc.insets = new Insets(4, 6, 4, 6);
-            
+            gbc.insets = new Insets(5, 5, 5, 5);
+
             this.boxHiddenSection.add(this.createBoxButton(box), gbc);
             count++;
         }
-
+        
         this.boxSection.add(this.boxVisibleSection, BorderLayout.NORTH);
         this.boxSection.add(this.boxHiddenSection, BorderLayout.SOUTH);
     }
@@ -188,6 +188,12 @@ public class LevelPanel extends JPanel {
         Color color = new Color(box.getPixel().getBits());
         boxButton.setBackground(color);
         boxButton.setForeground(ThemeColors.isLightColor(color) ? Color.BLACK : Color.WHITE);
+
+        if (box.isVisible()) {
+            boxButton.setEnabled(false);
+        } else {
+            boxButton.addActionListener(e -> this.eventChooseBox(box));
+        }
 
         return boxButton;
     }
@@ -209,5 +215,20 @@ public class LevelPanel extends JPanel {
         this.add(this.boxSection, BorderLayout.SOUTH);
     }
 
+    private void refresh() {
+        this.removeAll();
+        this.setupLayout();
+        this.revalidate();
+        this.repaint();
+    }
+
     // =============== METHODES REDEFINIES =============== //
+
+    // ==================== EVENEMENTS =================== //
+
+    private void eventChooseBox(Box box) {
+        this.view.controller.chooseBox(this.level, box);
+
+        this.refresh();
+    }
 }

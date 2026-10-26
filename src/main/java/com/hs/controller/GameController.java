@@ -1,5 +1,6 @@
 package com.hs.controller;
 
+import com.hs.model.Box;
 import com.hs.model.GameModel;
 import com.hs.model.Level;
 import com.hs.view.GameView;
@@ -48,6 +49,10 @@ public final class GameController {
 
     public void organizeBoxOrder(Level level) {
         this.levelController.organizeBoxOrder(level);
+    }
+
+    public void chooseBox(Level level, Box box) {
+        this.levelController.chooseBox(level, box);
     }
 
     // =============== METHODES REDEFINIES =============== //

@@ -25,7 +25,7 @@ public class Level {
     /** Liste des Box visibles */private final ArrayList<Box> boxVisible;
     /** Liste des Box cachées */private final ArrayList<Box> boxHidden;
     /** Nombre maximal de Box visibles */public static final int MAX_BOX_VISIBLE = 5;
-    /** Nombre maximal de Box cachées */public static final int MAX_BOX_HIDDEN = 4;
+    /** Nombre maximal de Box cachées (par ligne) */public static final int MAX_BOX_HIDDEN = 4;
 
     // ================== CONSTRUCTEURS ================== //
 
@@ -50,7 +50,7 @@ public class Level {
     // ==================== ACCESSEURS =================== //
 
     /**
-     * Getter de l"image.
+     * Getter de l'image.
      * 
      * @return L'image
      * 
@@ -158,7 +158,7 @@ public class Level {
             if (url != null) {
                 return ImageIO.read(url);
             } else {
-                throw new IOException("Le chemin n'est pas valide");
+                throw new IOException("[ERREUR] Le chemin n'est pas valide");
             }
         } catch (IOException e) {
             System.err.println("[ERREUR] Impossible de charger le niveau " + name + " : " + e.getMessage());
@@ -167,4 +167,23 @@ public class Level {
     }
 
     // =============== METHODES REDEFINIES =============== //
+
+    @Override
+    public String toString() {
+        StringBuilder builder = new StringBuilder().append("Niveau " + this.levelNumber + " : {");
+        
+        builder.append("Box visibles : [");
+        for (Box box : this.boxVisible) {
+            builder.append(box.toString()).append(", ");
+        }
+        builder.append("], ");
+
+        builder.append("Box cachées : [");
+        for (Box box : this.boxHidden) {
+            builder.append(box.toString()).append(", ");
+        }
+        builder.append("]}");
+
+        return builder.toString();
+    }
 }
