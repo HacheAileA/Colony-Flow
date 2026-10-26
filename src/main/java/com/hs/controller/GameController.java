@@ -1,6 +1,7 @@
 package com.hs.controller;
 
 import com.hs.model.GameModel;
+import com.hs.model.Level;
 import com.hs.view.GameView;
 
 /**
@@ -16,6 +17,8 @@ public final class GameController {
 
     /** GameModel principal */public final GameModel model;
     /** GameView principale */public final GameView view;
+    
+    /** Controlleur du niveau */private LevelController levelController;
 
     // ================== CONSTRUCTEURS ================== //
 
@@ -31,11 +34,21 @@ public final class GameController {
     public GameController(GameModel model, GameView view) {
         this.model = model;
         this.view = view;
+
+        this.levelController = new LevelController(this);
     }
 
     // ==================== ACCESSEURS =================== //
 
+    public LevelController getLevelController() {
+        return this.levelController;
+    }
+
     // ==================== METHODES ===================== //
+
+    public void organizeBoxOrder(Level level) {
+        this.levelController.organizeBoxOrder(level);
+    }
 
     // =============== METHODES REDEFINIES =============== //
 }

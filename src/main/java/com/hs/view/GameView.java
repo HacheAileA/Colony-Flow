@@ -1,5 +1,7 @@
 package com.hs.view;
 
+import java.awt.Dimension;
+
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
@@ -53,6 +55,7 @@ public final class GameView extends JFrame {
         SwingUtilities.invokeLater(() -> {
             this.setTitle("Colony Flow");
             this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            this.setPreferredSize(new Dimension(800, 1000));
 
             this.createPanels();
             this.setPanel(this.settingsPanel);
@@ -101,7 +104,9 @@ public final class GameView extends JFrame {
      * @since 0.1
      */
     public void setLevelPanel(Integer number) {
-        this.levelPanel.setLevel(new Level(number));
+        Level level = new Level(number);
+        this.controller.organizeBoxOrder(level);
+        this.levelPanel.setLevel(level);
     }
 
     /**

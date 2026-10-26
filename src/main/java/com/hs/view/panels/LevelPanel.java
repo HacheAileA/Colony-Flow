@@ -7,7 +7,7 @@ import java.awt.FlowLayout;
 import java.awt.Graphics;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
-import java.awt.GridLayout;
+import java.awt.Insets;
 import java.awt.image.BufferedImage;
 
 import javax.swing.JButton;
@@ -35,6 +35,7 @@ public class LevelPanel extends JPanel {
 
     /** Niveau en cours */private Level level;
 
+    /** Panel du haut */private JPanel headerSection;
     /** Panel de l'image */private JPanel levelSection;
     /** Panel des Box */private JPanel boxSection;
     /** Panel des Box visibles*/private JPanel boxVisibleSection;
@@ -103,6 +104,17 @@ public class LevelPanel extends JPanel {
 
     // ==================== METHODES ===================== //
 
+    private void createHeaderSection() {
+        this.headerSection = new JPanel();
+
+        JLabel levelNumberLabel = new JLabel("Niveau " + (String.valueOf(this.level.getLevelNumber())));
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.weighty = 1.0;
+        gbc.anchor = GridBagConstraints.NORTH;
+
+        this.headerSection.add(levelNumberLabel, gbc);
+    }
+
     /**
      * Méthode de création de la section de l'image.
      * 
@@ -130,13 +142,6 @@ public class LevelPanel extends JPanel {
                 }
             }
         };
-
-        JLabel levelNumberLabel = new JLabel("Niveau " + (String.valueOf(this.level.getLevelNumber())));
-        GridBagConstraints gbc = new GridBagConstraints();
-        gbc.weighty = 1.0;
-        gbc.anchor = GridBagConstraints.NORTH;
-
-        this.levelSection.add(levelNumberLabel, gbc);
     }
 
     /**
@@ -148,31 +153,43 @@ public class LevelPanel extends JPanel {
         this.boxSection = new JPanel(new BorderLayout(0, 10));
 
         this.boxVisibleSection = new JPanel(new FlowLayout());
+        this.boxVisibleSection.setBackground(Color.CYAN);
 
-        this.boxHiddenSection = new JPanel(new GridLayout(0, Level.MAX_BOX_HIDDEN));
+        this.boxHiddenSection = new JPanel(new GridBagLayout());
+
+        for (Box box : this.level.getBoxVisibles()) {
+            this.boxVisibleSection.add(this.createBoxButton(box));
+        }
 
         int count = 0;
-
-        for (Box box : this.level.getBox()) {
-            JButton boxButton = new JButton(String.valueOf(box.getRest()));
-            boxButton.setPreferredSize(new Dimension(60, 60));
-            boxButton.setHorizontalAlignment(SwingConstants.CENTER);
-            boxButton.setVerticalAlignment(SwingConstants.CENTER);
-
-            Color color = new Color(box.getPixel().getBits());
-            boxButton.setBackground(color);
-            boxButton.setForeground(ThemeColors.isLightColor(color) ? Color.BLACK : Color.WHITE);
-
-            if (count < Level.MAX_BOX_VISIBLE) {
-                this.boxVisibleSection.add(boxButton);
-                count++;
-            } else {
-                this.boxHiddenSection.add(boxButton);
-            }
+        for (Box box : this.level.getBoxHidden()) {
+            GridBagConstraints gbc = new GridBagConstraints();
+            gbc.gridx = count % Level.MAX_BOX_HIDDEN;
+            gbc.gridy = count / Level.MAX_BOX_HIDDEN;
+            gbc.insets = new Insets(4, 6, 4, 6);
+            
+            this.boxHiddenSection.add(this.createBoxButton(box), gbc);
+            count++;
         }
 
         this.boxSection.add(this.boxVisibleSection, BorderLayout.NORTH);
         this.boxSection.add(this.boxHiddenSection, BorderLayout.SOUTH);
+    }
+
+    private JButton createBoxButton(Box box) {
+        JButton boxButton = new JButton(String.valueOf(box.getRest()));
+        Dimension boxSize = new Dimension(60, 60);
+        boxButton.setPreferredSize(boxSize);
+        boxButton.setMinimumSize(boxSize);
+        boxButton.setMaximumSize(boxSize);
+        boxButton.setHorizontalAlignment(SwingConstants.CENTER);
+        boxButton.setVerticalAlignment(SwingConstants.CENTER);
+
+        Color color = new Color(box.getPixel().getBits());
+        boxButton.setBackground(color);
+        boxButton.setForeground(ThemeColors.isLightColor(color) ? Color.BLACK : Color.WHITE);
+
+        return boxButton;
     }
 
     /**
@@ -183,10 +200,11 @@ public class LevelPanel extends JPanel {
     protected void setupLayout() {
         this.setLayout(new BorderLayout());
 
-        this.setPreferredSize(new Dimension(800, 800));
+        this.createHeaderSection();
         this.createLevelSection();
         this.createBoxSection();
 
+        this.add(this.headerSection, BorderLayout.NORTH);
         this.add(this.levelSection, BorderLayout.CENTER);
         this.add(this.boxSection, BorderLayout.SOUTH);
     }
