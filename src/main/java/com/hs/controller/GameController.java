@@ -47,12 +47,28 @@ public final class GameController {
 
     // ==================== METHODES ===================== //
 
+    /**
+     * Méthode temporaire pour organiser les Box
+     * (non fonctionnel)
+     * 
+     * @param level Niveau en cours
+     * 
+     * @since 0.1
+     */
     public void organizeBoxOrder(Level level) {
-        this.levelController.organizeBoxOrder(level);
+        this.levelController.setLevel(level);
+        this.levelController.organizeBoxOrder();
     }
 
-    public void chooseBox(Level level, Box box) {
-        this.levelController.chooseBox(level, box);
+    /**
+     * Méthode pour utiliser une Box
+     * 
+     * @param box Box choisie
+     * 
+     * @since 0.1
+     */
+    public void chooseBox(Box box) {
+        this.levelController.chooseBox(box);
     }
 
     // =============== METHODES REDEFINIES =============== //

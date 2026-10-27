@@ -229,7 +229,7 @@ public class LevelPanel extends JPanel {
     // ==================== EVENEMENTS =================== //
 
     private void eventChooseBox(Box box) {
-        this.view.controller.chooseBox(this.level, box);
+        this.view.controller.chooseBox(box);
 
         this.refresh();
     }

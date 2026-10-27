@@ -14,10 +14,17 @@ public class Pixel {
     /** Couleur avec 8-bits de précision */private int bits;
     /** Pixel ciblé par un insecte */private boolean isTarget;
 
+    /** Pixel vide */public static final int EMPTY_BITS = -1;
+
     // ================== CONSTRUCTEURS ================== //
 
+    /**
+     * Constructeur d'un Pixel vide.
+     * 
+     * @since 0.1
+     */
     public Pixel() {
-        this(-1);
+        this(EMPTY_BITS);
     }
 
     /**
@@ -56,15 +63,27 @@ public class Pixel {
         return this.isTarget;
     }
 
-    // ==================== METHODES ===================== //
-
+    /**
+     * Getter de "est vide".
+     * 
+     * @return L'indicateur de validité
+     * 
+     * @since 0.1
+     */
     public boolean isEmpty() {
-        return this.bits == -1;
+        return this.bits == EMPTY_BITS;
     }
 
+    /**
+     * Setter de "est vide".
+     * 
+     * @since 0.1
+     */
     public void setEmpty() {
-        this.bits = -1;
+        this.bits = EMPTY_BITS;
     }
+
+    // ==================== METHODES ===================== //
 
     // =============== METHODES REDEFINIES =============== //
 
