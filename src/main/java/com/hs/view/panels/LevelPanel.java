@@ -104,6 +104,11 @@ public class LevelPanel extends JPanel {
 
     // ==================== METHODES ===================== //
 
+    /**
+     * Méthode de création de la section du haut.
+     * 
+     * @since 0.1
+     */
     private void createHeaderSection() {
         this.headerSection = new JPanel();
 
@@ -153,14 +158,11 @@ public class LevelPanel extends JPanel {
         this.boxSection = new JPanel(new BorderLayout(0, 10));
 
         this.boxVisibleSection = new JPanel(new FlowLayout());
-        this.boxVisibleSection.setBackground(Color.CYAN);
-
-        this.boxHiddenSection = new JPanel(new GridBagLayout());
-
         for (Box box : this.level.getBoxVisibles()) {
-            this.boxVisibleSection.add(this.createBoxButton(box));
+            this.boxVisibleSection.add(this.createBoxButton(box, false));
         }
 
+        this.boxHiddenSection = new JPanel(new GridBagLayout());
         int count = 0;
         for (Box box : this.level.getBoxHidden()) {
             GridBagConstraints gbc = new GridBagConstraints();
@@ -168,17 +170,27 @@ public class LevelPanel extends JPanel {
             gbc.gridy = count / Level.MAX_BOX_HIDDEN;
             gbc.insets = new Insets(5, 5, 5, 5);
 
-            this.boxHiddenSection.add(this.createBoxButton(box), gbc);
+            this.boxHiddenSection.add(this.createBoxButton(box, gbc.gridy == 0), gbc);
             count++;
         }
-        
+
         //System.out.println(this.level);
 
         this.boxSection.add(this.boxVisibleSection, BorderLayout.NORTH);
         this.boxSection.add(this.boxHiddenSection, BorderLayout.SOUTH);
     }
 
-    private JButton createBoxButton(Box box) {
+    /**
+     * Méthode de création d'un bouton.
+     * 
+     * @param box Box à transformer en bouton
+     * @param isFirstLine Indicateur de position
+     * 
+     * @return Bouton créé
+     * 
+     * @since 0.1
+     */
+    private JButton createBoxButton(Box box, boolean isFirstLine) {
         JButton boxButton = new JButton(String.valueOf(box.getRest()));
         Dimension boxSize = new Dimension(60, 60);
         boxButton.setPreferredSize(boxSize);
@@ -191,7 +203,7 @@ public class LevelPanel extends JPanel {
         boxButton.setBackground(color);
         boxButton.setForeground(ThemeColors.isLightColor(color) ? Color.BLACK : Color.WHITE);
 
-        if (box.isVisible()) {
+        if (!isFirstLine || box.isActive()) {
             boxButton.setEnabled(false);
         } else {
             boxButton.addActionListener(e -> this.eventChooseBox(box));
@@ -217,6 +229,11 @@ public class LevelPanel extends JPanel {
         this.add(this.boxSection, BorderLayout.SOUTH);
     }
 
+    /**
+     * Méthode pour rafraîchir l'écran.
+     * 
+     * @since 0.1
+     */
     private void refresh() {
         this.removeAll();
         this.setupLayout();
@@ -228,6 +245,13 @@ public class LevelPanel extends JPanel {
 
     // ==================== EVENEMENTS =================== //
 
+    /**
+     * Evénement quand on clique sur une Box.
+     * 
+     * @param box Box cliquée
+     * 
+     * @since 0.1
+     */
     private void eventChooseBox(Box box) {
         this.view.controller.chooseBox(box);
 

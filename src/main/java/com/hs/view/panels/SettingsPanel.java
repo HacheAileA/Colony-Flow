@@ -126,7 +126,7 @@ public class SettingsPanel extends JPanel {
      * @since 0.1
      */
     private void eventPlay() {
-        Integer[] levels = { 1, 2, 3, 4, 5, 6 };
+        Integer[] levels = { 1, 2, 3, 4, 5, 6, 7 };
         Integer selected = (Integer) JOptionPane.showInputDialog(
             this,
             "Choisissez un niveau :",

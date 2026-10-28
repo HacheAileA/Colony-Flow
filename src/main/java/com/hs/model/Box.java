@@ -15,7 +15,7 @@ public class Box {
     
     /** Pixel correspondant */private final Pixel pixel;
     /** Nombre d'insecte restant */private int rest;
-    /** Indication d'activité */private boolean isVisible;
+    /** Indication d'activité */private boolean isActive;
 
     // ================== CONSTRUCTEURS ================== //
 
@@ -30,7 +30,7 @@ public class Box {
     public Box(Pixel pixel, int rest) {
         this.pixel = pixel;
         this.rest = rest;
-        this.isVisible = false;
+        this.isActive = false;
     }
 
     // ==================== ACCESSEURS =================== //
@@ -57,16 +57,33 @@ public class Box {
         return this.rest;
     }
 
+    /**
+     * Setter du nombre d'insecte restant.
+     * 
+     * @since 0.1
+     */
     public void decrementeRest() {
         this.rest = Math.max(0, this.rest - 1);
     }
 
-    public boolean isVisible() {
-        return this.isVisible;
+    /**
+     * Getter de l'indication d'activité.
+     * 
+     * @return L'indication d'activité
+     * 
+     * @since 0.1
+     */
+    public boolean isActive() {
+        return this.isActive;
     }
 
-    public void setVisible() {
-        this.isVisible = true;
+    /**
+     * Setter de l'indication d'activité.
+     * 
+     * @since 0.1
+     */
+    public void setActive() {
+        this.isActive = true;
     }
 
     // ==================== METHODES ===================== //
@@ -82,6 +99,6 @@ public class Box {
      */
     @Override
     public String toString() {
-        return "{\"" + this.pixel.toString() + "\" : " + this.rest + ", \"active\" : " + this.isVisible + "}";
+        return "{" + this.pixel.toString() + " : " + this.rest + ", active : " + this.isActive + "}";
     }
 }
