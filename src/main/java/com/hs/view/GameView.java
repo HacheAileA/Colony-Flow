@@ -11,6 +11,7 @@ import com.hs.controller.GameController;
 import com.hs.model.GameModel;
 import com.hs.model.Level;
 import com.hs.view.panels.LevelPanel;
+import com.hs.view.panels.LevelsPanel;
 import com.hs.view.panels.SettingsPanel;
 
 /**
@@ -30,6 +31,7 @@ public final class GameView extends JFrame {
     /** GameController principal */public GameController controller;
 
     /** SettingsPanel */private SettingsPanel settingsPanel;
+    private LevelsPanel levelsPanel;
     /** LevelPanel */private LevelPanel levelPanel;
 
     // =================== CONSTRUCTEUR ================== //
@@ -120,6 +122,10 @@ public final class GameView extends JFrame {
         return this.settingsPanel;
     }
 
+    public LevelsPanel getLevelsPanel() {
+        return this.levelsPanel;
+    }
+
     // ==================== METHODES ===================== //
 
     /**
@@ -130,6 +136,7 @@ public final class GameView extends JFrame {
     private void createPanels() {
         this.levelPanel = new LevelPanel(this);
         this.settingsPanel = new SettingsPanel(this);
+        this.levelsPanel = new LevelsPanel(this);
     }
 
     /**

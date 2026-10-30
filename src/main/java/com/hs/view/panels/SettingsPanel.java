@@ -93,7 +93,6 @@ public class SettingsPanel extends JPanel {
      */
     private void setupLayout() {
         this.setLayout(new GridBagLayout());
-        this.setPreferredSize(new Dimension(800, 800));
 
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.gridx = 0;
@@ -126,24 +125,10 @@ public class SettingsPanel extends JPanel {
      * @since 0.1
      */
     private void eventPlay() {
-        Integer[] levels = { 1, 2, 3, 4, 5, 6, 7 };
-        Integer selected = (Integer) JOptionPane.showInputDialog(
-            this,
-            "Choisissez un niveau :",
-            "Sélection du niveau",
-            JOptionPane.QUESTION_MESSAGE,
-            null,
-            levels,
-            levels[0]
-        );
-
-        if (selected != null) {
-            SwingUtilities.invokeLater(() -> {
-                this.view.setLevelPanel(selected);
-                this.view.getLevelPanel().setupLayout();
-                this.view.setPanel(this.view.getLevelPanel());
-            });
-        }
+        SwingUtilities.invokeLater(() -> {
+            this.view.getLevelsPanel().setupLayout();
+            this.view.setPanel(this.view.getLevelsPanel());
+        });
     }
 
     /**

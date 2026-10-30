@@ -17,7 +17,7 @@ public final class GameModel {
 
     /** GameView principale */public GameView view;
     
-    /** Nombre de niveaux totaux */public static final int NUMBER_LEVELS = 6;
+    /** Nombre de niveaux totaux */public static final int NUMBER_LEVELS = 7;
     /** Liste des Levels */private final ArrayList<Level> levels;
 
     // ================== CONSTRUCTEURS ================== //
