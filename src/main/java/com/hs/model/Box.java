@@ -11,10 +11,11 @@ public class Box {
 
     // ==================== ATTRIBUTS ==================== //
 
-    /** Valeur indiquant le nombre maximal d'insecte par boîte */public static final int MAX_REST = 200;
+    /** Valeur indiquant le nombre maximal d'insecte par boîte */public static final int MAX_INSECT = 200;
     
     /** Pixel correspondant */private final Pixel pixel;
     /** Nombre d'insecte restant */private int rest;
+    /** Indication d'activité */private boolean isActive;
 
     // ================== CONSTRUCTEURS ================== //
 
@@ -29,6 +30,7 @@ public class Box {
     public Box(Pixel pixel, int rest) {
         this.pixel = pixel;
         this.rest = rest;
+        this.isActive = false;
     }
 
     // ==================== ACCESSEURS =================== //
@@ -55,6 +57,35 @@ public class Box {
         return this.rest;
     }
 
+    /**
+     * Setter du nombre d'insecte restant.
+     * 
+     * @since 0.1
+     */
+    public void decrementeRest() {
+        this.rest = Math.max(0, this.rest - 1);
+    }
+
+    /**
+     * Getter de l'indication d'activité.
+     * 
+     * @return L'indication d'activité
+     * 
+     * @since 0.1
+     */
+    public boolean isActive() {
+        return this.isActive;
+    }
+
+    /**
+     * Setter de l'indication d'activité.
+     * 
+     * @since 0.1
+     */
+    public void setActive() {
+        this.isActive = true;
+    }
+
     // ==================== METHODES ===================== //
 
     // =============== METHODES REDEFINIES =============== //
@@ -68,6 +99,6 @@ public class Box {
      */
     @Override
     public String toString() {
-        return "{" + this.pixel + ":" + this.rest + "}";
+        return "{" + this.pixel.toString() + " : " + this.rest + ", active : " + this.isActive + "}";
     }
 }

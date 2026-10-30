@@ -1,7 +1,5 @@
 package com.hs.view.panels;
 
-
-
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
@@ -10,7 +8,6 @@ import java.awt.Insets;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
-import javax.swing.JComboBox;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
@@ -28,8 +25,6 @@ public class SettingsPanel extends JPanel {
     // ==================== ATTRIBUTS ==================== //
 
     /** GameView principale */private GameView view;
-
-    /** Choix du niveau */private JComboBox<Integer> comboBox;
 
     /** Titre du jeu */private JLabel titleLabel;
 
@@ -50,7 +45,6 @@ public class SettingsPanel extends JPanel {
     public SettingsPanel(GameView view) {
         this.view = view;
 
-        this.createComboBoxSection();
         this.createComponents();
         this.setupLayout();
     }
@@ -91,16 +85,6 @@ public class SettingsPanel extends JPanel {
         this.settingsButton.addActionListener(e -> this.eventSettings());
         this.quitButton.addActionListener(e -> this.eventQuit());
     }
-   
-    /**
-     * Méthode de création de la section du choix des niveaux.
-     * 
-     * @since 0.1
-     */
-    private void createComboBoxSection() {
-        this.comboBox = new JComboBox<>(new Integer[] { 1, 2, 3, 4, 5, 6 });
-        this.comboBox.addActionListener(e -> this.eventChooseLevel());
-    }
 
     /**
      * Méthode d'organisation des composants.
@@ -136,29 +120,13 @@ public class SettingsPanel extends JPanel {
 
     // ==================== EVENEMENTS =================== //
 
-    /**
-     * Evenement lors du choix du niveau.
-     * 
-     * @since 0.1
-     */
-    private void eventChooseLevel() {
-        Integer selected = (Integer) this.comboBox.getSelectedItem();
-        if (selected != null) {
-            SwingUtilities.invokeLater(() -> {
-                this.view.setLevelPanel(selected);
-                this.view.getLevelPanel().setupLayout();
-                this.view.setPanel(this.view.getLevelPanel());
-            });
-        }
-    }
-
      /**
      * Evenement lors du clic sur le bouton Jouer (Choix du niveau).
      * 
      * @since 0.1
      */
     private void eventPlay() {
-        Integer[] levels = { 1, 2, 3, 4, 5, 6 };
+        Integer[] levels = { 1, 2, 3, 4, 5, 6, 7 };
         Integer selected = (Integer) JOptionPane.showInputDialog(
             this,
             "Choisissez un niveau :",

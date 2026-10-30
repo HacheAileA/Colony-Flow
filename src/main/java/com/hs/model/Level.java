@@ -21,8 +21,11 @@ public class Level {
 
     /** Image du niveau */private final BufferedImage image;
     /** Numéro du niveau */private final int levelNumber;
-    /** Association d'un Pixel à sa présence*/private final HashMap<Pixel, Integer> pixels;
-    /** Liste des Box*/private final ArrayList<Box> box;
+    /** Association d'un Pixel à sa présence */private final HashMap<Pixel, Integer> pixels;
+    /** Liste des Box visibles */private final ArrayList<Box> boxVisible;
+    /** Liste des Box cachées */private final ArrayList<Box> boxHidden;
+    /** Nombre maximal de Box visibles */public static final int MAX_BOX_VISIBLE = 5;
+    /** Nombre maximal de Box cachées (par ligne) */public static final int MAX_BOX_HIDDEN = 4;
 
     // ================== CONSTRUCTEURS ================== //
 
@@ -37,7 +40,8 @@ public class Level {
         this.levelNumber = levelNumber;
         this.image = this.loadImage("level-" + this.levelNumber + ".png");
         this.pixels = new HashMap<>();
-        this.box = new ArrayList<>();
+        this.boxVisible = new ArrayList<>();
+        this.boxHidden = new ArrayList<>();
 
         this.createHashMap();
         this.createBox();
@@ -46,7 +50,7 @@ public class Level {
     // ==================== ACCESSEURS =================== //
 
     /**
-     * Getter de l"image.
+     * Getter de l'image.
      * 
      * @return L'image
      * 
@@ -79,14 +83,25 @@ public class Level {
     }
 
     /**
-     * Getter de la liste de Box.
+     * Getter de la liste des Box visibles.
      * 
-     * @return La liste des Box
+     * @return La liste des Box visibles
      * 
      * @since 0.1
      */
-    public ArrayList<Box> getBox() {
-        return this.box;
+    public ArrayList<Box> getBoxVisibles() {
+        return this.boxVisible;
+    }
+
+    /**
+     * Getter de la liste des Box cachées.
+     * 
+     * @return La liste des Box cachées
+     * 
+     * @since 0.1
+     */
+    public ArrayList<Box> getBoxHidden() {
+        return this.boxHidden;
     }
 
     // ==================== METHODES ===================== //
@@ -121,8 +136,8 @@ public class Level {
         for (HashMap.Entry<Pixel, Integer> entry : this.pixels.entrySet()) {
             Integer i = entry.getValue();
             while (i > 0) {
-                int n = Math.min(i, Box.MAX_REST);
-                this.box.add(new Box(entry.getKey(), n));
+                int n = Math.min(i, Box.MAX_INSECT);
+                this.boxHidden.add(new Box(entry.getKey(), n));
                 i -= n;
             }
         }
@@ -143,7 +158,7 @@ public class Level {
             if (url != null) {
                 return ImageIO.read(url);
             } else {
-                throw new IOException("Le chemin n'est pas valide");
+                throw new IOException("[ERREUR] Le chemin n'est pas valide");
             }
         } catch (IOException e) {
             System.err.println("[ERREUR] Impossible de charger le niveau " + name + " : " + e.getMessage());
@@ -152,4 +167,23 @@ public class Level {
     }
 
     // =============== METHODES REDEFINIES =============== //
+
+    @Override
+    public String toString() {
+        StringBuilder builder = new StringBuilder().append("Niveau " + this.levelNumber + " : {");
+        
+        builder.append("Box visibles : [");
+        for (Box box : this.boxVisible) {
+            builder.append(box.toString()).append(", ");
+        }
+        builder.append("], ");
+
+        builder.append("Box cachées : [");
+        for (Box box : this.boxHidden) {
+            builder.append(box.toString()).append(", ");
+        }
+        builder.append("]}");
+
+        return builder.toString();
+    }
 }
