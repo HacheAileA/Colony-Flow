@@ -27,11 +27,9 @@ import com.hs.view.GameView;
  * 
  * @version 0.1
  */
-public class LevelPanel extends JPanel {
+public class LevelPanel extends HSPanel {
 
     // ==================== ATTRIBUTS ==================== //
-
-    /** GameView principale */private GameView view;
 
     /** Niveau en cours */private Level level;
 
@@ -63,22 +61,11 @@ public class LevelPanel extends JPanel {
      * @since 0.1
      */
     public LevelPanel(GameView view, Level level) {
-        this.view = view;
+        super(view);
         this.level = level;
     }
     
     // ==================== ACCESSEURS =================== //
-
-    /**
-     * Getter de la GameView.
-     * 
-     * @return La GameView principale
-     * 
-     * @since 0.1
-     */
-    public GameView getView() {
-        return this.view;
-    }
 
     /**
      * Getter du Level.
@@ -212,36 +199,24 @@ public class LevelPanel extends JPanel {
         return boxButton;
     }
 
-    /**
-     * Méthode de création et d'organisation des composants.
-     * 
-     * @since 0.1
-     */
-    protected void setupLayout() {
-        this.setLayout(new BorderLayout());
+    // =============== METHODES REDEFINIES =============== //
 
+    @Override
+    protected void createComponents() {
         this.createHeaderSection();
         this.createLevelSection();
         this.createBoxSection();
+    }
 
+    @Override
+    public void setupLayout() {
+        this.createComponents();
+
+        this.setLayout(new BorderLayout());
         this.add(this.headerSection, BorderLayout.NORTH);
         this.add(this.levelSection, BorderLayout.CENTER);
         this.add(this.boxSection, BorderLayout.SOUTH);
     }
-
-    /**
-     * Méthode pour rafraîchir l'écran.
-     * 
-     * @since 0.1
-     */
-    private void refresh() {
-        this.removeAll();
-        this.setupLayout();
-        this.revalidate();
-        this.repaint();
-    }
-
-    // =============== METHODES REDEFINIES =============== //
 
     // ==================== EVENEMENTS =================== //
 
@@ -253,7 +228,7 @@ public class LevelPanel extends JPanel {
      * @since 0.1
      */
     private void eventChooseBox(Box box) {
-        this.view.controller.chooseBox(box);
+        this.getView().controller.chooseBox(box);
 
         this.refresh();
     }

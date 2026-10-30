@@ -3,12 +3,10 @@ package com.hs.view.panels;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
-import java.awt.GridBagLayout;
 import java.awt.Insets;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
-import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 
 import com.hs.view.GameView;
@@ -20,11 +18,9 @@ import com.hs.view.GameView;
  * 
  * @version 0.1
  */
-public class SettingsPanel extends JPanel {
+public class SettingsPanel extends HSPanel {
     
     // ==================== ATTRIBUTS ==================== //
-
-    /** GameView principale */private GameView view;
 
     /** Titre du jeu */private JLabel titleLabel;
 
@@ -43,7 +39,7 @@ public class SettingsPanel extends JPanel {
      * @since 0.1
      */
     public SettingsPanel(GameView view) {
-        this.view = view;
+        super(view);
 
         this.createComponents();
         this.setupLayout();
@@ -51,24 +47,13 @@ public class SettingsPanel extends JPanel {
 
     // ==================== ACCESSEURS =================== //
 
-    /**
-     * Getter de la GameView.
-     * 
-     * @return La GameView principale
-     * 
-     * @since 0.1
-     */
-    public GameView getView() {
-        return this.view;
-    }
-
     // ==================== METHODES ===================== //
-    /**
-     * Méthode de création des composants du menu.
-     * 
-     * @since 0.1
-     */
-    private void createComponents() {
+
+
+    // =============== METHODES REDEFINIES =============== //
+    
+    @Override
+    protected void createComponents() {
         this.titleLabel = new JLabel("COLONY FLOW", JLabel.CENTER);
         this.titleLabel.setFont(new Font("Arial", Font.BOLD, 40));
 
@@ -86,14 +71,8 @@ public class SettingsPanel extends JPanel {
         this.quitButton.addActionListener(e -> this.eventQuit());
     }
 
-    /**
-     * Méthode d'organisation des composants.
-     * 
-     * @since 0.1
-     */
-    private void setupLayout() {
-        this.setLayout(new GridBagLayout());
-
+    @Override
+    public void setupLayout() {
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.gridx = 0;
         gbc.fill = GridBagConstraints.HORIZONTAL;
@@ -114,9 +93,6 @@ public class SettingsPanel extends JPanel {
         this.add(this.quitButton, gbc);
     }
 
-
-    // =============== METHODES REDEFINIES =============== //
-
     // ==================== EVENEMENTS =================== //
 
      /**
@@ -126,8 +102,7 @@ public class SettingsPanel extends JPanel {
      */
     private void eventPlay() {
         SwingUtilities.invokeLater(() -> {
-            this.view.getLevelsPanel().setupLayout();
-            this.view.setPanel(this.view.getLevelsPanel());
+            this.getView().setPanel(this.getView().getLevelsPanel());
         });
     }
 

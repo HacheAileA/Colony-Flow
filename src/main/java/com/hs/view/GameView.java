@@ -3,13 +3,13 @@ package com.hs.view;
 import java.awt.Dimension;
 
 import javax.swing.JFrame;
-import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
 import com.hs.controller.GameController;
 import com.hs.model.GameModel;
 import com.hs.model.Level;
+import com.hs.view.panels.HSPanel;
 import com.hs.view.panels.LevelPanel;
 import com.hs.view.panels.LevelsPanel;
 import com.hs.view.panels.SettingsPanel;
@@ -46,7 +46,6 @@ public final class GameView extends JFrame {
      */
     public GameView(GameModel model) {
         this.model = model;
-        this.model.setView(this);
 
         try {
             UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
@@ -146,7 +145,8 @@ public final class GameView extends JFrame {
      * 
      * @since 0.1
      */
-    public void setPanel(JPanel panel) {
+    public void setPanel(HSPanel panel) {
+        panel.setupLayout();
         this.setContentPane(panel);
         this.pack();
         this.setLocationRelativeTo(null);

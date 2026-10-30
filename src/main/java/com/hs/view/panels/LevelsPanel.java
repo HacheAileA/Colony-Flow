@@ -11,16 +11,12 @@ import java.awt.Insets;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.SwingUtilities;
 
 import com.hs.model.GameModel;
 import com.hs.view.GameView;
 
-public class LevelsPanel extends JPanel {
-
-    private GameView view;
+public class LevelsPanel extends HSPanel {
 
     private static final int MAX_LEVELS_LINE = 4;
 
@@ -28,13 +24,14 @@ public class LevelsPanel extends JPanel {
     private JPanel levelsSection;
 
     public LevelsPanel(GameView view) {
-        this.view = view;
+        super(view);
 
         this.createComponents();
         this.setupLayout();
     }
 
-    private void createComponents() {
+    @Override
+    protected void createComponents() {
         this.titleLabel = new JLabel("Sélection du niveau", JLabel.CENTER);
         this.titleLabel.setFont(new Font("Arial", Font.BOLD, 40));
 
@@ -54,7 +51,7 @@ public class LevelsPanel extends JPanel {
         Dimension buttonDimension = new Dimension(170, 210);
 
         Dimension iconDimension = new Dimension((int) buttonDimension.getWidth() - 20, (int) buttonDimension.getHeight() - 20);
-        ImageIcon icon = new ImageIcon(this.view.model.getLevels().get(level).getLevelImage());
+        ImageIcon icon = new ImageIcon(this.getView().model.getLevels().get(level).getLevelImage());
 
         double scale = iconDimension.getWidth() / icon.getIconWidth();
         int scaledWidth = (int) Math.round(icon.getIconWidth() * scale);
@@ -68,40 +65,18 @@ public class LevelsPanel extends JPanel {
         levelButton.setMaximumSize(buttonDimension);
 
         levelButton.addActionListener(e -> {
-                this.view.setLevelPanel(level);
-                this.view.getLevelPanel().setupLayout();
-                this.view.setPanel(this.view.getLevelPanel());
-            }
-        );
+            this.getView().setLevelPanel(level);
+            this.getView().setPanel(this.getView().getLevelPanel());
+        });
 
         return levelButton;
     }
 
-    protected void setupLayout() {
+    @Override
+    public void setupLayout() {
         this.setLayout(new BorderLayout());
 
         this.add(this.titleLabel, BorderLayout.NORTH);
         this.add(this.levelsSection, BorderLayout.CENTER);
-    }
-
-    private void eventPlay() {
-        Integer[] levels = { 1, 2, 3, 4, 5, 6, 7 };
-        Integer selected = (Integer) JOptionPane.showInputDialog(
-            this,
-            "Choisissez un niveau :",
-            "Sélection du niveau",
-            JOptionPane.QUESTION_MESSAGE,
-            null,
-            levels,
-            levels[0]
-        );
-
-        if (selected != null) {
-            SwingUtilities.invokeLater(() -> {
-                this.view.setLevelPanel(selected);
-                this.view.getLevelPanel().setupLayout();
-                this.view.setPanel(this.view.getLevelPanel());
-            });
-        }
     }
 }
