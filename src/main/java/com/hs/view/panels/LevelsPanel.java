@@ -104,6 +104,8 @@ public class LevelsPanel extends HSPanel {
 
         this.add(this.titleLabel, BorderLayout.NORTH);
         this.add(this.levelsSection, BorderLayout.CENTER);
+
+        super.setAlreadyInit();
     }
 
     // ==================== EVENEMENTS =================== //

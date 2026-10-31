@@ -80,5 +80,16 @@ public final class GameController {
         this.levelController.chooseBox(box);
     }
 
+    /**
+     * Méthode pour recommencer un Level.
+     * 
+     * @return Level recommencé
+     * 
+     * @since 0.1
+     */
+    public Level restartLevel() {
+        return this.levelController.restartLevel();
+    }
+
     // =============== METHODES REDEFINIES =============== //
 }

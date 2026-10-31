@@ -202,7 +202,9 @@ public final class GameView extends JFrame {
      */
     public void setPanel(HSPanel panel) {
         SwingUtilities.invokeLater(() -> {
-            panel.setupLayout();
+            if (!panel.hasAlreadyInit()) {
+                panel.setupLayout();
+            }
             this.setContentPane(panel);
             this.pack();
             this.setLocationRelativeTo(null);

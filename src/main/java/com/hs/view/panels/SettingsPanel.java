@@ -90,6 +90,8 @@ public class SettingsPanel extends HSPanel {
 
         gbc.gridy = 3;
         this.add(this.quitButton, gbc);
+
+        super.setAlreadyInit();
     }
 
     // ==================== EVENEMENTS =================== //

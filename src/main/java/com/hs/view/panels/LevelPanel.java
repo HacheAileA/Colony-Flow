@@ -12,6 +12,7 @@ import java.awt.image.BufferedImage;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
@@ -98,13 +99,22 @@ public class LevelPanel extends HSPanel {
      */
     private void createHeaderSection() {
         this.headerSection = new JPanel();
-
-        JLabel levelNumberLabel = new JLabel("Niveau " + (String.valueOf(this.level.getLevelNumber())));
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.weighty = 1.0;
         gbc.anchor = GridBagConstraints.NORTH;
 
+        JLabel levelNumberLabel = new JLabel("Niveau " + (String.valueOf(this.level.getLevelNumber())));
+        gbc.gridx = 0;
         this.headerSection.add(levelNumberLabel, gbc);
+
+        JButton restartButton = new JButton("Recommencer");
+        restartButton.addActionListener(e -> this.eventRestartLevel());
+        gbc.gridx = 1;
+        this.headerSection.add(restartButton, gbc);
+
+        JButton menuButton = new JButton("Menu");
+        menuButton.addActionListener(e -> this.eventMenu());
+        gbc.gridx = 2;
+        this.headerSection.add(menuButton, gbc);
     }
 
     /**
@@ -230,5 +240,28 @@ public class LevelPanel extends HSPanel {
         super.getView().getController().chooseBox(box);
 
         super.refresh();
+    }
+
+    /**
+     * Evénement quand on clique sur le bouton pour recommencer le Level.
+     * 
+     * @since 0.1
+     */
+    private void eventRestartLevel() {
+        if (JOptionPane.showConfirmDialog(this, "Recommencer le niveau ?", "", JOptionPane.YES_NO_OPTION) == 0) {
+            this.level = super.getView().getController().restartLevel();
+            super.refresh();
+        }
+    }
+
+    /**
+     * Evénement quand on clique sur le bouton pour retourner au menu.
+     * 
+     * @since 0.1
+     */
+    private void eventMenu() {
+        if (JOptionPane.showConfirmDialog(this, "Retourner au menu ?", "", JOptionPane.YES_NO_OPTION) == 0) {
+            super.getView().setPanel(super.getView().getSettingsPanel());
+        }
     }
 }

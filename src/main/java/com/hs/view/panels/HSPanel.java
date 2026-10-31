@@ -18,6 +18,8 @@ public abstract class HSPanel extends JPanel {
     // ==================== ATTRIBUTS ==================== //
 
     /** GameView principale */private GameView view;
+    
+    /** Indicateur de déja initialisé */private boolean alreadyInit;
 
     // ================== CONSTRUCTEURS ================== //
 
@@ -30,6 +32,7 @@ public abstract class HSPanel extends JPanel {
      */
     public HSPanel(GameView view) {
         this.view = view;
+        this.alreadyInit = false;
 
         this.setLayout(new BorderLayout());
     }
@@ -45,6 +48,26 @@ public abstract class HSPanel extends JPanel {
      */
     protected GameView getView() {
         return this.view;
+    }
+
+    /**
+     * Getter de l'initialisation du Panel.
+     * 
+     * @return La GameView principale
+     * 
+     * @since 0.1
+     */
+    public boolean hasAlreadyInit() {
+        return this.alreadyInit;
+    }
+
+    /**
+     * Setter de l'initialisation du Panel.
+     * 
+     * @since 0.1
+     */
+    protected void setAlreadyInit() {
+        this.alreadyInit = true;
     }
 
     // ==================== METHODES ===================== //
