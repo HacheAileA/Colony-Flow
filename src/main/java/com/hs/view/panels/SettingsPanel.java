@@ -3,11 +3,11 @@ package com.hs.view.panels;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
 import java.awt.Insets;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
-import javax.swing.SwingUtilities;
 
 import com.hs.view.GameView;
 
@@ -40,15 +40,11 @@ public class SettingsPanel extends HSPanel {
      */
     public SettingsPanel(GameView view) {
         super(view);
-
-        this.createComponents();
-        this.setupLayout();
     }
 
     // ==================== ACCESSEURS =================== //
 
     // ==================== METHODES ===================== //
-
 
     // =============== METHODES REDEFINIES =============== //
     
@@ -73,6 +69,9 @@ public class SettingsPanel extends HSPanel {
 
     @Override
     public void setupLayout() {
+        this.createComponents();
+        
+        this.setLayout(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.gridx = 0;
         gbc.fill = GridBagConstraints.HORIZONTAL;
@@ -101,9 +100,7 @@ public class SettingsPanel extends HSPanel {
      * @since 0.1
      */
     private void eventPlay() {
-        SwingUtilities.invokeLater(() -> {
-            this.getView().setPanel(this.getView().getLevelsPanel());
-        });
+        super.getView().setPanel(super.getView().getLevelsPanel());
     }
 
     /**

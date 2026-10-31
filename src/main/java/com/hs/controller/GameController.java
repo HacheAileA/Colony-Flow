@@ -16,10 +16,10 @@ public final class GameController {
 
     // ==================== ATTRIBUTS ==================== //
 
-    /** GameModel principal */public final GameModel model;
-    /** GameView principale */public final GameView view;
+    /** GameModel principal */private final GameModel model;
+    /** GameView principale */private final GameView view;
     
-    /** Controlleur du niveau */private LevelController levelController;
+    /** Controlleur du niveau */private final LevelController levelController;
 
     // ================== CONSTRUCTEURS ================== //
 
@@ -37,12 +37,21 @@ public final class GameController {
         this.view = view;
 
         this.levelController = new LevelController(this);
+
+        this.view.setController(this);
     }
 
     // ==================== ACCESSEURS =================== //
 
-    public LevelController getLevelController() {
-        return this.levelController;
+    /**
+     * Getter du GameModel.
+     * 
+     * @return GameModel principal
+     * 
+     * @since 0.1
+     */
+    public GameModel getModel() {
+        return this.model;
     }
 
     // ==================== METHODES ===================== //

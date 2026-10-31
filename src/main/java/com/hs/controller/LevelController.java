@@ -82,8 +82,7 @@ public final class LevelController {
 
         for (int x = 0; x < this.level.getLevelImage().getWidth(); x++) {
             for (int y = 0; y < this.level.getLevelImage().getHeight(); y++) {
-                if (this.level.getLevelImage().getRGB(x, y) == box.getPixel().getBits()
-                        && this.isPixelReachable(x, y)) {
+                if (this.level.getLevelImage().getRGB(x, y) == box.getPixel().getBits() && this.isPixelReachable(x, y)) {
                     return true;
                 }
             }
@@ -93,7 +92,7 @@ public final class LevelController {
     }
 
      /**
-     * Méthode pour vérifier si une Pixel est accessible.
+     * Méthode pour vérifier si un Pixel est accessible.
      * 
      * @param x Coordonnée x
      * @param y Coordonnée y

@@ -36,7 +36,5 @@ public final class Main {
         GameModel model = new GameModel();
         GameView view = new GameView(model);
         GameController controller = new GameController(model, view);
-
-        view.setController(controller);
     }
 }

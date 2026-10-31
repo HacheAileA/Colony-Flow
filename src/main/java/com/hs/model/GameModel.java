@@ -2,8 +2,6 @@ package com.hs.model;
 
 import java.util.ArrayList;
 
-import com.hs.view.GameView;
-
 /**
  * Classe GameController gérant le modèle du jeu.
  * 
@@ -14,8 +12,6 @@ import com.hs.view.GameView;
 public final class GameModel {
 
     // ==================== ATTRIBUTS ==================== //
-
-    /** GameView principale */public GameView view;
     
     /** Nombre de niveaux totaux */public static final int NUMBER_LEVELS = 7;
     /** Liste des Levels */private final ArrayList<Level> levels;
@@ -35,17 +31,6 @@ public final class GameModel {
     }
 
     // ==================== ACCESSEURS =================== //
-    
-    /**
-     * Setter de la GameView.
-     * 
-     * @param view GameView principale
-     * 
-     * @since 0.1
-     */
-    public void setView(GameView view) {
-        this.view = view;
-    }
 
     /**
      * Getter de la liste des Levels.

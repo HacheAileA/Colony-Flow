@@ -212,7 +212,6 @@ public class LevelPanel extends HSPanel {
     public void setupLayout() {
         this.createComponents();
 
-        this.setLayout(new BorderLayout());
         this.add(this.headerSection, BorderLayout.NORTH);
         this.add(this.levelSection, BorderLayout.CENTER);
         this.add(this.boxSection, BorderLayout.SOUTH);
@@ -228,8 +227,8 @@ public class LevelPanel extends HSPanel {
      * @since 0.1
      */
     private void eventChooseBox(Box box) {
-        this.getView().controller.chooseBox(box);
+        super.getView().getController().chooseBox(box);
 
-        this.refresh();
+        super.refresh();
     }
 }
