@@ -13,6 +13,7 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+import com.hs.app.Main;
 import com.hs.model.GameModel;
 import com.hs.view.GameView;
 
@@ -56,7 +57,14 @@ public class LevelsPanel extends HSPanel {
         Dimension buttonDimension = new Dimension(170, 210);
 
         Dimension iconDimension = new Dimension((int) buttonDimension.getWidth() - 20, (int) buttonDimension.getHeight() - 20);
-        ImageIcon icon = new ImageIcon(super.getView().getModel().getLevels().get(level).getLevelImage());
+        ImageIcon icon;
+
+        if (level <= Main.getLevel()) {
+            icon = new ImageIcon(super.getView().getModel().getLevels().get(level).getLevelImage());
+            levelButton.addActionListener(e -> this.eventSelectLevel(level));
+        } else {
+            icon = new ImageIcon(GameView.loadImage("images", "lock.png"));
+        }
 
         double scale = iconDimension.getWidth() / icon.getIconWidth();
         int scaledWidth = (int) Math.round(icon.getIconWidth() * scale);
@@ -68,8 +76,6 @@ public class LevelsPanel extends HSPanel {
         levelButton.setPreferredSize(buttonDimension);
         levelButton.setMinimumSize(buttonDimension);
         levelButton.setMaximumSize(buttonDimension);
-
-        levelButton.addActionListener(e -> this.eventSelectLevel(level));
 
         return levelButton;
     }
