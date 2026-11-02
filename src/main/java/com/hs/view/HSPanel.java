@@ -1,10 +1,8 @@
-package com.hs.view.panels;
+package com.hs.view;
 
 import java.awt.BorderLayout;
 
 import javax.swing.JPanel;
-
-import com.hs.view.GameView;
 
 /**
  * Classe abstraite HSPanel permettant de créer des JPanel à partir d'un modèle.
@@ -57,7 +55,7 @@ public abstract class HSPanel extends JPanel {
      * 
      * @since 0.1
      */
-    public boolean hasAlreadyInit() {
+    protected boolean hasAlreadyInit() {
         return this.alreadyInit;
     }
 
@@ -84,7 +82,7 @@ public abstract class HSPanel extends JPanel {
      * 
      * @since 0.1
      */
-    public abstract void setupLayout();
+    protected abstract void setupLayout();
 
     /**
      * Méthode de mise à jour de l'affichage.

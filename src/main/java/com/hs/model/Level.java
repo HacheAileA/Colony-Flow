@@ -4,7 +4,7 @@ import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import com.hs.view.GameView;
+import com.hs.utils.ImageLoader;
 
 /**
  * Classe Level permettant de représenter un niveau.
@@ -36,7 +36,7 @@ public class Level {
      */
     public Level(int levelNumber) {
         this.levelNumber = levelNumber;
-        this.image = GameView.loadImage("levels", "level-" + this.levelNumber + ".png");
+        this.image = ImageLoader.load("levels", "level-" + this.levelNumber + ".png");
         this.pixels = new HashMap<>();
         this.boxVisible = new ArrayList<>();
         this.boxHidden = new ArrayList<>();

@@ -1,11 +1,7 @@
 package com.hs.view;
 
 import java.awt.Dimension;
-import java.awt.image.BufferedImage;
-import java.io.IOException;
-import java.net.URL;
 
-import javax.imageio.ImageIO;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
@@ -13,10 +9,6 @@ import javax.swing.UIManager;
 import com.hs.controller.GameController;
 import com.hs.model.GameModel;
 import com.hs.model.Level;
-import com.hs.view.panels.HSPanel;
-import com.hs.view.panels.LevelPanel;
-import com.hs.view.panels.LevelsPanel;
-import com.hs.view.panels.SettingsPanel;
 
 /**
  * Classe GameView permettant de créer toute la partie graphique.
@@ -117,7 +109,7 @@ public final class GameView extends JFrame {
      * 
      * @since 0.1
      */
-    public LevelPanel getLevelPanel() {
+    protected LevelPanel getLevelPanel() {
         return this.levelPanel;
     }
 
@@ -128,7 +120,7 @@ public final class GameView extends JFrame {
      * 
      * @since 0.1
      */
-    public void setLevelPanel(Integer number) {
+    protected void setLevelPanel(Integer number) {
         Level level = new Level(number);
         this.controller.organizeBoxOrder(level);
         this.levelPanel.setLevel(level);
@@ -141,7 +133,7 @@ public final class GameView extends JFrame {
      * 
      * @since 0.1
      */
-    public SettingsPanel getSettingsPanel() {
+    protected SettingsPanel getSettingsPanel() {
         return this.settingsPanel;
     }
 
@@ -152,35 +144,11 @@ public final class GameView extends JFrame {
      * 
      * @since 0.1
      */
-    public LevelsPanel getLevelsPanel() {
+    protected LevelsPanel getLevelsPanel() {
         return this.levelsPanel;
     }
 
     // ==================== METHODES ===================== //
-
-    /**
-     * Méthode pour charger l'image.
-     * 
-     * @param folder Nom du dossier
-     * @param name Nom du fichier
-     * 
-     * @return L'image
-     * 
-     * @since 0.1
-     */
-    public static BufferedImage loadImage(String folder, String name) {
-        try {
-            URL url = GameView.class.getResource("/" + folder + "/" + name);
-            if (url != null) {
-                return ImageIO.read(url);
-            } else {
-                throw new IOException("[ERREUR] Le chemin n'est pas valide");
-            }
-        } catch (IOException e) {
-            System.err.println("[ERREUR] Impossible de charger le niveau " + name + " : " + e.getMessage());
-        }
-        return null;    
-    }
 
     /**
      * Méthode de création des Panels.
@@ -200,14 +168,13 @@ public final class GameView extends JFrame {
      * 
      * @since 0.1
      */
-    public void setPanel(HSPanel panel) {
+    protected void setPanel(HSPanel panel) {
         SwingUtilities.invokeLater(() -> {
             if (!panel.hasAlreadyInit()) {
                 panel.setupLayout();
             }
             this.setContentPane(panel);
             this.pack();
-            this.setLocationRelativeTo(null);
             this.refresh();
         });
     }
@@ -217,7 +184,7 @@ public final class GameView extends JFrame {
      * 
      * @since 0.1
      */
-    public void refresh() {
+    protected void refresh() {
         this.revalidate();
         this.repaint();
     }

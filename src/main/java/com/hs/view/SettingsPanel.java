@@ -1,4 +1,4 @@
-package com.hs.view.panels;
+package com.hs.view;
 
 import java.awt.Dimension;
 import java.awt.Font;
@@ -8,8 +8,6 @@ import java.awt.Insets;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
-
-import com.hs.view.GameView;
 
 /**
  * Classe SettingsPanel permettant d'afficher le menu.
@@ -68,7 +66,7 @@ public class SettingsPanel extends HSPanel {
     }
 
     @Override
-    public void setupLayout() {
+    protected void setupLayout() {
         this.createComponents();
         
         this.setLayout(new GridBagLayout());
@@ -123,5 +121,4 @@ public class SettingsPanel extends HSPanel {
     private void eventQuit() {
         System.exit(0);
     }
-
 }

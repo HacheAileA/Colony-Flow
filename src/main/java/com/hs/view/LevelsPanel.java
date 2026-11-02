@@ -1,4 +1,4 @@
-package com.hs.view.panels;
+package com.hs.view;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
@@ -15,7 +15,7 @@ import javax.swing.JPanel;
 
 import com.hs.app.Main;
 import com.hs.model.GameModel;
-import com.hs.view.GameView;
+import com.hs.utils.ImageLoader;
 
 public class LevelsPanel extends HSPanel {
 
@@ -63,7 +63,7 @@ public class LevelsPanel extends HSPanel {
             icon = new ImageIcon(super.getView().getModel().getLevels().get(level).getLevelImage());
             levelButton.addActionListener(e -> this.eventSelectLevel(level));
         } else {
-            icon = new ImageIcon(GameView.loadImage("images", "lock.png"));
+            icon = new ImageIcon(ImageLoader.load("images", "lock.png"));
         }
 
         double scale = iconDimension.getWidth() / icon.getIconWidth();
@@ -99,7 +99,7 @@ public class LevelsPanel extends HSPanel {
     }
     
     @Override
-    public void setupLayout() {
+    protected void setupLayout() {
         this.createComponents();
 
         this.add(this.titleLabel, BorderLayout.NORTH);

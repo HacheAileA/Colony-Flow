@@ -1,4 +1,4 @@
-package com.hs.view.panels;
+package com.hs.view;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -19,7 +19,6 @@ import javax.swing.SwingConstants;
 import com.hs.model.Box;
 import com.hs.model.Level;
 import com.hs.utils.ThemeColors;
-import com.hs.view.GameView;
 
 /**
  * Classe LevelPanel permettant d'afficher un niveau.
@@ -219,12 +218,20 @@ public class LevelPanel extends HSPanel {
     }
 
     @Override
-    public void setupLayout() {
+    protected void setupLayout() {
+        this.refresh();
         this.createComponents();
 
         this.add(this.headerSection, BorderLayout.NORTH);
         this.add(this.levelSection, BorderLayout.CENTER);
         this.add(this.boxSection, BorderLayout.SOUTH);
+    }
+
+    @Override
+    protected void refresh() {
+        this.removeAll();
+        this.revalidate();
+        this.repaint();
     }
 
     // ==================== EVENEMENTS =================== //
