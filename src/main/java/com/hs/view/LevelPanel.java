@@ -1,4 +1,4 @@
-package com.hs.view.panels;
+package com.hs.view;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -12,13 +12,13 @@ import java.awt.image.BufferedImage;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
 import com.hs.model.Box;
 import com.hs.model.Level;
 import com.hs.utils.ThemeColors;
-import com.hs.view.GameView;
 
 /**
  * Classe LevelPanel permettant d'afficher un niveau.
@@ -27,11 +27,9 @@ import com.hs.view.GameView;
  * 
  * @version 0.1
  */
-public class LevelPanel extends JPanel {
+public class LevelPanel extends HSPanel {
 
     // ==================== ATTRIBUTS ==================== //
-
-    /** GameView principale */private GameView view;
 
     /** Niveau en cours */private Level level;
 
@@ -63,22 +61,11 @@ public class LevelPanel extends JPanel {
      * @since 0.1
      */
     public LevelPanel(GameView view, Level level) {
-        this.view = view;
+        super(view);
         this.level = level;
     }
     
     // ==================== ACCESSEURS =================== //
-
-    /**
-     * Getter de la GameView.
-     * 
-     * @return La GameView principale
-     * 
-     * @since 0.1
-     */
-    public GameView getView() {
-        return this.view;
-    }
 
     /**
      * Getter du Level.
@@ -111,13 +98,22 @@ public class LevelPanel extends JPanel {
      */
     private void createHeaderSection() {
         this.headerSection = new JPanel();
-
-        JLabel levelNumberLabel = new JLabel("Niveau " + (String.valueOf(this.level.getLevelNumber())));
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.weighty = 1.0;
         gbc.anchor = GridBagConstraints.NORTH;
 
+        JLabel levelNumberLabel = new JLabel("Niveau " + (String.valueOf(this.level.getLevelNumber())));
+        gbc.gridx = 0;
         this.headerSection.add(levelNumberLabel, gbc);
+
+        JButton restartButton = new JButton("Recommencer");
+        restartButton.addActionListener(e -> this.eventRestartLevel());
+        gbc.gridx = 1;
+        this.headerSection.add(restartButton, gbc);
+
+        JButton menuButton = new JButton("Menu");
+        menuButton.addActionListener(e -> this.eventMenu());
+        gbc.gridx = 2;
+        this.headerSection.add(menuButton, gbc);
     }
 
     /**
@@ -212,36 +208,31 @@ public class LevelPanel extends JPanel {
         return boxButton;
     }
 
-    /**
-     * Méthode de création et d'organisation des composants.
-     * 
-     * @since 0.1
-     */
-    protected void setupLayout() {
-        this.setLayout(new BorderLayout());
+    // =============== METHODES REDEFINIES =============== //
 
+    @Override
+    protected void createComponents() {
         this.createHeaderSection();
         this.createLevelSection();
         this.createBoxSection();
+    }
+
+    @Override
+    protected void setupLayout() {
+        this.refresh();
+        this.createComponents();
 
         this.add(this.headerSection, BorderLayout.NORTH);
         this.add(this.levelSection, BorderLayout.CENTER);
         this.add(this.boxSection, BorderLayout.SOUTH);
     }
 
-    /**
-     * Méthode pour rafraîchir l'écran.
-     * 
-     * @since 0.1
-     */
-    private void refresh() {
+    @Override
+    protected void refresh() {
         this.removeAll();
-        this.setupLayout();
         this.revalidate();
         this.repaint();
     }
-
-    // =============== METHODES REDEFINIES =============== //
 
     // ==================== EVENEMENTS =================== //
 
@@ -253,8 +244,31 @@ public class LevelPanel extends JPanel {
      * @since 0.1
      */
     private void eventChooseBox(Box box) {
-        this.view.controller.chooseBox(box);
+        super.getView().getController().chooseBox(box);
 
-        this.refresh();
+        super.refresh();
+    }
+
+    /**
+     * Evénement quand on clique sur le bouton pour recommencer le Level.
+     * 
+     * @since 0.1
+     */
+    private void eventRestartLevel() {
+        if (JOptionPane.showConfirmDialog(this, "Recommencer le niveau ?", "", JOptionPane.YES_NO_OPTION) == 0) {
+            this.level = super.getView().getController().restartLevel();
+            super.refresh();
+        }
+    }
+
+    /**
+     * Evénement quand on clique sur le bouton pour retourner au menu.
+     * 
+     * @since 0.1
+     */
+    private void eventMenu() {
+        if (JOptionPane.showConfirmDialog(this, "Retourner au menu ?", "", JOptionPane.YES_NO_OPTION) == 0) {
+            super.getView().setPanel(super.getView().getSettingsPanel());
+        }
     }
 }

@@ -82,8 +82,7 @@ public final class LevelController {
 
         for (int x = 0; x < this.level.getLevelImage().getWidth(); x++) {
             for (int y = 0; y < this.level.getLevelImage().getHeight(); y++) {
-                if (this.level.getLevelImage().getRGB(x, y) == box.getPixel().getBits()
-                        && this.isPixelReachable(x, y)) {
+                if (this.level.getLevelImage().getRGB(x, y) == box.getPixel().getBits() && this.isPixelReachable(x, y)) {
                     return true;
                 }
             }
@@ -93,7 +92,7 @@ public final class LevelController {
     }
 
      /**
-     * Méthode pour vérifier si une Pixel est accessible.
+     * Méthode pour vérifier si un Pixel est accessible.
      * 
      * @param x Coordonnée x
      * @param y Coordonnée y
@@ -127,7 +126,8 @@ public final class LevelController {
      * @since 0.1
      */
     protected void chooseBox(Box box) {
-        if (box != null && !box.isActive() && !this.level.getBoxVisibles().contains(box) && this.level.getBoxHidden().contains(box)) {
+        if (box != null && !box.isActive() && !this.level.getBoxVisibles().contains(box)
+                && this.level.getBoxHidden().contains(box)) {
             if (this.level.getBoxVisibles().size() < Level.MAX_BOX_VISIBLE) {
                 this.level.getBoxVisibles().add(box);
                 this.level.getBoxHidden().remove(box);
@@ -140,5 +140,18 @@ public final class LevelController {
         } else {
             System.out.println("[LOG] Impossible de choisir la box : " + box);
         }
+    }
+    
+    /**
+     * Méthode pour recommencer un Level.
+     * 
+     * @return Level recommencé
+     * 
+     * @since 0.1
+     */
+    protected Level restartLevel() {
+        this.setLevel(new Level(this.level.getLevelNumber()));
+        this.organizeBoxOrder();
+        return this.level;
     }
 }

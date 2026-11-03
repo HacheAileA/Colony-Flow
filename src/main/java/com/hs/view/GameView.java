@@ -3,15 +3,12 @@ package com.hs.view;
 import java.awt.Dimension;
 
 import javax.swing.JFrame;
-import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
 import com.hs.controller.GameController;
 import com.hs.model.GameModel;
 import com.hs.model.Level;
-import com.hs.view.panels.LevelPanel;
-import com.hs.view.panels.SettingsPanel;
 
 /**
  * Classe GameView permettant de créer toute la partie graphique.
@@ -22,14 +19,13 @@ import com.hs.view.panels.SettingsPanel;
  */
 public final class GameView extends JFrame {
 
-    // ==================== LAYOUT CONSTANTS ============= //
-
     // ==================== ATTRIBUTS ==================== //
 
-    /** GameModel principal */public final GameModel model;
-    /** GameController principal */public GameController controller;
+    /** GameModel principal */private final GameModel model;
+    /** GameController principal */private GameController controller;
 
     /** SettingsPanel */private SettingsPanel settingsPanel;
+    /** LevelsPanel */private LevelsPanel levelsPanel;
     /** LevelPanel */private LevelPanel levelPanel;
 
     // =================== CONSTRUCTEUR ================== //
@@ -44,7 +40,6 @@ public final class GameView extends JFrame {
      */
     public GameView(GameModel model) {
         this.model = model;
-        this.model.setView(this);
 
         try {
             UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
@@ -75,6 +70,28 @@ public final class GameView extends JFrame {
     // ==================== ACCESSEURS =================== //
 
     /**
+     * Getter du GameModel.
+     * 
+     * @return GameModel principal
+     * 
+     * @since 0.1
+     */
+    public GameModel getModel() {
+        return this.model;
+    }
+
+    /**
+     * Getter du GameController.
+     * 
+     * @return GameController principal
+     * 
+     * @since 0.1
+     */
+    public GameController getController() {
+        return this.controller;
+    }
+
+    /**
      * Setter du GameController.
      * 
      * @param controller GameController principal
@@ -92,7 +109,7 @@ public final class GameView extends JFrame {
      * 
      * @since 0.1
      */
-    public LevelPanel getLevelPanel() {
+    protected LevelPanel getLevelPanel() {
         return this.levelPanel;
     }
 
@@ -103,7 +120,7 @@ public final class GameView extends JFrame {
      * 
      * @since 0.1
      */
-    public void setLevelPanel(Integer number) {
+    protected void setLevelPanel(Integer number) {
         Level level = new Level(number);
         this.controller.organizeBoxOrder(level);
         this.levelPanel.setLevel(level);
@@ -116,8 +133,19 @@ public final class GameView extends JFrame {
      * 
      * @since 0.1
      */
-    public SettingsPanel getSettingsPanel() {
+    protected SettingsPanel getSettingsPanel() {
         return this.settingsPanel;
+    }
+
+    /**
+     * Getter du LevelsPanel.
+     * 
+     * @return Le LevelsPanel
+     * 
+     * @since 0.1
+     */
+    protected LevelsPanel getLevelsPanel() {
+        return this.levelsPanel;
     }
 
     // ==================== METHODES ===================== //
@@ -130,6 +158,7 @@ public final class GameView extends JFrame {
     private void createPanels() {
         this.levelPanel = new LevelPanel(this);
         this.settingsPanel = new SettingsPanel(this);
+        this.levelsPanel = new LevelsPanel(this);
     }
 
     /**
@@ -139,11 +168,15 @@ public final class GameView extends JFrame {
      * 
      * @since 0.1
      */
-    public void setPanel(JPanel panel) {
-        this.setContentPane(panel);
-        this.pack();
-        this.setLocationRelativeTo(null);
-        this.refresh();
+    protected void setPanel(HSPanel panel) {
+        SwingUtilities.invokeLater(() -> {
+            if (!panel.hasAlreadyInit()) {
+                panel.setupLayout();
+            }
+            this.setContentPane(panel);
+            this.pack();
+            this.refresh();
+        });
     }
 
     /**
@@ -151,7 +184,7 @@ public final class GameView extends JFrame {
      * 
      * @since 0.1
      */
-    private void refresh() {
+    protected void refresh() {
         this.revalidate();
         this.repaint();
     }

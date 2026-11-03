@@ -1,12 +1,10 @@
 package com.hs.model;
 
 import java.awt.image.BufferedImage;
-import java.io.IOException;
-import java.net.URL;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import javax.imageio.ImageIO;
+import com.hs.utils.ImageLoader;
 
 /**
  * Classe Level permettant de représenter un niveau.
@@ -38,7 +36,7 @@ public class Level {
      */
     public Level(int levelNumber) {
         this.levelNumber = levelNumber;
-        this.image = this.loadImage("level-" + this.levelNumber + ".png");
+        this.image = ImageLoader.load("levels", "level-" + this.levelNumber + ".png");
         this.pixels = new HashMap<>();
         this.boxVisible = new ArrayList<>();
         this.boxHidden = new ArrayList<>();
@@ -141,29 +139,6 @@ public class Level {
                 i -= n;
             }
         }
-    }
-
-    /**
-     * Méthode pour charger l'image.
-     * 
-     * @param name Nom du fichier
-     * 
-     * @return L'image
-     * 
-     * @since 0.1
-     */
-    private BufferedImage loadImage(String name) {
-        try {
-            URL url = this.getClass().getResource("/levels/" + name);
-            if (url != null) {
-                return ImageIO.read(url);
-            } else {
-                throw new IOException("[ERREUR] Le chemin n'est pas valide");
-            }
-        } catch (IOException e) {
-            System.err.println("[ERREUR] Impossible de charger le niveau " + name + " : " + e.getMessage());
-        }
-        return null;
     }
 
     // =============== METHODES REDEFINIES =============== //
