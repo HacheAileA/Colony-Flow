@@ -40,8 +40,7 @@ public class LevelPanel extends HSPanel {
     /** Panel des Box */private JPanel boxSection;
     /** Panel des Box visibles*/private JPanel boxVisibleSection;
     /** Panel des Box cachées */private JPanel boxHiddenSection;
-    /** Mémorisation des colonnes pour éviter le décalage horizontal */
-    private final Map<Box, Integer> boxColumns = new HashMap<>();
+    /** Mémorisation des colonnes pour éviter le décalage horizontal */private final Map<Box, Integer> boxColumns = new HashMap<>();
 
     // ================== CONSTRUCTEURS ================== //
 
@@ -91,6 +90,7 @@ public class LevelPanel extends HSPanel {
      */
     public void setLevel(Level level) {
         this.level = level;
+        this.boxColumns.clear();
     }
 
     // ==================== METHODES ===================== //
