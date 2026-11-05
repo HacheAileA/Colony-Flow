@@ -172,13 +172,15 @@ public class LevelPanel extends HSPanel {
         }
         int[] rowCounts = new int[Level.MAX_BOX_HIDDEN];
         for (Box box : this.level.getBoxHidden()) {
+            int col = this.boxColumns.get(box);
+            int row = rowCounts[col];
             GridBagConstraints gbc = new GridBagConstraints();
-            gbc.gridx = count % Level.MAX_BOX_HIDDEN;
-            gbc.gridy = count / Level.MAX_BOX_HIDDEN;
+            gbc.gridx = col;
+            gbc.gridy = row;
             gbc.insets = new Insets(5, 5, 5, 5);
 
-            this.boxHiddenSection.add(this.createBoxButton(box, gbc.gridy == 0), gbc);
-            count++;
+            this.boxHiddenSection.add(this.createBoxButton(box, row==0), gbc);
+            rowCounts[col]++;
         }
 
         //System.out.println(this.level);
