@@ -163,6 +163,13 @@ public class LevelPanel extends HSPanel {
         }
 
         this.boxHiddenSection = new JPanel(new GridBagLayout());
+        if (this.boxColumns.isEmpty()) {
+            int Index = 0;
+            for (Box box : this.level.getBoxHidden()) {
+                this.boxColumns.put(box, Index % Level.MAX_BOX_HIDDEN);
+                Index++;
+            }
+        }
         int count = 0;
         for (Box box : this.level.getBoxHidden()) {
             GridBagConstraints gbc = new GridBagConstraints();
