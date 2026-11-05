@@ -170,7 +170,7 @@ public class LevelPanel extends HSPanel {
                 Index++;
             }
         }
-        int count = 0;
+        int[] rowCounts = new int[Level.MAX_BOX_HIDDEN];
         for (Box box : this.level.getBoxHidden()) {
             GridBagConstraints gbc = new GridBagConstraints();
             gbc.gridx = count % Level.MAX_BOX_HIDDEN;
