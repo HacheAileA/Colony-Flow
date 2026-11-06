@@ -1,5 +1,7 @@
 package com.hs.view;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -38,6 +40,7 @@ public class LevelPanel extends HSPanel {
     /** Panel des Box */private JPanel boxSection;
     /** Panel des Box visibles*/private JPanel boxVisibleSection;
     /** Panel des Box cachées */private JPanel boxHiddenSection;
+    /** Mémorisation des colonnes pour éviter le décalage horizontal */private final Map<Box, Integer> boxColumns = new HashMap<>();
 
     // ================== CONSTRUCTEURS ================== //
 
@@ -87,6 +90,7 @@ public class LevelPanel extends HSPanel {
      */
     public void setLevel(Level level) {
         this.level = level;
+        this.boxColumns.clear();
     }
 
     // ==================== METHODES ===================== //
@@ -159,15 +163,24 @@ public class LevelPanel extends HSPanel {
         }
 
         this.boxHiddenSection = new JPanel(new GridBagLayout());
-        int count = 0;
+        if (this.boxColumns.isEmpty()) {
+            int Index = 0;
+            for (Box box : this.level.getBoxHidden()) {
+                this.boxColumns.put(box, Index % Level.MAX_BOX_HIDDEN);
+                Index++;
+            }
+        }
+        int[] rowCounts = new int[Level.MAX_BOX_HIDDEN];
         for (Box box : this.level.getBoxHidden()) {
+            int col = this.boxColumns.get(box);
+            int row = rowCounts[col];
             GridBagConstraints gbc = new GridBagConstraints();
-            gbc.gridx = count % Level.MAX_BOX_HIDDEN;
-            gbc.gridy = count / Level.MAX_BOX_HIDDEN;
+            gbc.gridx = col;
+            gbc.gridy = row;
             gbc.insets = new Insets(5, 5, 5, 5);
 
-            this.boxHiddenSection.add(this.createBoxButton(box, gbc.gridy == 0), gbc);
-            count++;
+            this.boxHiddenSection.add(this.createBoxButton(box, row==0), gbc);
+            rowCounts[col]++;
         }
 
         //System.out.println(this.level);
