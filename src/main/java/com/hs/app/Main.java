@@ -10,6 +10,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import com.hs.controller.GameController;
 import com.hs.model.GameModel;
+import com.hs.view.AppJFX;
 import com.hs.view.GameView;
 
 /**
@@ -111,8 +112,12 @@ public final class Main {
      * @since 0.1
      */
     public static void main(String[] args) {
+        /*
         GameModel model = new GameModel();
         GameView view = new GameView(model);
         GameController controller = new GameController(model, view);
+        */
+
+        AppJFX.launch();
     }
 }
