@@ -6,9 +6,11 @@ import java.net.URL;
 
 import javax.imageio.ImageIO;
 
-import com.hs.view.GameView;
+import com.hs.view.GameViewJFX;
 
 public abstract class ImageLoader {
+
+    public static String lockImageURL = "/images/lock.png";
     
     /**
      * Méthode pour charger l'image.
@@ -22,7 +24,7 @@ public abstract class ImageLoader {
      */
     public static BufferedImage load(String folder, String name) {
         try {
-            URL url = GameView.class.getResource("/" + folder + "/" + name);
+            URL url = GameViewJFX.class.getResource("/" + folder + "/" + name);
             if (url != null) {
                 return ImageIO.read(url);
             } else {
@@ -31,6 +33,10 @@ public abstract class ImageLoader {
         } catch (IOException e) {
             System.err.println("[ERREUR] Impossible de charger le niveau " + name + " : " + e.getMessage());
         }
-        return null;    
+        return null;
+    }
+
+    public static URL getUrl(String imagePath) {
+        return GameViewJFX.class.getResource(imagePath);
     }
 }

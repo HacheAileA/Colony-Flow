@@ -8,10 +8,7 @@ import java.io.IOException;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
-import com.hs.controller.GameController;
-import com.hs.model.GameModel;
-import com.hs.view.AppJFX;
-import com.hs.view.GameView;
+import com.hs.view.GameViewJFX;
 
 /**
  * Classe Main pour lancer le jeu.
@@ -112,12 +109,6 @@ public final class Main {
      * @since 0.1
      */
     public static void main(String[] args) {
-        /*
-        GameModel model = new GameModel();
-        GameView view = new GameView(model);
-        GameController controller = new GameController(model, view);
-        */
-
-        AppJFX.launch();
+        GameViewJFX.launch();
     }
 }

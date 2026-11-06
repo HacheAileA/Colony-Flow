@@ -2,38 +2,95 @@ package com.hs.view;
 
 import javafx.scene.Scene;
 import javafx.scene.layout.BorderPane;
-import javafx.stage.Stage;
 
+/**
+ * Classe abstraite HSScene permettant de créer des Scenes à partir d'un modèle.
+ * 
+ * @since 0.1
+ * 
+ * @version 0.1
+ */
 public abstract class HSScene extends Scene {
 
-    private final Stage mainStage;
+    // ==================== ATTRIBUTS ==================== //
 
-    private boolean alreadyInit;
+    /** GameViewJFX principale */private final GameViewJFX view;
 
-    protected HSScene(Stage mainStage) {
+    /** Indicateur de déja initialisé */private boolean alreadyInit;
+
+    // ================== CONSTRUCTEURS ================== //
+
+    /**
+     * Constructeur de HSScene.
+     * 
+     * @param view GameViewJFX principale
+     * 
+     * @since 0.1
+     */
+    protected HSScene(GameViewJFX view) {
         super(new BorderPane());
 
-        this.mainStage = mainStage;
+        this.view = view;
         this.alreadyInit = false;
     }
 
-    protected Stage getMainStage() {
-        return this.mainStage;
+    // ==================== ACCESSEURS =================== //
+
+    /**
+     * Getter de la GameViewJFX principale.
+     * 
+     * @return La GameViewJFX principale
+     * 
+     * @since 0.1
+     */
+    protected GameViewJFX getView() {
+        return this.view;
     }
 
+    /**
+     * Getter de l'initialisation de la Scene.
+     * 
+     * @return L'indication d'initialisation
+     * 
+     * @since 0.1
+     */
     protected boolean hasAlreadyInit() {
         return this.alreadyInit;
     }
 
+    /**
+     * Setter de l'initialisation de la Scene.
+     * 
+     * @since 0.1
+     */
     protected void setAlreadyInit() {
         this.alreadyInit = true;
     }
 
+    /**
+     * Getter du conteneur parent.
+     * 
+     * @return Le conteneur parent
+     * 
+     * @since 0.1
+     */
     protected BorderPane getParent() {
         return (BorderPane) this.getRoot();
     }
 
+    // ==================== METHODES ===================== //
+
+    /**
+     * Méthode de création des composants.
+     * 
+     * @since 0.1
+     */
     protected abstract void createComponents();
 
+    /**
+     * Méthode de création et d'organisation des composants.
+     * 
+     * @since 0.1
+     */
     protected abstract void setupLayout();
 }

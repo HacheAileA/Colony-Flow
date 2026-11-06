@@ -1,6 +1,6 @@
 package com.hs.utils;
 
-import java.awt.Color;
+import javafx.scene.paint.Color;
 
 /**
  * Classe ThemeColors permettant de récupérer le thème de couleur.
@@ -26,6 +26,6 @@ public abstract class ThemeColors {
         }
         double luminance = (color.getRed() * 0.2126) + (color.getGreen() * 0.7152) + (color.getBlue() * 0.0722);
 
-        return luminance >= 128.0;
+        return luminance >= 0.5;
     }
 }
