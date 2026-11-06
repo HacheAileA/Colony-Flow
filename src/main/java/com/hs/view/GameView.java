@@ -1,30 +1,46 @@
 package com.hs.view;
 
+import java.awt.Dimension;
+
 import javax.swing.JFrame;
-import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
 import com.hs.controller.GameController;
 import com.hs.model.GameModel;
+import com.hs.model.Level;
 
+/**
+ * Classe GameView permettant de créer toute la partie graphique.
+ * 
+ * @since 0.1
+ * 
+ * @version 0.1
+ */
 public final class GameView extends JFrame {
 
     // ==================== ATTRIBUTS ==================== //
 
-    public GameModel model;
-    public GameController controller;
+    /** GameModel principal */private final GameModel model;
+    /** GameController principal */private GameController controller;
 
-    private final int X_SCREEN_SIZE = (int) this.getToolkit().getScreenSize().getWidth();
-    private final int Y_SCREEN_SIZE = (int) this.getToolkit().getScreenSize().getHeight();
+    /** SettingsPanel */private SettingsPanel settingsPanel;
+    /** LevelsPanel */private LevelsPanel levelsPanel;
+    /** LevelPanel */private LevelPanel levelPanel;
 
-    private final int X_POSITION = 0;
-    private final int Y_POSITION = 0;
+    // =================== CONSTRUCTEUR ================== //
 
-    // ================== CONSTRUCTEUR ================== //
-
+    /**
+     * Constructeur de GameView.
+     * Initialise toute la vue du jeu.
+     * 
+     * @param model GameModel principal
+     * 
+     * @since 0.1
+     */
     public GameView(GameModel model) {
         this.model = model;
+
         try {
             UIManager.setLookAndFeel(UIManager.getCrossPlatformLookAndFeelClassName());
         } catch (Exception e) {
@@ -34,8 +50,14 @@ public final class GameView extends JFrame {
         SwingUtilities.invokeLater(() -> {
             this.setTitle("Colony Flow");
             this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            this.setPreferredSize(new Dimension(800, 1000));
 
-            this.setDefaultDisplay();
+            this.createPanels();
+            this.setPanel(this.settingsPanel);
+
+            this.pack();
+            this.setResizable(false);
+            this.setLocationRelativeTo(null);
 
             this.setFocusable(true);
             this.setVisible(true);
@@ -47,26 +69,125 @@ public final class GameView extends JFrame {
 
     // ==================== ACCESSEURS =================== //
 
+    /**
+     * Getter du GameModel.
+     * 
+     * @return GameModel principal
+     * 
+     * @since 0.1
+     */
+    public GameModel getModel() {
+        return this.model;
+    }
+
+    /**
+     * Getter du GameController.
+     * 
+     * @return GameController principal
+     * 
+     * @since 0.1
+     */
+    public GameController getController() {
+        return this.controller;
+    }
+
+    /**
+     * Setter du GameController.
+     * 
+     * @param controller GameController principal
+     * 
+     * @since 0.1
+     */
     public void setController(GameController controller) {
         this.controller = controller;
     }
 
-    // ==================== METHODES ===================== //
-
-    private void setDefaultDisplay() {
-        this.pack();
-        this.setSize(X_SCREEN_SIZE, Y_SCREEN_SIZE);
-        this.setResizable(false);
-        this.setLocation(X_POSITION, Y_POSITION);
+    /**
+     * Getter du LevelPanel.
+     * 
+     * @return Le LevelPanel
+     * 
+     * @since 0.1
+     */
+    protected LevelPanel getLevelPanel() {
+        return this.levelPanel;
     }
 
-    private void refresh() {
+    /**
+     * Setter du LevelPanel.
+     * 
+     * @param number Numéro du niveau
+     * 
+     * @since 0.1
+     */
+    protected void setLevelPanel(Integer number) {
+        Level level = new Level(number);
+        this.controller.organizeBoxOrder(level);
+        this.levelPanel.setLevel(level);
+    }
+
+    /**
+     * Getter du SettingsPanel.
+     * 
+     * @return Le SettingsPanel
+     * 
+     * @since 0.1
+     */
+    protected SettingsPanel getSettingsPanel() {
+        return this.settingsPanel;
+    }
+
+    /**
+     * Getter du LevelsPanel.
+     * 
+     * @return Le LevelsPanel
+     * 
+     * @since 0.1
+     */
+    protected LevelsPanel getLevelsPanel() {
+        return this.levelsPanel;
+    }
+
+    // ==================== METHODES ===================== //
+
+    /**
+     * Méthode de création des Panels.
+     * 
+     * @since 0.1
+     */
+    private void createPanels() {
+        this.levelPanel = new LevelPanel(this);
+        this.settingsPanel = new SettingsPanel(this);
+        this.levelsPanel = new LevelsPanel(this);
+    }
+
+    /**
+     * Méthode de changement du Panel actif.
+     * 
+     * @param panel Nouveau Panel
+     * 
+     * @since 0.1
+     */
+    protected void setPanel(HSPanel panel) {
+        SwingUtilities.invokeLater(() -> {
+            if (!panel.hasAlreadyInit()) {
+                panel.setupLayout();
+            }
+            this.setContentPane(panel);
+            this.pack();
+            this.refresh();
+        });
+    }
+
+    /**
+     * Méthode de mise à jour de l'affichage.
+     * 
+     * @since 0.1
+     */
+    protected void refresh() {
         this.revalidate();
         this.repaint();
     }
 
-    public void setPanel(JPanel panel) {
-        this.setContentPane(panel);
-        this.refresh();
-    }
+    // =============== METHODES REDEFINIES =============== //
 }
