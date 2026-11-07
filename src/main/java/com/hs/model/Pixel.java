@@ -53,6 +53,39 @@ public class Pixel {
     }
 
     /**
+     * Getter du rouge.
+     * 
+     * @return Le rouge
+     * 
+     * @since 0.1
+     */
+    public int getRed() {
+        return (this.bits >> 16) & 0xFF;
+    }
+
+    /**
+     * Getter du vert.
+     * 
+     * @return Le vert
+     * 
+     * @since 0.1
+     */
+    public int getGreen() {
+        return (this.bits >> 8) & 0xFF;
+    }
+
+    /**
+     * Getter du bleu.
+     * 
+     * @return Le bleu
+     * 
+     * @since 0.1
+     */
+    public int getBlue() {
+        return this.bits & 0xFF;
+    }
+
+    /**
      * Getter de "est ciblé par un insecte".
      * 
      * @return L'indicateur de cible

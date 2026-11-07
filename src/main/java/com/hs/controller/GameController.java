@@ -3,7 +3,7 @@ package com.hs.controller;
 import com.hs.model.Box;
 import com.hs.model.GameModel;
 import com.hs.model.Level;
-import com.hs.view.GameView;
+import com.hs.view.GameViewJFX;
 
 /**
  * Classe GameController gérant le controller du jeu.
@@ -17,7 +17,7 @@ public final class GameController {
     // ==================== ATTRIBUTS ==================== //
 
     /** GameModel principal */private final GameModel model;
-    /** GameView principale */private final GameView view;
+    /** GameView principale */private final GameViewJFX view;
     
     /** Controlleur du niveau */private final LevelController levelController;
 
@@ -32,7 +32,7 @@ public final class GameController {
      * 
      * @since 0.1
      */
-    public GameController(GameModel model, GameView view) {
+    public GameController(GameModel model, GameViewJFX view) {
         this.model = model;
         this.view = view;
 
