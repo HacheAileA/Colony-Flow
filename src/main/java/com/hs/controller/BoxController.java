@@ -1,0 +1,97 @@
+package com.hs.controller;
+
+import com.hs.model.Box;
+import com.hs.model.Level;
+import com.hs.model.Pixel;
+
+public class BoxController extends Thread {
+
+    private Box box;
+    private Level level;
+
+    protected BoxController(Level level, Box box) {
+        this.box = box;
+        this.level = level;
+    }
+
+    /**
+     * Méthode pour vérifier si une Box a une couleur accessible.
+     * 
+     * @param box Box à vérifier
+     * 
+     * @return Pixel accessible ou Pixel vide
+     * 
+     * @since 0.1
+     */
+    private Pixel isBoxReachable() {
+        if (this.box == null) {
+            return null;
+        }
+
+        for (int x = 0; x < this.level.getLevelImage().getWidth(); x++) {
+            for (int y = 0; y < this.level.getLevelImage().getHeight(); y++) {
+                Pixel pixel = new Pixel(this.level.getLevelImage().getRGB(x, y), x, y);
+                if (this.box.getPixel().equals(pixel) && this.isPixelReachable(pixel)) {
+                    return pixel;
+                }
+            }
+        }
+
+        return new Pixel();
+    }
+
+    /**
+     * Méthode pour vérifier si un Pixel est accessible.
+     * 
+     * @param pixel Pixel
+     * 
+     * @return Oui ou non
+     * 
+     * @since 0.1
+     */
+    private boolean isPixelReachable(Pixel pixel) {
+        int width = this.level.getLevelImage().getWidth();
+        int height = this.level.getLevelImage().getHeight();
+
+        int x = pixel.getX();
+        int y = pixel.getY();
+
+        if (x <= 0 || x >= width - 1 || y <= 0 || y >= height - 1) {
+            return true;
+        }
+
+        int[][] tabs = { { x, y - 1 }, { x, y + 1 }, { x - 1, y }, { x + 1, y } };
+        for (int[] tab : tabs) {
+            int rgb = this.level.getLevelImage().getRGB(tab[0], tab[1]);
+            if (new Pixel(rgb).isEmpty()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public void run() {
+        while (this.box.getRest() > 0) {
+            Pixel pixel = this.isBoxReachable();
+
+            if (pixel == null || pixel.isEmpty()) {
+                try {
+                    Thread.sleep(50);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    return;
+                }
+                continue;
+            }
+
+            this.level.getLevelImage().setRGB(pixel.getX(), pixel.getY(), Pixel.EMPTY_BITS);
+            this.box.decrementeRest();
+        }
+
+        if (this.box.getRest() == 0) {
+            this.level.getBoxVisibles().remove(this.box);
+        }
+    }
+    
+}

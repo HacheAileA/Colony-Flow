@@ -7,6 +7,7 @@ import java.util.HashMap;
 import com.hs.model.Box;
 import com.hs.model.Level;
 import com.hs.model.Pixel;
+import com.hs.view.LevelScene;
 
 public final class LevelController {
 
@@ -83,58 +84,6 @@ public final class LevelController {
     }
 
     /**
-     * Méthode pour vérifier si une Box a une couleur accessible.
-     * 
-     * @param box Box à vérifier
-     * 
-     * @return Oui ou non
-     * 
-     * @since 0.1
-     */
-    private boolean isBoxReachable(Box box) {
-        if (box == null) {
-            return true;
-        }
-
-        for (int x = 0; x < this.level.getLevelImage().getWidth(); x++) {
-            for (int y = 0; y < this.level.getLevelImage().getHeight(); y++) {
-                if (box.getPixel().equals(new Pixel(this.level.getLevelImage().getRGB(x, y))) && this.isPixelReachable(x, y)) {
-                    return true;
-                }
-            }
-        }
-
-        return false;
-    }
-
-     /**
-     * Méthode pour vérifier si un Pixel est accessible.
-     * 
-     * @param x Coordonnée x
-     * @param y Coordonnée y
-     * 
-     * @return Oui ou non
-     * 
-     * @since 0.1
-     */
-    private boolean isPixelReachable(int x, int y) {
-        int width = this.level.getLevelImage().getWidth();
-        int height = this.level.getLevelImage().getHeight();
-        if (x <= 0 || x >= width - 1 || y <= 0 || y >= height - 1) {
-            return true;
-        }
-
-        int[][] tabs = { { x, y - 1 }, { x, y + 1 }, { x - 1, y }, { x + 1, y } };
-        for (int[] tab : tabs) {
-            int rgb = this.level.getLevelImage().getRGB(tab[0], tab[1]);
-            if (new Pixel(rgb).isEmpty()) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /**
      * Méthode d'action quand le joueur choisit une Box.
      * 
      * @param box Box choisie
@@ -142,14 +91,15 @@ public final class LevelController {
      * @since 0.1
      */
     protected void chooseBox(Box box) {
-        if (box != null && !box.isActive() && !this.level.getBoxVisibles().contains(box)
-                && this.level.getBoxHidden().contains(box)) {
+        if (box != null && !box.isActive() && !this.level.getBoxVisibles().contains(box) && this.level.getBoxHidden().contains(box)) {
             if (this.level.getBoxVisibles().size() < Level.MAX_BOX_VISIBLE) {
                 this.level.getBoxVisibles().add(box);
                 this.level.getBoxHidden().remove(box);
 
                 box.setActive();
                 System.out.println("[LOG] Déplacement de la box : " + box);
+
+                Thread.ofVirtual().start(() -> new BoxController(this.level, box).start());
             } else {
                 System.out.println("[LOG] Aucune place disponible pour la box : " + box);
             }
