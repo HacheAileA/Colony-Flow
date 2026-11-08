@@ -149,43 +149,35 @@ public class LevelScene extends HSScene {
         this.boxSection = new GridPane();
         Insets insets = new Insets(5, 10, 5, 10);
 
-        int indexVisible = 0;
-        for (Box box : this.level.getBoxVisibles()) {
+        int visibleIndex = 0;
+        for (Box box : this.level.getBoxVisibles()){
             Button boxButton = this.createBoxButton(box, false);
             GridPane.setMargin(boxButton, insets);
-            this.boxSection.add(boxButton, indexVisible, 0);
-            indexVisible++;
+            this.boxSection.add(boxButton, visibleIndex, 0);
+            visibleIndex++;
         }
 
-        if (this.boxColumns.isEmpty()) {
+        if (this.boxColumns.isEmpty()){
             int index = 0;
-            for (Box box : this.level.getBoxHidden()) {
+            for (Box box : this.level.getBoxHidden()){
                 this.boxColumns.put(box, index % Level.MAX_BOX_HIDDEN);
                 index++;
             }
         }
 
-        if (this.boxColumns.isEmpty()){
-            int index = 0;
-            for(Box box : this.level.getBoxHidden()){
-                this.boxColumns.put(box, index % Level.MAX_BOX_HIDDEN);
-                index ++;
-            }
-        }
-        int[] rowCounts = new int[Level.MAX_BOX_HIDDEN];
-        for (Box box : this.level.getBoxHidden()) {
+        int [] rowCounts = new int [Level.MAX_BOX_HIDDEN];
+        for (Box box : this.level.getBoxHidden()){
             int col = this.boxColumns.get(box);
-            int row = rowCounts[col] +1;
+            int row = rowCounts [col] + 1;
 
-            Button boxButton = this.createBoxButton(box, row == 0);
+            Button boxButton= this.createBoxButton(box, row==1);
             GridPane.setMargin(boxButton, insets);
-            boxHiddenSection.add(boxButton, col, row);
+            this.boxSection.add(boxButton, col, row);
             rowCounts[col]++;
         }
 
-        this.boxSection.add(boxVisibleSection, 0, 0);
-        this.boxSection.add(boxHiddenSection, 0, 1);
-    }
+        this.boxSection.setAlignment(Pos.CENTER);
+        }
 
     /**
      * Méthode de création d'un bouton.
