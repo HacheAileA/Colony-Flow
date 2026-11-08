@@ -157,7 +157,6 @@ public class LevelScene extends HSScene {
             indexVisible++;
         }
 
-        GridPane boxHiddenSection = new GridPane();
         if (this.boxColumns.isEmpty()) {
             int index = 0;
             for (Box box : this.level.getBoxHidden()) {
