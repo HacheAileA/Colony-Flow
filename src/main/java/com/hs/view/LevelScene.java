@@ -164,6 +164,14 @@ public class LevelScene extends HSScene {
                 index++;
             }
         }
+
+        if (this.boxColumns.isEmpty()){
+            int index = 0;
+            for(Box box : this.level.getBoxHidden()){
+                this.boxColumns.put(box, index % Level.MAX_BOX_HIDDEN);
+                index ++;
+            }
+        }
         int[] rowCounts = new int[Level.MAX_BOX_HIDDEN];
         for (Box box : this.level.getBoxHidden()) {
             int col = this.boxColumns.get(box);
