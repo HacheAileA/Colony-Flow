@@ -149,13 +149,13 @@ public class LevelScene extends HSScene {
         this.boxSection = new GridPane();
         Insets insets = new Insets(5, 10, 5, 10);
 
-        HBox boxVisibleSection = new HBox();
+        int indexVisible = 0;
         for (Box box : this.level.getBoxVisibles()) {
             Button boxButton = this.createBoxButton(box, false);
-            HBox.setMargin(boxButton, insets);
-            boxVisibleSection.getChildren().add(boxButton);
+            GridPane.setMargin(boxButton, insets);
+            this.boxSection.add(boxButton, indexVisible, 0);
+            indexVisible++;
         }
-        boxVisibleSection.setMinHeight(100);
 
         GridPane boxHiddenSection = new GridPane();
         if (this.boxColumns.isEmpty()) {
