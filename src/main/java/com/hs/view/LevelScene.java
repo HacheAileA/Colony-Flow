@@ -18,14 +18,12 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.paint.Color;
 
-import java.net.URL;
 import java.util.HashMap;
 import java.util.Map;
 
 import com.hs.model.Box;
 import com.hs.model.Level;
 import com.hs.model.Pixel;
-import com.hs.utils.ImageLoader;
 import com.hs.utils.ImagePainter;
 import com.hs.utils.ThemeColors;
 
@@ -130,12 +128,9 @@ public class LevelScene extends HSScene {
     private void createLevelSection() {
         this.levelSection = new GridPane();
 
-        String imagePath = "/levels/level-" + this.level.getLevelNumber() + ".png";
-        URL imageUrl = ImageLoader.getUrl(imagePath);
-
         int imgSize = 500;
 
-        Canvas canvas = ImagePainter.drawInCanvas(imgSize, imgSize, imageUrl);
+        Canvas canvas = ImagePainter.drawInCanvas(imgSize, imgSize, this.level.getLevelImage());
 
         this.levelSection.add(canvas, 0, 0);
     }
