@@ -1,19 +1,33 @@
 package com.hs.model;
 
 /**
- * Classe Pixel permettant de représenter un pixel avec une couleur et un indicateur de cible.
+ * Classe Pixel permettant de représenter un pixel avec une couleur, un indicateur de cible et des coordonnées.
  * 
  * @since 0.1
  * 
- * @version 0.1
+ * @version 0.2
  */
 public class Pixel {
+
+    // ================ CLASSES INTERNES ================= //
+
+    private class Coordonnees {
+        
+        private int x;
+        private int y;
+
+        private Coordonnees(int x, int y) {
+            this.x = x;
+            this.y = y;
+        }
+    }
     
     // ==================== ATTRIBUTS ==================== //
 
     /** Couleur avec 8-bits de précision */private int bits;
     /** Pixel ciblé par un insecte */private boolean isTarget;
-
+    /** Coordonnées dans l'image du niveau */private Coordonnees coordonnees;
+    
     /** Pixel vide */public static final int EMPTY_BITS = -1;
 
     // ================== CONSTRUCTEURS ================== //
@@ -37,6 +51,13 @@ public class Pixel {
     public Pixel(int bits) {
         this.bits = bits;
         this.isTarget = false;
+        this.coordonnees = null;
+    }
+
+    public Pixel(int bits, int x, int y) {
+        this.bits = bits;
+        this.isTarget = false;
+        this.coordonnees = new Coordonnees(x, y);
     }
 
     // ==================== ACCESSEURS =================== //
@@ -114,6 +135,14 @@ public class Pixel {
      */
     public void setEmpty() {
         this.bits = EMPTY_BITS;
+    }
+
+    public int getX() {
+        return (this.coordonnees != null) ? this.coordonnees.x : -1;
+    }
+
+    public int getY() {
+        return (this.coordonnees != null) ? this.coordonnees.y : -1;
     }
 
     // ==================== METHODES ===================== //

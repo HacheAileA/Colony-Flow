@@ -1,9 +1,12 @@
 package com.hs.controller;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+
 import com.hs.model.Box;
 import com.hs.model.Level;
 import com.hs.model.Pixel;
-import com.hs.utils.RandomizeList;
 
 public final class LevelController {
 
@@ -49,21 +52,34 @@ public final class LevelController {
      * @since 0.1
      */
     protected void organizeBoxOrder() {
-        boolean ok = false;
-        int max = 0;
-        do {
-            RandomizeList.randomize(this.level.getBoxHidden());
+        ArrayList<Pixel> pixels = new ArrayList<>();
 
-            for (int i = 0; i < Level.MAX_BOX_HIDDEN; i++) {
-                Box box = this.level.getBoxHidden().get(i);
+        for (int x = 0; x < this.level.getLevelImage().getWidth(); x++) {
+            for (int y = 0; y < this.level.getLevelImage().getHeight(); y++) {
+                pixels.add(new Pixel(this.level.getLevelImage().getRGB(x, y), x, y));
+            }
+        }
 
-                if (this.isBoxReachable(box)) {
-                    ok = true;
+        Collections.shuffle(pixels);
+
+        HashMap<Box, Integer> hiddenBoxes = new HashMap<>();
+        ArrayList<Box> res = new ArrayList<>();
+
+        for (Pixel pixel : pixels) {
+            int color = this.level.getLevelImage().getRGB(pixel.getX(), pixel.getY());
+
+            for (Box box : this.level.getBoxHidden()) {
+                int count = hiddenBoxes.getOrDefault(box, 0);
+
+                if (box.getPixel().equals(new Pixel(color)) && count < box.getRest()) {
+                    hiddenBoxes.put(box, count + 1);
+                    res.add(box);
                     break;
                 }
-                max++;
             }
-        } while (!ok && max < 50);
+        }
+
+        Collections.reverse(res);
     }
 
     /**
@@ -82,7 +98,7 @@ public final class LevelController {
 
         for (int x = 0; x < this.level.getLevelImage().getWidth(); x++) {
             for (int y = 0; y < this.level.getLevelImage().getHeight(); y++) {
-                if (this.level.getLevelImage().getRGB(x, y) == box.getPixel().getBits() && this.isPixelReachable(x, y)) {
+                if (box.getPixel().equals(new Pixel(this.level.getLevelImage().getRGB(x, y))) && this.isPixelReachable(x, y)) {
                     return true;
                 }
             }
@@ -101,22 +117,22 @@ public final class LevelController {
      * 
      * @since 0.1
      */
-     private boolean isPixelReachable(int x, int y) {
-         int width = this.level.getLevelImage().getWidth();
-         int height = this.level.getLevelImage().getHeight();
-         if (x <= 0 || x >= width - 1 || y <= 0 || y >= height - 1) {
-             return true;
-         }
+    private boolean isPixelReachable(int x, int y) {
+        int width = this.level.getLevelImage().getWidth();
+        int height = this.level.getLevelImage().getHeight();
+        if (x <= 0 || x >= width - 1 || y <= 0 || y >= height - 1) {
+            return true;
+        }
 
-         int[][] tabs = { { x, y - 1 }, { x, y + 1 }, { x - 1, y }, { x + 1, y } };
-         for (int[] tab : tabs) {
-             int rgb = this.level.getLevelImage().getRGB(tab[0], tab[1]);
-             if (new Pixel(rgb).isEmpty()) {
-                 return true;
-             }
-         }
-         return false;
-     }
+        int[][] tabs = { { x, y - 1 }, { x, y + 1 }, { x - 1, y }, { x + 1, y } };
+        for (int[] tab : tabs) {
+            int rgb = this.level.getLevelImage().getRGB(tab[0], tab[1]);
+            if (new Pixel(rgb).isEmpty()) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     /**
      * Méthode d'action quand le joueur choisit une Box.
