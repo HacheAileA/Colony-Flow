@@ -12,5 +12,10 @@ import com.google.gson.JsonObject;
 
 
 public class UserConfig {
+
+    // ==================== ATTRIBUTS ==================== //
+
+    /** Fichier de configuration */private static final File CONFIG_FILE = new File("config.json");
+    /** Outil pour lire et écrire */private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     
 }
