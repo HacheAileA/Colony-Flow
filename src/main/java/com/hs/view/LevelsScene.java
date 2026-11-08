@@ -10,7 +10,6 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 
-import com.hs.app.Main;
 import com.hs.app.UserConfig;
 import com.hs.model.GameModel;
 import com.hs.utils.ImageLoader;
