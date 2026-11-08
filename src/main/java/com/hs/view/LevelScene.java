@@ -175,7 +175,7 @@ public class LevelScene extends HSScene {
         int[] rowCounts = new int[Level.MAX_BOX_HIDDEN];
         for (Box box : this.level.getBoxHidden()) {
             int col = this.boxColumns.get(box);
-            int row = rowCounts[col];
+            int row = rowCounts[col] +1;
 
             Button boxButton = this.createBoxButton(box, row == 0);
             GridPane.setMargin(boxButton, insets);
