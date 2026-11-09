@@ -4,6 +4,7 @@ import com.hs.model.Box;
 import com.hs.model.Level;
 import com.hs.model.Pixel;
 import com.hs.utils.RandomizeList;
+import java.util.logging.Logger;
 
 public final class LevelController {
 
