@@ -93,7 +93,8 @@ public final class LevelController {
     /**
      * Méthode d'action quand le joueur choisit une Box.
      * 
-     * @param box Box choisie
+     * @param box   Box choisie
+     * @param scene LevelScene actuelle
      * 
      * @since 0.1
      */
