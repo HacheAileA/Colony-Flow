@@ -41,7 +41,7 @@ public class UserConfig {
             }
 
         } catch (IOException e) {
-            System.err.println("[ERREUR] Impossible de récupérer le fichier config.json");
+            LOGGER.severe("[ERREUR] Impossible de récupérer le fichier config.json");
         }
 
         return new JsonObject();
@@ -58,7 +58,7 @@ public class UserConfig {
         try (FileWriter writer = new FileWriter(CONFIG_FILE)) {
             GSON.toJson(json, writer);
         } catch (IOException e) {
-            System.err.println("[ERREUR] Impossible d'écrire dans le fichier config.json");
+            LOGGER.severe("[ERREUR] Impossible d'écrire dans le fichier config.json");
         }
     }
 
