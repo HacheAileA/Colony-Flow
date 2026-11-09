@@ -14,6 +14,8 @@ public class BoxController implements Runnable {
     private LevelController controller;
     private LevelScene scene;
 
+    private static int DELAY = 5;
+
     protected BoxController(Box box, LevelController controller, LevelScene scene) {
         this.box = box;
         this.controller = controller;
@@ -99,7 +101,7 @@ public class BoxController implements Runnable {
             Platform.runLater(() -> this.scene.refresh());
 
             try {
-                Thread.currentThread().sleep(50);
+                Thread.sleep(BoxController.DELAY);
             } catch (InterruptedException e) {
                 return;
             }

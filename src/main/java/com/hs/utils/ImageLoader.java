@@ -3,6 +3,7 @@ package com.hs.utils;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.net.URL;
+import java.util.logging.Logger;
 
 import javax.imageio.ImageIO;
 
@@ -11,6 +12,8 @@ import com.hs.view.GameViewJFX;
 public abstract class ImageLoader {
 
     public static String lockImageURL = "/images/lock.png";
+
+    /** Logger de la classe */private static final Logger LOGGER = Logger.getLogger(ImageLoader.class.getName());
     
     /**
      * Méthode pour charger l'image.
@@ -31,7 +34,7 @@ public abstract class ImageLoader {
                 throw new IOException("[ERREUR] Le chemin n'est pas valide");
             }
         } catch (IOException e) {
-            System.err.println("[ERREUR] Impossible de charger le niveau " + name + " : " + e.getMessage());
+            LOGGER.severe("Impossible de charger le niveau " + name + " : " + e.getMessage());
         }
         return null;
     }
