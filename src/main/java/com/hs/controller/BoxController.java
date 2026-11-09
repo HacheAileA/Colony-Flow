@@ -27,8 +27,6 @@ public class BoxController implements Runnable {
     /**
      * Méthode pour vérifier si une Box a une couleur accessible.
      * 
-     * @param box Box à vérifier
-     * 
      * @return Pixel accessible ou Pixel vide
      * 
      * @since 0.1
