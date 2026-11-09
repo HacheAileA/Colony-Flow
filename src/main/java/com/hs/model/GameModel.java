@@ -1,6 +1,7 @@
 package com.hs.model;
 
 import java.util.ArrayList;
+import java.io.File;
 
 /**
  * Classe GameController gérant le modèle du jeu.
