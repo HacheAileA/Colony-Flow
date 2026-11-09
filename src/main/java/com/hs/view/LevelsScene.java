@@ -10,7 +10,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 
-import com.hs.app.Main;
+import com.hs.app.UserConfig;
 import com.hs.model.GameModel;
 import com.hs.utils.ImageLoader;
 import com.hs.utils.ImagePainter;
@@ -66,7 +66,7 @@ public class LevelsScene extends HSScene {
         Dimension2D buttonDimension = new Dimension2D(imgSize + gapSize, imgSize + gapSize);
 
         String imagePath;
-        if (level <= Main.getLevel()) {
+        if (level <= UserConfig.getLevel()) {
             imagePath = "/levels/level-" + level + ".png";
             levelButton.setOnAction(e -> this.eventSelectLevel(level));
         } else {
