@@ -22,6 +22,7 @@ public class UserConfig {
 
     // ==================== METHODES ===================== //
 
+    private UserConfig(){}
     /**
      * Getter du fichier de configuration.
      *
