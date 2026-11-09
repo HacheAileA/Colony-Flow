@@ -25,7 +25,6 @@ public class Pixel {
     // ==================== ATTRIBUTS ==================== //
 
     /** Couleur avec 8-bits de précision */private int bits;
-    /** Pixel ciblé par un insecte */private boolean isTarget;
     /** Coordonnées dans l'image du niveau */private Coordonnees coordonnees;
     
     /** Pixel vide */public static final int EMPTY_BITS = -1;
@@ -50,13 +49,11 @@ public class Pixel {
      */
     public Pixel(int bits) {
         this.bits = bits;
-        this.isTarget = false;
         this.coordonnees = null;
     }
 
     public Pixel(int bits, int x, int y) {
         this.bits = bits;
-        this.isTarget = false;
         this.coordonnees = new Coordonnees(x, y);
     }
 
@@ -104,17 +101,6 @@ public class Pixel {
      */
     public int getBlue() {
         return this.bits & 0xFF;
-    }
-
-    /**
-     * Getter de "est ciblé par un insecte".
-     * 
-     * @return L'indicateur de cible
-     * 
-     * @since 0.1
-     */
-    public boolean hasTargeted() {
-        return this.isTarget;
     }
 
     /**

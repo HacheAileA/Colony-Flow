@@ -81,9 +81,20 @@ public class BoxController implements Runnable {
     @Override
     public void run() {
         while (this.box.getRest() > 0) {
-            Pixel pixel = this.isBoxReachable();
+            Pixel pixel;
 
-            if (pixel == null || pixel.isEmpty()) {
+            synchronized (this.level.getLevelImage()) {
+                pixel = this.isBoxReachable();
+
+                if ((pixel != null && !pixel.isEmpty())) {
+                    this.level.getLevelImage().setRGB(pixel.getX(), pixel.getY(), Pixel.EMPTY_BITS);
+                    this.box.decrementeRest();
+                } else {
+                    pixel = null;
+                }
+            }
+
+            if (pixel == null) {
                 try {
                     Thread.sleep(50);
                 } catch (InterruptedException _) {
@@ -93,9 +104,6 @@ public class BoxController implements Runnable {
                 continue;
             }
 
-            this.level.getLevelImage().setRGB(pixel.getX(), pixel.getY(), Pixel.EMPTY_BITS);
-            this.box.decrementeRest();
-            
             Platform.runLater(() -> this.scene.refresh());
 
             try {
