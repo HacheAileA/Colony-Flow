@@ -76,10 +76,6 @@ public class SettingsScene extends HSScene {
     @Override
     protected void setupLayout() {
         this.createComponents();
-
-        this.menu.setAlignment(Pos.CENTER);
-        super.getParent().setCenter(menu);
-
         super.setAlreadyInit();
     }
 
