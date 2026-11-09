@@ -18,7 +18,7 @@ public class UserConfig {
 
     /** Fichier de configuration */private static final File CONFIG_FILE = new File("config.json");
     /** Outil pour lire et écrire */private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    
+    /** Logger de la classe */private static final Logger LOGGER = Logger.getLogger(UserConfig.class.getName());
 
     // ==================== METHODES ===================== //
 
