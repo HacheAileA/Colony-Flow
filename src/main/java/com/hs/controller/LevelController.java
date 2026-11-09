@@ -14,6 +14,8 @@ public final class LevelController {
     
     /** Niveau en cours */private Level level;
 
+    /** Logger de la classe */private static final Logger LOGGER = Logger.getLogger(LevelController.class.getName());
+
     // ================== CONSTRUCTEURS ================== //
 
     /**
