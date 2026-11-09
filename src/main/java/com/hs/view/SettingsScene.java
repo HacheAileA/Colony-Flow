@@ -18,7 +18,7 @@ import javafx.scene.text.FontWeight;
  * 
  * @since 0.1
  * 
- * @version 0.1
+ * @version 0.2
  */
 public class SettingsScene extends HSScene {
 
@@ -63,11 +63,14 @@ public class SettingsScene extends HSScene {
         settingsButton.setOnAction(e -> this.eventSettings());
         quitButton.setOnAction(e -> this.eventQuit());
 
-        this.menu = new VBox(titleLabel, playButton, settingsButton, quitButton);
+        VBox localMenu = new VBox(titleLabel, playButton, settingsButton, quitButton);
         for (Node node : this.menu.getChildren()) {
             BorderPane.setAlignment(node, Pos.CENTER);
             VBox.setMargin(node, (node instanceof Label) ? new Insets(0, 0, 60, 0) : new Insets(10, 0, 10, 0));
         }
+
+        localMenu.setAlignment(Pos.CENTER);
+        super.getParent().setCenter(localMenu);
     }
 
     @Override
