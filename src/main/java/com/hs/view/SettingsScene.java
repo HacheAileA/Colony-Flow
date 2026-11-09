@@ -22,10 +22,6 @@ import javafx.scene.text.FontWeight;
  */
 public class SettingsScene extends HSScene {
 
-    // ==================== ATTRIBUTS ==================== //
-        
-    /** Menu des boutons */private VBox menu;
-
     // ================== CONSTRUCTEURS ================== //
 
     /**
@@ -64,7 +60,7 @@ public class SettingsScene extends HSScene {
         quitButton.setOnAction(e -> this.eventQuit());
 
         VBox localMenu = new VBox(titleLabel, playButton, settingsButton, quitButton);
-        for (Node node : this.menu.getChildren()) {
+        for (Node node : localMenu.getChildren()) {
             BorderPane.setAlignment(node, Pos.CENTER);
             VBox.setMargin(node, (node instanceof Label) ? new Insets(0, 0, 60, 0) : new Insets(10, 0, 10, 0));
         }
