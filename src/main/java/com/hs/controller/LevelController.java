@@ -4,6 +4,7 @@ import com.hs.model.Box;
 import com.hs.model.Level;
 import com.hs.model.Pixel;
 import com.hs.utils.RandomizeList;
+import java.util.logging.Logger;
 
 public final class LevelController {
 
@@ -12,6 +13,8 @@ public final class LevelController {
     /** GameController principal */private GameController controller;
     
     /** Niveau en cours */private Level level;
+
+    /** Logger de la classe */private static final Logger LOGGER = Logger.getLogger(LevelController.class.getName());
 
     // ================== CONSTRUCTEURS ================== //
 
@@ -133,12 +136,12 @@ public final class LevelController {
                 this.level.getBoxHidden().remove(box);
 
                 box.setActive();
-                System.out.println("[LOG] Déplacement de la box : " + box);
+                LOGGER.info("Déplacement de la box : " + box);
             } else {
-                System.out.println("[LOG] Aucune place disponible pour la box : " + box);
+                LOGGER.warning("Aucune place disponible pour la box : " + box);
             }
         } else {
-            System.out.println("[LOG] Impossible de choisir la box : " + box);
+            LOGGER.warning("Impossible de choisir la box : " + box);
         }
     }
     
