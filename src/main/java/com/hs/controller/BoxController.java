@@ -11,11 +11,12 @@ public class BoxController implements Runnable {
 
     private Box box;
     private Level level;
+    private LevelController controller;
     private LevelScene scene;
 
-    protected BoxController(Level level, Box box, LevelScene scene) {
+    protected BoxController(Box box, LevelController controller, LevelScene scene) {
         this.box = box;
-        this.level = level;
+        this.level = controller.getLevel();
 
         this.scene = scene;
     }
@@ -84,7 +85,7 @@ public class BoxController implements Runnable {
             if (pixel == null || pixel.isEmpty()) {
                 try {
                     Thread.sleep(50);
-                } catch (InterruptedException e) {
+                } catch (InterruptedException _) {
                     Thread.currentThread().interrupt();
                     return;
                 }
@@ -95,10 +96,15 @@ public class BoxController implements Runnable {
             this.box.decrementeRest();
             
             Platform.runLater(() -> this.scene.refresh());
+
+            try {
+                Thread.currentThread().sleep(50);
+            } catch (InterruptedException e) {
+            }
         }
 
         if (this.box.getRest() == 0) {
-            this.level.getBoxVisibles().remove(this.box);
+            this.controller.removeEmptyBox(box);
         }
 
         Platform.runLater(() -> this.scene.refresh());

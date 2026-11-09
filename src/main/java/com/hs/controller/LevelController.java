@@ -34,6 +34,9 @@ public final class LevelController {
 
     // ==================== ACCESSEURS =================== //
 
+    protected Level getLevel() {
+        return this.level;
+    }
     /**
      * Setter du Level.
      * 
@@ -99,13 +102,17 @@ public final class LevelController {
                 box.setActive();
                 System.out.println("[LOG] Déplacement de la box : " + box);
 
-                new Thread(new BoxController(this.level, box, scene), box.getPixel().toString()).start();
+                new Thread(new BoxController(box, this, scene)).start();
             } else {
                 System.out.println("[LOG] Aucune place disponible pour la box : " + box);
             }
         } else {
             System.out.println("[LOG] Impossible de choisir la box : " + box);
         }
+    }
+    
+    protected void removeEmptyBox(Box box) {
+        this.level.getBoxVisibles().remove(box);
     }
     
     /**
