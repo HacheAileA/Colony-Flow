@@ -3,15 +3,21 @@ package com.hs.controller;
 import com.hs.model.Box;
 import com.hs.model.Level;
 import com.hs.model.Pixel;
+import com.hs.view.LevelScene;
 
-public class BoxController extends Thread {
+import javafx.application.Platform;
+
+public class BoxController implements Runnable {
 
     private Box box;
     private Level level;
+    private LevelScene scene;
 
-    protected BoxController(Level level, Box box) {
+    protected BoxController(Level level, Box box, LevelScene scene) {
         this.box = box;
         this.level = level;
+
+        this.scene = scene;
     }
 
     /**
@@ -87,11 +93,15 @@ public class BoxController extends Thread {
 
             this.level.getLevelImage().setRGB(pixel.getX(), pixel.getY(), Pixel.EMPTY_BITS);
             this.box.decrementeRest();
+            
+            Platform.runLater(() -> this.scene.refresh());
         }
 
         if (this.box.getRest() == 0) {
             this.level.getBoxVisibles().remove(this.box);
         }
+
+        Platform.runLater(() -> this.scene.refresh());
     }
     
 }

@@ -44,6 +44,7 @@ public class LevelScene extends HSScene {
     /** Section de l'image */private GridPane levelSection;
     /** Section des Box */private GridPane boxSection;
 
+    Canvas canvas;
     /** Mémorisation des colonnes pour éviter le décalage horizontal */private final Map<Box, Integer> boxColumns = new HashMap<>();
 
     // ================== CONSTRUCTEURS ================== //
@@ -129,10 +130,9 @@ public class LevelScene extends HSScene {
         this.levelSection = new GridPane();
 
         int imgSize = 500;
-
-        Canvas canvas = ImagePainter.drawInCanvas(imgSize, imgSize, this.level.getLevelImage());
-
-        this.levelSection.add(canvas, 0, 0);
+        this.canvas = ImagePainter.drawInCanvas(imgSize, imgSize, this.level.getLevelImage());
+        
+        this.levelSection.add(this.canvas, 0, 0);
     }
 
     /**
@@ -207,6 +207,10 @@ public class LevelScene extends HSScene {
         return boxButton;
     }
 
+    public void refresh() {
+        this.setupLayout();
+    }
+
     // =============== METHODES REDEFINIES =============== //
 
     @Override
@@ -241,7 +245,7 @@ public class LevelScene extends HSScene {
      * @since 0.1
      */
     private void eventChooseBox(Box box) {
-        super.getView().getController().chooseBox(box);
+        super.getView().getController().chooseBox(box, this);
         this.setupLayout();
     }
 

@@ -90,7 +90,7 @@ public final class LevelController {
      * 
      * @since 0.1
      */
-    protected void chooseBox(Box box) {
+    protected void chooseBox(Box box, LevelScene scene) {
         if (box != null && !box.isActive() && !this.level.getBoxVisibles().contains(box) && this.level.getBoxHidden().contains(box)) {
             if (this.level.getBoxVisibles().size() < Level.MAX_BOX_VISIBLE) {
                 this.level.getBoxVisibles().add(box);
@@ -99,7 +99,7 @@ public final class LevelController {
                 box.setActive();
                 System.out.println("[LOG] Déplacement de la box : " + box);
 
-                Thread.ofVirtual().start(() -> new BoxController(this.level, box).start());
+                new Thread(new BoxController(this.level, box, scene), box.getPixel().toString()).start();
             } else {
                 System.out.println("[LOG] Aucune place disponible pour la box : " + box);
             }
