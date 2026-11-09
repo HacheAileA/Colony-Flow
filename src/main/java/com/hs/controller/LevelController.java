@@ -136,12 +136,12 @@ public final class LevelController {
                 this.level.getBoxHidden().remove(box);
 
                 box.setActive();
-                LOGGER.info("[LOG] Déplacement de la box : " + box);
+                LOGGER.info("Déplacement de la box : " + box);
             } else {
-                LOGGER.warning("[LOG] Aucune place disponible pour la box : " + box);
+                LOGGER.warning("Aucune place disponible pour la box : " + box);
             }
         } else {
-            LOGGER.warning("[LOG] Impossible de choisir la box : " + box);
+            LOGGER.warning("Impossible de choisir la box : " + box);
         }
     }
     
