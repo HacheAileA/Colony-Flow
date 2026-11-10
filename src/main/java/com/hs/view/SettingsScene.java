@@ -29,7 +29,7 @@ public class SettingsScene extends HSScene {
      * 
      * @param view GameViewJFX principale
      * 
-     * @since 0.1
+     * @since 0.2
      */
     public SettingsScene(GameViewJFX view) {
         super(view);
@@ -80,7 +80,7 @@ public class SettingsScene extends HSScene {
      /**
      * Evenement lors du clic sur le bouton Jouer (Choix du niveau).
      * 
-     * @since 0.1
+     * @since 0.2
      */
      private void eventPlay() {
         super.getView().setScene(super.getView().getLevelsScene());
@@ -89,7 +89,7 @@ public class SettingsScene extends HSScene {
     /**
      * Evenement lors du clic sur le bouton Paramètres.
      * 
-     * @since 0.1
+     * @since 0.2
      */
     private void eventSettings() {
         Alert alert = new Alert(AlertType.INFORMATION);

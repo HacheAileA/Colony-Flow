@@ -31,7 +31,7 @@ public abstract class ImageLoader {
      * 
      * @return L'image
      * 
-     * @since 0.1
+     * @since 0.2
      */
     public static BufferedImage load(String folder, String name) {
         try {

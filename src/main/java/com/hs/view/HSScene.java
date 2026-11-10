@@ -8,7 +8,7 @@ import javafx.scene.layout.BorderPane;
  * 
  * @since 0.1
  * 
- * @version 0.1
+ * @version 0.2
  */
 public abstract class HSScene extends Scene {
 
@@ -25,7 +25,7 @@ public abstract class HSScene extends Scene {
      * 
      * @param view GameViewJFX principale
      * 
-     * @since 0.1
+     * @since 0.2
      */
     protected HSScene(GameViewJFX view) {
         super(new BorderPane());
@@ -41,7 +41,7 @@ public abstract class HSScene extends Scene {
      * 
      * @return La GameViewJFX principale
      * 
-     * @since 0.1
+     * @since 0.2
      */
     protected GameViewJFX getView() {
         return this.view;
@@ -83,14 +83,14 @@ public abstract class HSScene extends Scene {
     /**
      * Méthode de création des composants.
      * 
-     * @since 0.1
+     * @since 0.2
      */
     protected abstract void createComponents();
 
     /**
      * Méthode de création et d'organisation des composants.
      * 
-     * @since 0.1
+     * @since 0.2
      */
     protected abstract void setupLayout();
 }

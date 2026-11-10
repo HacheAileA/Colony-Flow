@@ -13,7 +13,7 @@ import javafx.stage.Stage;
  * 
  * @since 0.1
  * 
- * @version 0.1
+ * @version 0.2
  */
 public class GameViewJFX extends Application {
 
@@ -70,7 +70,7 @@ public class GameViewJFX extends Application {
      * 
      * @return Le LevelScene
      * 
-     * @since 0.1
+     * @since 0.2
      */
     protected LevelScene getLevelScene() {
         return this.levelScene;
@@ -81,7 +81,7 @@ public class GameViewJFX extends Application {
      * 
      * @param number Numéro du niveau
      * 
-     * @since 0.1
+     * @since 0.2
      */
     protected void setLevelScene(Integer number) {
         Level level = new Level(number);
@@ -94,7 +94,7 @@ public class GameViewJFX extends Application {
      * 
      * @return Le LevelsScene
      * 
-     * @since 0.1
+     * @since 0.2
      */
     protected LevelsScene getLevelsScene() {
         return this.levelsScene;
@@ -105,7 +105,7 @@ public class GameViewJFX extends Application {
      * 
      * @return Le SettingsScene
      * 
-     * @since 0.1
+     * @since 0.2
      */
     protected SettingsScene getSettingsScene() {
         return this.settingsScene;
@@ -116,7 +116,7 @@ public class GameViewJFX extends Application {
     /**
      * Méthode pour lancer l'affichage.
      * 
-     * @since 0.1
+     * @since 0.2
      */
     public static void launch() {
         Application.launch();
@@ -125,7 +125,7 @@ public class GameViewJFX extends Application {
     /**
      * Méthode de création des Scenes.
      * 
-     * @since 0.1
+     * @since 0.2
      */
     private void createScenes() {
         this.levelScene = new LevelScene(this);
@@ -138,7 +138,7 @@ public class GameViewJFX extends Application {
      * 
      * @param scene Nouvelle Scene
      * 
-     * @since 0.1
+     * @since 0.2
      */
     protected void setScene(HSScene scene) {
         if (!scene.hasAlreadyInit()) {
@@ -156,7 +156,7 @@ public class GameViewJFX extends Application {
      * 
      * @see javafx.application.Application#start(javafx.stage.Stage)
      * 
-     * @since 0.1
+     * @since 0.2
      */
     @Override
     public void start(Stage mainStage) {

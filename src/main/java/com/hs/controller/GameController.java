@@ -11,7 +11,7 @@ import com.hs.view.LevelScene;
  * 
  * @since 0.1
  * 
- * @version 0.1
+ * @version 0.2
  */
 public final class GameController {
 
@@ -31,7 +31,7 @@ public final class GameController {
      * @param model GameModel principal
      * @param view GameView principale
      * 
-     * @since 0.1
+     * @since 0.2
      */
     public GameController(GameModel model, GameViewJFX view) {
         this.model = model;

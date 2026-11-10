@@ -36,7 +36,7 @@ public class ImagePainter {
      * 
      * @return Le Canvas JavaFX contenant l'image dessinée.
      * 
-     * @since 0.1
+     * @since 0.2
      */
     public static Canvas drawInCanvas(double width, double height, URL url) {
         Canvas canvas = new Canvas(width, height);
@@ -68,7 +68,7 @@ public class ImagePainter {
      * 
      * @return Le Canvas JavaFX contenant l'image dessinée.
      * 
-     * @since 0.1
+     * @since 0.2
      */
     public static Canvas drawInCanvas(double width, double height, BufferedImage bufferedImage) {
         Canvas canvas = new Canvas(width, height);
