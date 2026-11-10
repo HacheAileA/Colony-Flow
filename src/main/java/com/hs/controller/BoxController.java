@@ -7,15 +7,41 @@ import com.hs.view.LevelScene;
 
 import javafx.application.Platform;
 
+
+/**
+ * Contrôleur gérant l'animation et la logique de suppressions des pixels d'une Box.
+ * 
+ * @version 0.2
+ */
 public class BoxController implements Runnable {
 
+    // ==================== ATTRIBUTS ==================== //
+
+    /** La box géréé par le contrôleur*/
     private Box box;
+
+    /**Le niveau en cours */
     private Level level;
+
+    /** Contrôleur principal du niveau */
     private LevelController controller;
+
+    /** La vue à actualiser */
     private LevelScene scene;
 
+    /** Délai d'attente (en ms) entre la suppression de deux pixels */
     private static int DELAY = 5;
 
+        // ================== CONSTRUCTEURS ================== //
+
+    /**
+     * 
+     * @param box La box à vider.
+     * @param controller Le LevelController qui gère la partie.
+     * @param scene La LevelScene à refresh.
+     * 
+     * @since 0.1
+     */
     protected BoxController(Box box, LevelController controller, LevelScene scene) {
         this.box = box;
         this.controller = controller;
@@ -24,6 +50,7 @@ public class BoxController implements Runnable {
         this.scene = scene;
     }
 
+        // ==================== METHODES ===================== //
     /**
      * Méthode pour vérifier si une Box a une couleur accessible.
      * 
@@ -78,6 +105,11 @@ public class BoxController implements Runnable {
         return false;
     }
 
+    /** 
+     * Entrée du Thread.
+     * Cherche des pixels accessibles appartenant à la Box, s'occupe de les effacer 
+     * et refresh l'interface graphique jusqu'à ce que la Box soit vide.
+     */
     @Override
     public void run() {
         while (this.box.getRest() > 0) {
