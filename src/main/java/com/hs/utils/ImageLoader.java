@@ -9,11 +9,19 @@ import javax.imageio.ImageIO;
 
 import com.hs.view.GameViewJFX;
 
+/** 
+ * Classe gérant le chargement des images.
+ * 
+ * @version 0.2
+ */
 public abstract class ImageLoader {
+    // ==================== ATTRIBUTS ==================== //
 
+    /** Chemin vers l'image d'un niveau verrouillé*/
     public static String lockImageURL = "/images/lock.png";
 
-    /** Logger de la classe */private static final Logger LOGGER = Logger.getLogger(ImageLoader.class.getName());
+    /** Logger de la classe */
+    private static final Logger LOGGER = Logger.getLogger(ImageLoader.class.getName());
     
     /**
      * Méthode pour charger l'image.

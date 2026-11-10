@@ -8,8 +8,36 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.image.WritableImage;
 
+
+/**
+ * Classe gérant la conversion et le dessin d'images sur un Canvas JavaFX. 
+ * 
+ * @version 0.1
+ */
 public class ImagePainter {
-    
+
+        // ================== CONSTRUCTEURS ================== //
+
+        /** 
+         * Constructeur privé (classe utilitaire).
+         * 
+         * @since 0.2
+         */
+        private ImagePainter(){}
+
+        // ==================== METHODES ===================== //
+
+    /**
+     * Crée un Canvas JavaFX et y dessine une image chargée depuis une URL.
+     * 
+     * @param width  Largeur souhaitée.
+     * @param height Hauteur souhaitée.
+     * @param url    URL pointant vers le fichier image source.
+     * 
+     * @return Le Canvas JavaFX contenant l'image dessinée.
+     * 
+     * @since 0.1
+     */
     public static Canvas drawInCanvas(double width, double height, URL url) {
         Canvas canvas = new Canvas(width, height);
         GraphicsContext graphicsContext = canvas.getGraphicsContext2D();
@@ -30,6 +58,18 @@ public class ImagePainter {
         return canvas;
     }
 
+
+    /**
+     * Convertit et dessine un BufferedImage dans un Canvas.
+     * 
+     * @param width         Largeur souhaitée.
+     * @param height        Hauteur souhaitée.
+     * @param bufferedImage Image AWT à convertir et dessiner.
+     * 
+     * @return Le Canvas JavaFX contenant l'image dessinée.
+     * 
+     * @since 0.1
+     */
     public static Canvas drawInCanvas(double width, double height, BufferedImage bufferedImage) {
         Canvas canvas = new Canvas(width, height);
         GraphicsContext graphicsContext = canvas.getGraphicsContext2D();
