@@ -16,6 +16,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.RowConstraints;
 import javafx.scene.paint.Color;
 
 import java.util.HashMap;
@@ -142,6 +143,13 @@ public class LevelScene extends HSScene {
      */
     private void createBoxSection() {
         this.boxSection = new GridPane();
+
+        int gap = 120;
+        RowConstraints visibleRow = new RowConstraints(gap);
+        visibleRow.setMinHeight(gap);
+        visibleRow.setMaxHeight(gap);
+        this.boxSection.getRowConstraints().add(visibleRow);
+
         Insets insets = new Insets(5, 10, 5, 10);
 
         int visibleIndex = 0;
