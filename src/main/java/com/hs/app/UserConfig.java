@@ -11,6 +11,11 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 
+/** 
+ * Classe gérant la sauvegarde et le chargement de la configuration.
+ * 
+ * @version 0.2
+ */
 
 public class UserConfig {
 
@@ -22,7 +27,13 @@ public class UserConfig {
 
     // ==================== METHODES ===================== //
 
+    /**
+     * Constructeur privé pour empêcher l'instanciation de la classe.
+     * 
+     * @since 0.1
+     */
     private UserConfig(){}
+    
     /**
      * Getter du fichier de configuration.
      *
