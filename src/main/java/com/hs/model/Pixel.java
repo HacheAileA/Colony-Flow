@@ -75,7 +75,7 @@ public class Pixel {
      * 
      * @return Le rouge
      * 
-     * @since 0.1
+     * @since 0.2
      */
     public int getRed() {
         return (this.bits >> 16) & 0xFF;
@@ -86,7 +86,7 @@ public class Pixel {
      * 
      * @return Le vert
      * 
-     * @since 0.1
+     * @since 0.2
      */
     public int getGreen() {
         return (this.bits >> 8) & 0xFF;
@@ -97,7 +97,7 @@ public class Pixel {
      * 
      * @return Le bleu
      * 
-     * @since 0.1
+     * @since 0.2
      */
     public int getBlue() {
         return this.bits & 0xFF;

@@ -32,7 +32,7 @@ import com.hs.utils.ThemeColors;
  * 
  * @since 0.1
  * 
- * @version 0.1
+ * @version 0.2
  */
 public class LevelScene extends HSScene {
 
@@ -54,7 +54,7 @@ public class LevelScene extends HSScene {
      * 
      * @param view GameViewJFX principale
      * 
-     * @since 0.1
+     * @since 0.2
      */
     public LevelScene(GameViewJFX view) {
         this(view, null);
@@ -66,7 +66,7 @@ public class LevelScene extends HSScene {
      * @param view  GameViewJFX principale
      * @param level Niveau
      * 
-     * @since 0.1
+     * @since 0.2
      */
     public LevelScene(GameViewJFX view, Level level) {
         super(view);
@@ -103,7 +103,7 @@ public class LevelScene extends HSScene {
     /**
      * Méthode de création de la section du haut.
      * 
-     * @since 0.1
+     * @since 0.2
      */
     private void createHeaderSection() {
         Label levelNumberLabel = new Label("Niveau" + (String.valueOf(this.level.getLevelNumber())));
@@ -124,7 +124,7 @@ public class LevelScene extends HSScene {
     /**
      * Méthode de création de la section de l'image.
      * 
-     * @since 0.1
+     * @since 0.2
      */
     private void createLevelSection() {
         this.levelSection = new GridPane();
@@ -138,7 +138,7 @@ public class LevelScene extends HSScene {
     /**
      * Méthode de création de la section des Box.
      * 
-     * @since 0.1
+     * @since 0.2
      */
     private void createBoxSection() {
         this.boxSection = new GridPane();
@@ -182,7 +182,7 @@ public class LevelScene extends HSScene {
      * 
      * @return Bouton créé
      * 
-     * @since 0.1
+     * @since 0.2
      */
     private Button createBoxButton(Box box, boolean isFirstLine) {
         Button boxButton = new Button(String.valueOf(box.getRest()));
@@ -241,7 +241,7 @@ public class LevelScene extends HSScene {
      * 
      * @param box Box cliquée
      * 
-     * @since 0.1
+     * @since 0.2
      */
     private void eventChooseBox(Box box) {
         super.getView().getController().chooseBox(box, this);
@@ -251,7 +251,7 @@ public class LevelScene extends HSScene {
     /**
      * Evénement quand on clique sur le bouton pour recommencer le Level.
      * 
-     * @since 0.1
+     * @since 0.2
      */
     private void eventRestartLevel() {
         Alert alert = new Alert(AlertType.CONFIRMATION);
@@ -267,7 +267,7 @@ public class LevelScene extends HSScene {
     /**
      * Evénement quand on clique sur le bouton pour retourner au menu.
      * 
-     * @since 0.1
+     * @since 0.2
      */
     private void eventMenu() {
         Alert alert = new Alert(AlertType.CONFIRMATION);

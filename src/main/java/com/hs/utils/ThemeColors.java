@@ -7,7 +7,7 @@ import javafx.scene.paint.Color;
  * 
  * @since 0.1
  * 
- * @version 0.1
+ * @version 0.2
  */
 public abstract class ThemeColors {
     
@@ -18,7 +18,7 @@ public abstract class ThemeColors {
      * 
      * @return La couleur noire ou blanche
      * 
-     * @since 0.1
+     * @since 0.2
      */
     public static boolean isLightColor(Color color) {
         if (color == null) {

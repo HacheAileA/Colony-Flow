@@ -20,7 +20,7 @@ import com.hs.utils.ImagePainter;
  * 
  * @since 0.1
  * 
- * @version 0.1
+ * @version 0.2
  */
 public class LevelsScene extends HSScene {
 
@@ -38,7 +38,7 @@ public class LevelsScene extends HSScene {
      * 
      * @param view GameViewJFX principale
      * 
-     * @since 0.1
+     * @since 0.2
      */
     public LevelsScene(GameViewJFX view) {
         super(view);
@@ -55,7 +55,7 @@ public class LevelsScene extends HSScene {
      * 
      * @return Bouton
      * 
-     * @since 0.1
+     * @since 0.2
      */
     private Button createLevelButton(int level) {
         Button levelButton = new Button();
@@ -120,7 +120,7 @@ public class LevelsScene extends HSScene {
      * 
      * @param level Niveau choisi
      * 
-     * @since 0.1
+     * @since 0.2
      */
     private void eventSelectLevel(int level) {
         super.getView().setLevelScene(level);

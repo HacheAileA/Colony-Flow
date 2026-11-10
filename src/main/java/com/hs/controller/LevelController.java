@@ -11,6 +11,14 @@ import com.hs.view.LevelScene;
 
 import java.util.logging.Logger;
 
+
+/**
+ * Classe LevelController gérant la logique et le déroulement d'un niveau du jeu.
+ * 
+ * @since 0.1
+ * 
+ * @version 0.1
+ */
 public final class LevelController {
 
     // ==================== ATTRIBUTS ==================== //
@@ -38,6 +46,12 @@ public final class LevelController {
 
     // ==================== ACCESSEURS =================== //
 
+    /** Retourne le niveau en cours.
+     * 
+     * @return le level en cours.
+     * 
+     * @since 0.1
+     */
     protected Level getLevel() {
         return this.level;
     }
@@ -116,6 +130,13 @@ public final class LevelController {
         }
     }
     
+    /** 
+     * Retire une Box vide de la liste des visiblesBox
+     * 
+     * @param box La box à retirer.
+     * 
+     * @since 0.2
+     */
     protected void removeEmptyBox(Box box) {
         this.level.getBoxVisibles().remove(box);
     }
