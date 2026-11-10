@@ -4,6 +4,7 @@ import com.hs.model.Box;
 import com.hs.model.GameModel;
 import com.hs.model.Level;
 import com.hs.view.GameViewJFX;
+import com.hs.view.LevelScene;
 
 /**
  * Classe GameController gérant le controller du jeu.
@@ -72,12 +73,13 @@ public final class GameController {
     /**
      * Méthode pour utiliser une Box
      * 
-     * @param box Box choisie
+     * @param box   Box choisie
+     * @param scene LevelScene actuelle
      * 
      * @since 0.1
      */
-    public void chooseBox(Box box) {
-        this.levelController.chooseBox(box);
+    public void chooseBox(Box box, LevelScene scene) {
+        this.levelController.chooseBox(box, scene);
     }
 
     /**
