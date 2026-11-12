@@ -1,24 +1,24 @@
 package com.hs.view;
 
-import java.util.logging.Logger;
-
-import com.hs.app.UserConfig;
-import com.hs.model.GameModel;
-
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.RadioButton;
 import javafx.scene.control.TextField;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
+
+import com.hs.app.UserConfig;
+import com.hs.model.GameModel;
 
 /**
  * Classe SettingsScene permettant d'afficher les paramètres.
@@ -30,8 +30,6 @@ import javafx.scene.text.FontWeight;
 public class SettingsScene extends HSScene {
 
     // ==================== ATTRIBUTS ==================== //
-
-    /** Logger de la classe */private static final Logger LOGGER = Logger.getLogger(SettingsScene.class.getName());
 
     // ================== CONSTRUCTEURS ================== //
 
@@ -62,6 +60,7 @@ public class SettingsScene extends HSScene {
         TextField levelField = new TextField("");
         Button okButton = new Button("OK");
 
+        levelField.setPromptText("Entrez un niveau");
         okButton.setOnAction(e -> this.eventSaveLevel(levelField.getText()));
 
         HBox levelGroup = new HBox(20, levelLabel, levelField, okButton);
@@ -183,9 +182,12 @@ public class SettingsScene extends HSScene {
      */
     private void eventSaveLevel(String level) {
         try {
-            UserConfig.setLevelValue(Math.clamp(Integer.parseInt(level), 0, GameModel.NUMBER_LEVELS));
+            Integer value = Integer.parseInt(level);
+            UserConfig.setLevelValue(Math.clamp(value, 1, GameModel.NUMBER_LEVELS));
         } catch (NumberFormatException e) {
-            LOGGER.warning("[WARNING] La valeur entrée ne peut pas être convertie en entier");
+            Alert alert = new Alert(AlertType.WARNING);
+            alert.setContentText(e.getMessage());
+            alert.showAndWait();
         }
     }
 
