@@ -140,22 +140,33 @@ public class Level {
             }
         }
     }
-
-    public boolean isVictory(){
-        for (Integer count : this.pixels.values()){
-            if (count > 0){ // compteur du nbr de pixels restants
+/**
+     * Vérifie si le joueur a gagné.
+     * 
+     * @return true si tous les pixels sont recouverts, false sinon
+     * @since 0.2
+     */
+    public boolean isVictory() {
+        for (Integer count : this.pixels.values()) {
+            if (count > 0) {
                 return false;
             }
         }
         return true;
     }
 
-    public boolean isDefeat(){
-        if(isVictory()){
+    /**
+     * Vérifie si le joueur a perdu.
+     * 
+     * @return true si défaite, false sinon
+     * @since 0.2
+     */
+    public boolean isDefeat() {
+        if (isVictory()) {
             return false;
         }
-        if (this.boxVisible.isEmpty() && this.boxHidden.isEmpty()){ // cas ou il n'y a plus aucune boite et qu'il n'a pas gagné, donc perdu.
-            return true; // il manque des cas à vérif comme le fait qu'il y'ait encore des box mais que ces boites ne permettent plus d'atteindre la solution.
+        if (this.boxVisible.isEmpty() && this.boxHidden.isEmpty()) {
+            return true;
         }
         return false;
     }
