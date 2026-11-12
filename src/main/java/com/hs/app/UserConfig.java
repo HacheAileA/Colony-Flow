@@ -48,7 +48,7 @@ public class UserConfig {
 
     // ==================== ATTRIBUTS ==================== //
 
-    /** Fichier de configuration */private static final File CONFIG_FILE = new File("config.json");
+    /** Fichier de configuration */private static File CONFIG_FILE = new File("config.json");
     /** Outil pour lire et écrire */private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     /** Logger de la classe */private static final Logger LOGGER = Logger.getLogger(UserConfig.class.getName());
         
@@ -64,9 +64,11 @@ public class UserConfig {
      * @since 0.2
      */
     static {
-        UserConfig.LEVEL_VALUE = new Parameter("level", 5);
+        UserConfig.LEVEL_VALUE = new Parameter("level", 1);
         UserConfig.SOUND_VALUE = new Parameter("sound", 100);
         UserConfig.ANIMATIONS_VALUE = new Parameter("animations", 5);
+
+        UserConfig.initConfig();
     }
 
     /**
@@ -120,6 +122,22 @@ public class UserConfig {
     }
 
     // ==================== METHODES ===================== //
+
+    protected static void initConfig() {
+        JsonObject json = getConfig();
+
+        if (!json.has(LEVEL_VALUE.label)) {
+            json.addProperty(LEVEL_VALUE.label, LEVEL_VALUE.value);
+        }
+        if (!json.has(SOUND_VALUE.label)) {
+            json.addProperty(SOUND_VALUE.label, SOUND_VALUE.value);
+        }
+        if (!json.has(ANIMATIONS_VALUE.label)) {
+            json.addProperty(ANIMATIONS_VALUE.label, ANIMATIONS_VALUE.value);
+        }
+
+        setConfig(json);
+    }
 
     // ===== LEVEL ===== //
 
