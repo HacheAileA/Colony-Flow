@@ -66,7 +66,7 @@ public class LevelsScene extends HSScene {
         Dimension2D buttonDimension = new Dimension2D(imgSize + gapSize, imgSize + gapSize);
 
         String imagePath;
-        if (level <= UserConfig.getLevelValue()) {
+        if (level <= UserConfig.getValue(UserConfig.Parameter.LEVEL_VALUE)) {
             imagePath = "/levels/level-" + level + ".png";
             levelButton.setOnAction(e -> this.eventSelectLevel(level));
         } else {

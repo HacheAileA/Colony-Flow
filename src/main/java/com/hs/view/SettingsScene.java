@@ -123,6 +123,7 @@ public class SettingsScene extends HSScene {
         animationsSlowButton.setToggleGroup(animationsOptionGroup);
         animationsMediumButton.setToggleGroup(animationsOptionGroup);
         animationsSpeedButton.setToggleGroup(animationsOptionGroup);
+        animationsUltraSpeedutton.setToggleGroup(animationsOptionGroup);
 
         HBox animationsGroup = new HBox(20, animationsLabel, animationsSlowButton, animationsMediumButton, animationsSpeedButton, animationsUltraSpeedutton);
         animationsGroup.setAlignment(Pos.CENTER);
@@ -183,7 +184,7 @@ public class SettingsScene extends HSScene {
     private void eventSaveLevel(String level) {
         try {
             Integer value = Integer.parseInt(level);
-            UserConfig.setLevelValue(Math.clamp(value, 1, GameModel.NUMBER_LEVELS));
+            UserConfig.setValue(UserConfig.Parameter.LEVEL_VALUE, Math.clamp(value, 1, GameModel.NUMBER_LEVELS));
         } catch (NumberFormatException e) {
             Alert alert = new Alert(AlertType.WARNING);
             alert.setContentText(e.getMessage());
@@ -197,7 +198,7 @@ public class SettingsScene extends HSScene {
      * @since 0.2
      */
     private void eventSaveSound(boolean state) {
-        UserConfig.setSoundValue(state ? 1 : 0);
+        UserConfig.setValue(UserConfig.Parameter.SOUND_VALUE, state ? 1 : 0);
     }
 
     /**
@@ -206,6 +207,6 @@ public class SettingsScene extends HSScene {
      * @since 0.2
      */
     private void eventSaveAnimationsDelay(int delay) {
-        UserConfig.setAnimationValue(delay);
+        UserConfig.setValue(UserConfig.Parameter.ANIMATIONS_VALUE, delay);
     }
 }

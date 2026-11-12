@@ -27,10 +27,13 @@ public class UserConfig {
      * 
      * @version 0.2
      */
-    private static final class Parameter {
-        
+    public enum Parameter {
+        LEVEL_VALUE("level", 1),
+        SOUND_VALUE("sound", 100),
+        ANIMATIONS_VALUE("animations", 5);
+
         /** Nom du paramètre */private final String label;
-        /** Valeur du paramètre */private Integer value;
+        /** Valeur du paramètre */private final Integer value;
 
         /**
          * Constructeur d'un Parameter.
@@ -51,10 +54,6 @@ public class UserConfig {
     /** Fichier de configuration */private static File CONFIG_FILE = new File("config.json");
     /** Outil pour lire et écrire */private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     /** Logger de la classe */private static final Logger LOGGER = Logger.getLogger(UserConfig.class.getName());
-        
-    /** Parameter pour le niveau */private static Parameter LEVEL_VALUE;
-    /** Parameter pour le son */private static Parameter SOUND_VALUE;
-    /** Parameter pour les animations */private static Parameter ANIMATIONS_VALUE;
 
     // ================== CONSTRUCTEURS ================== //
 
@@ -64,10 +63,6 @@ public class UserConfig {
      * @since 0.2
      */
     static {
-        UserConfig.LEVEL_VALUE = new Parameter("level", 1);
-        UserConfig.SOUND_VALUE = new Parameter("sound", 100);
-        UserConfig.ANIMATIONS_VALUE = new Parameter("animations", 5);
-
         UserConfig.initConfig();
     }
 
@@ -126,14 +121,10 @@ public class UserConfig {
     protected static void initConfig() {
         JsonObject json = getConfig();
 
-        if (!json.has(LEVEL_VALUE.label)) {
-            json.addProperty(LEVEL_VALUE.label, LEVEL_VALUE.value);
-        }
-        if (!json.has(SOUND_VALUE.label)) {
-            json.addProperty(SOUND_VALUE.label, SOUND_VALUE.value);
-        }
-        if (!json.has(ANIMATIONS_VALUE.label)) {
-            json.addProperty(ANIMATIONS_VALUE.label, ANIMATIONS_VALUE.value);
+        for (Parameter parameter : Parameter.values()) {
+            if (!json.has(parameter.label)) {
+                json.addProperty(parameter.label, parameter.value);
+            }
         }
 
         setConfig(json);
@@ -142,96 +133,30 @@ public class UserConfig {
     // ===== LEVEL ===== //
 
     /**
-     * Getter du niveau du jeu.
+     * Getter d'un Parameter.
      *
-     * @return Le niveau du jeu
+     * @return Un Parameter du jeu
      *
-     * @since 0.1
+     * @since 0.2
      */
-    public static int getLevelValue() {
+    public static int getValue(Parameter parameter) {
         JsonObject json = UserConfig.getConfig();
-        Parameter parameter = UserConfig.LEVEL_VALUE;
 
         return (json.has(parameter.label)) ? json.get(parameter.label).getAsInt() : parameter.value;
     }
 
     /**
-     * Setter du niveau du jeu.
+     * Setter du Parameter du jeu.
      *
-     * @param level Niveau du jeu
-     *
-     * @since 0.1
-     */
-    public static void setLevelValue(int level) {
-        JsonObject json = UserConfig.getConfig();
-        Parameter parameter = UserConfig.LEVEL_VALUE;
-
-        parameter.value = level;
-        json.addProperty(parameter.label, parameter.value);
-        UserConfig.setConfig(json);
-    }
-
-    // ===== SOUND ===== //
-
-    /**
-     * Getter du son du jeu.
-     *
-     * @return Le son du jeu
+     * @param parameter Parameter du jeu
+     * @param value Nouvelle valeur
      *
      * @since 0.2
      */
-    public static int getSoundValue() {
+    public static void setValue(Parameter parameter, Integer value) {
         JsonObject json = UserConfig.getConfig();
-        Parameter parameter = UserConfig.SOUND_VALUE;
 
-        return (json.has(parameter.label)) ? json.get(parameter.label).getAsInt() : parameter.value;
-    }
-
-    /**
-     * Setter du son du jeu.
-     *
-     * @param sound Son du jeu
-     *
-     * @since 0.2
-     */
-    public static void setSoundValue(int sound) {
-        JsonObject json = UserConfig.getConfig();
-        Parameter parameter = UserConfig.SOUND_VALUE;
-
-        parameter.value = sound;
-        json.addProperty(parameter.label, parameter.value);
-        UserConfig.setConfig(json);
-    }
-
-    // ===== ANIMATIONS ===== //
-
-    /**
-     * Getter de la durée des animations du jeu.
-     *
-     * @return La durée des animations du jeu
-     *
-     * @since 0.2
-     */
-    public static int getAnimationValue() {
-        JsonObject json = UserConfig.getConfig();
-        Parameter parameter = UserConfig.ANIMATIONS_VALUE;
-
-        return (json.has(parameter.label)) ? json.get(parameter.label).getAsInt() : parameter.value;
-    }
-
-    /**
-     * Setter de la durée des animations du jeu.
-     *
-     * @param animations Durée des animations du jeu
-     *
-     * @since 0.2
-     */
-    public static void setAnimationValue(int animations) {
-        JsonObject json = UserConfig.getConfig();
-        Parameter parameter = UserConfig.ANIMATIONS_VALUE;
-
-        parameter.value = animations;
-        json.addProperty(parameter.label, parameter.value);
+        json.addProperty(parameter.label, value);
         UserConfig.setConfig(json);
     }
 }

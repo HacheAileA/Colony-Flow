@@ -1,5 +1,5 @@
 {
-  "sound": 0,
-  "animations": 5,
-  "level": 1
+  "level": 1,
+  "sound": 100,
+  "animations": 5
 }

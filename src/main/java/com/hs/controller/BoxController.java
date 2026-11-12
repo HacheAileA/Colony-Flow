@@ -119,7 +119,7 @@ public class BoxController implements Runnable {
 
             if (pixel == null) {
                 try {
-                    Thread.sleep(50);
+                    Thread.sleep(UserConfig.getValue(UserConfig.Parameter.ANIMATIONS_VALUE));
                 } catch (InterruptedException _) {
                     Thread.currentThread().interrupt();
                     return;
@@ -130,7 +130,7 @@ public class BoxController implements Runnable {
             Platform.runLater(() -> this.scene.refresh());
 
             try {
-                Thread.sleep(UserConfig.getAnimationValue());
+                Thread.sleep(UserConfig.getValue(UserConfig.Parameter.ANIMATIONS_VALUE));
             } catch (InterruptedException e) {
                 return;
             }

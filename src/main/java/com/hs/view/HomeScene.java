@@ -31,8 +31,6 @@ public class HomeScene extends HSScene {
      */
     public HomeScene(GameViewJFX view) {
         super(view);
-
-        this.getStylesheets().add(this.getClass().getResource("/styles/button.css").toExternalForm());
     }
 
     // ==================== ACCESSEURS =================== //
@@ -62,7 +60,7 @@ public class HomeScene extends HSScene {
         VBox localMenu = new VBox(titleLabel, playButton, settingsButton, quitButton);
         for (Node node : localMenu.getChildren()) {
             if (node instanceof Button) {
-                node.getStyleClass().add("settings-button");
+                node.getStyleClass().add("home-buttons");
             }
             BorderPane.setAlignment(node, Pos.CENTER);
             VBox.setMargin(node, (node instanceof Label) ? new Insets(0, 0, 60, 0) : new Insets(10, 0, 10, 0));

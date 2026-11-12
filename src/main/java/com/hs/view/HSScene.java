@@ -32,6 +32,8 @@ public abstract class HSScene extends Scene {
 
         this.view = view;
         this.alreadyInit = false;
+
+        this.getStylesheets().add(this.getClass().getResource("/styles/button.css").toExternalForm());
     }
 
     // ==================== ACCESSEURS =================== //
