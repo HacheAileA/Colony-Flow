@@ -1,26 +1,37 @@
 package com.hs.view;
 
+import java.util.logging.Logger;
+
+import com.hs.app.UserConfig;
+import com.hs.model.GameModel;
+
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.Alert.AlertType;
+import javafx.scene.control.RadioButton;
+import javafx.scene.control.TextField;
+import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 
 /**
- * Classe SettingsScene permettant d'afficher le menu.
+ * Classe SettingsScene permettant d'afficher les paramètres.
  * 
- * @since 0.1
+ * @since 0.2
  * 
  * @version 0.2
  */
 public class SettingsScene extends HSScene {
+
+    // ==================== ATTRIBUTS ==================== //
+
+    /** Logger de la classe */private static final Logger LOGGER = Logger.getLogger(SettingsScene.class.getName());
 
     // ================== CONSTRUCTEURS ================== //
 
@@ -39,27 +50,105 @@ public class SettingsScene extends HSScene {
 
     // ==================== METHODES ===================== //
 
+    /**
+     * Méthode pour créer la ligne concernant la modification du niveau atteint.
+     * 
+     * @return Ligne de paramètre
+     * 
+     * @since 0.2
+     */
+    private HBox createLevelSection() {
+        Label levelLabel = new Label("Dernier niveau");
+        TextField levelField = new TextField("");
+        Button okButton = new Button("OK");
+
+        okButton.setOnAction(e -> this.eventSaveLevel(levelField.getText()));
+
+        HBox levelGroup = new HBox(20, levelLabel, levelField, okButton);
+        levelGroup.setAlignment(Pos.CENTER);
+
+        return levelGroup;
+    }
+
+    /**
+     * Méthode pour créer la ligne concernant la modification du son.
+     * 
+     * @return Ligne de paramètre
+     * 
+     * @since 0.2
+     */
+    private HBox createSoundSection() {
+        ToggleGroup soundOptionGroup = new ToggleGroup();
+
+        Label soundLabel = new Label("Activer le son");
+        RadioButton soundYesButton = new RadioButton("Oui");
+        RadioButton soundNoButton = new RadioButton("Non");
+
+        soundYesButton.setOnAction(e -> this.eventSaveSound(true));
+        soundNoButton.setOnAction(e -> this.eventSaveSound(false));
+
+        soundYesButton.setSelected(true);
+
+        soundYesButton.setToggleGroup(soundOptionGroup);
+        soundNoButton.setToggleGroup(soundOptionGroup);
+
+        HBox soundGroup = new HBox(20, soundLabel, soundYesButton, soundNoButton);
+        soundGroup.setAlignment(Pos.CENTER);
+
+        return soundGroup;
+    }
+    
+    /**
+     * Méthode pour créer la ligne concernant la modification de la durée des animations.
+     * 
+     * @return Ligne de paramètre
+     * 
+     * @since 0.2
+     */
+    private HBox createAnimationsSection() {
+        ToggleGroup animationsOptionGroup = new ToggleGroup();
+
+        Label animationsLabel = new Label("Durée des animations");
+        RadioButton animationsSlowButton = new RadioButton("50ms");
+        RadioButton animationsMediumButton = new RadioButton("10ms");
+        RadioButton animationsSpeedButton = new RadioButton("5ms");
+        RadioButton animationsUltraSpeedutton = new RadioButton("0ms");
+
+        animationsSlowButton.setOnAction(e -> this.eventSaveAnimationsDelay(50));
+        animationsMediumButton.setOnAction(e -> this.eventSaveAnimationsDelay(10));
+        animationsSpeedButton.setOnAction(e -> this.eventSaveAnimationsDelay(5));
+        animationsUltraSpeedutton.setOnAction(e -> this.eventSaveAnimationsDelay(0));
+
+        animationsSpeedButton.setSelected(true);
+
+        animationsSlowButton.setToggleGroup(animationsOptionGroup);
+        animationsMediumButton.setToggleGroup(animationsOptionGroup);
+        animationsSpeedButton.setToggleGroup(animationsOptionGroup);
+
+        HBox animationsGroup = new HBox(20, animationsLabel, animationsSlowButton, animationsMediumButton, animationsSpeedButton, animationsUltraSpeedutton);
+        animationsGroup.setAlignment(Pos.CENTER);
+
+        return animationsGroup;
+    }
+
     // =============== METHODES REDEFINIES =============== //
 
     @Override
     protected void createComponents() {
-        Label titleLabel = new Label("COLONY FLOW");
+        Label titleLabel = new Label("PARAMETRES");
         titleLabel.setFont(Font.font("Arial", FontWeight.BOLD, 40));
 
-        Button playButton = new Button("Jouer");
-        Button settingsButton = new Button("Paramètres");
-        Button quitButton = new Button("Quitter");
+        Button menuButton = new Button("Menu");
 
         Dimension2D buttonSize = new Dimension2D(200, 40);
-        playButton.setPrefSize(buttonSize.getWidth(), buttonSize.getHeight());
-        settingsButton.setPrefSize(buttonSize.getWidth(), buttonSize.getHeight());
-        quitButton.setPrefSize(buttonSize.getWidth(), buttonSize.getHeight());
+        menuButton.setPrefSize(buttonSize.getWidth(), buttonSize.getHeight());
+        menuButton.setOnAction(e -> this.eventHome());
 
-        playButton.setOnAction(e -> this.eventPlay());
-        settingsButton.setOnAction(e -> this.eventSettings());
-        quitButton.setOnAction(e -> this.eventQuit());
+        HBox levelSection = this.createLevelSection();
+        HBox soundSection = this.createSoundSection();
+        HBox animationsSection = this.createAnimationsSection();
 
-        VBox localMenu = new VBox(titleLabel, playButton, settingsButton, quitButton);
+        VBox localMenu = new VBox(titleLabel, menuButton, levelSection, soundSection, animationsSection);
         for (Node node : localMenu.getChildren()) {
             BorderPane.setAlignment(node, Pos.CENTER);
             VBox.setMargin(node, (node instanceof Label) ? new Insets(0, 0, 60, 0) : new Insets(10, 0, 10, 0));
@@ -77,33 +166,44 @@ public class SettingsScene extends HSScene {
 
     // ==================== EVENEMENTS =================== //
 
-     /**
-     * Evenement lors du clic sur le bouton Jouer (Choix du niveau).
+    /**
+     * Evenement lors du clic sur le bouton Menu.
      * 
      * @since 0.2
      */
-     private void eventPlay() {
-        super.getView().setScene(super.getView().getLevelsScene());
+    private void eventHome() {
+        super.getView().setScene(super.getView().getHomeScene());
     }
 
+    
     /**
-     * Evenement lors du clic sur le bouton Paramètres.
+     * Evenement lors du clic de mise à jour du niveau atteint.
      * 
      * @since 0.2
      */
-    private void eventSettings() {
-        Alert alert = new Alert(AlertType.INFORMATION);
-        alert.setHeaderText("");
-        alert.setContentText("En cours de dev !");
-        alert.showAndWait();
+    private void eventSaveLevel(String level) {
+        try {
+            UserConfig.setLevelValue(Math.clamp(Integer.parseInt(level), 0, GameModel.NUMBER_LEVELS));
+        } catch (NumberFormatException e) {
+            LOGGER.warning("[WARNING] La valeur entrée ne peut pas être convertie en entier");
+        }
     }
 
     /**
-     * Evenement lors du clic sur le bouton Quitter.
+     * Evenement lors du clic sur le bouton pour paraméter le son.
      * 
-     * @since 0.1
+     * @since 0.2
      */
-    private void eventQuit() {
-        System.exit(0);
+    private void eventSaveSound(boolean state) {
+        UserConfig.setSoundValue(state ? 1 : 0);
+    }
+
+    /**
+     * Evenement lors du clic sur le bouton pour paraméter la durée des animations.
+     * 
+     * @since 0.2
+     */
+    private void eventSaveAnimationsDelay(int delay) {
+        UserConfig.setAnimationValue(delay);
     }
 }
