@@ -141,6 +141,24 @@ public class Level {
         }
     }
 
+    public boolean isVictory(){
+        for (Integer count : this.pixels.values()){
+            if (count > 0){ // compteur du nbr de pixels restants
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public boolean isDefeat(){
+        if(isVictory()){
+            return false;
+        }
+        if (this.boxVisible.isEmpty() && this.boxHidden.isEmpty()){ // cas ou il n'y a plus aucune boite et qu'il n'a pas gagné, donc perdu.
+            return true; // il manque des cas à vérif comme le fait qu'il y'ait encore des box mais que ces boites ne permettent plus d'atteindre la solution.
+        }
+        return false;
+    }
     // =============== METHODES REDEFINIES =============== //
 
     @Override
