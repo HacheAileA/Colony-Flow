@@ -34,6 +34,10 @@ public abstract class HSScene extends Scene {
         this.alreadyInit = false;
 
         this.getStylesheets().add(this.getClass().getResource("/styles/button.css").toExternalForm());
+        this.getStylesheets().add(this.getClass().getResource("/styles/label.css").toExternalForm());
+        this.getStylesheets().add(this.getClass().getResource("/styles/scene.css").toExternalForm());
+
+        this.getParent().getStyleClass().add("background-scene");
     }
 
     // ==================== ACCESSEURS =================== //

@@ -1,0 +1,23 @@
+.home-label-top {
+    -fx-border-insets: 0, 1px;
+    -fx-font-family: "Digitalt";
+    -fx-text-fill: linear-gradient(#E88C03, #FFBE2D);
+    -fx-font-size: 70px;
+    -fx-font-weight: bold;
+}
+
+.home-label-bottom {
+    -fx-border-insets: 0, 1px;
+    -fx-font-family: "Digitalt";
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 96px;
+    -fx-font-weight: bold;
+}
+
+.settings-title-label {
+    -fx-border-insets: 0, 1px;
+    -fx-font-family: "Digitalt";
+    -fx-text-fill: #CCA6FF;
+    -fx-font-size: 50px;
+    -fx-font-weight: bold;
+}

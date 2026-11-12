@@ -37,13 +37,22 @@ public class HomeScene extends HSScene {
 
     // ==================== METHODES ===================== //
 
-    // =============== METHODES REDEFINIES =============== //
+    private VBox createTitleSection() {
+        Label titleLabelTop = new Label("COLONY");
+        Label titleLabelBottom = new Label("FLOW");
+        titleLabelTop.getStyleClass().add("home-label-top");
+        titleLabelBottom.getStyleClass().add("home-label-bottom");
 
-    @Override
-    protected void createComponents() {
-        Label titleLabel = new Label("COLONY FLOW");
-        titleLabel.setFont(Font.font("Arial", FontWeight.BOLD, 40));
+        VBox titleGroup = new VBox(titleLabelTop, titleLabelBottom);
+        for (Node node : titleGroup.getChildren()) {
+            VBox.setMargin(node, new Insets(0, 0, 60, 0));
+        }
+        titleGroup.setAlignment(Pos.CENTER);
 
+        return titleGroup;
+    }
+
+    private VBox createButtonsSection() {
         Button playButton = new Button("Jouer");
         Button settingsButton = new Button("Paramètres");
         Button quitButton = new Button("Quitter");
@@ -57,13 +66,26 @@ public class HomeScene extends HSScene {
         settingsButton.setOnAction(e -> this.eventSettings());
         quitButton.setOnAction(e -> this.eventQuit());
 
-        VBox localMenu = new VBox(titleLabel, playButton, settingsButton, quitButton);
+        VBox buttonsGroup = new VBox(playButton, settingsButton, quitButton);
+        for (Node node : buttonsGroup.getChildren()) {
+            node.getStyleClass().add("nav-button");
+            VBox.setMargin(node, new Insets(10, 0, 10, 0));
+        }
+        buttonsGroup.setAlignment(Pos.CENTER);
+
+        return buttonsGroup;
+    }
+
+    // =============== METHODES REDEFINIES =============== //
+
+    @Override
+    protected void createComponents() {
+        VBox titleSection = this.createTitleSection();
+        VBox buttonsSection = this.createButtonsSection();
+
+        VBox localMenu = new VBox(titleSection, buttonsSection);
         for (Node node : localMenu.getChildren()) {
-            if (node instanceof Button) {
-                node.getStyleClass().add("home-buttons");
-            }
             BorderPane.setAlignment(node, Pos.CENTER);
-            VBox.setMargin(node, (node instanceof Label) ? new Insets(0, 0, 60, 0) : new Insets(10, 0, 10, 0));
         }
 
         localMenu.setAlignment(Pos.CENTER);

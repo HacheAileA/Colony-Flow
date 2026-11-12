@@ -14,8 +14,6 @@ import javafx.scene.control.Alert.AlertType;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.scene.text.Font;
-import javafx.scene.text.FontWeight;
 
 import com.hs.app.UserConfig;
 import com.hs.model.GameModel;
@@ -48,6 +46,24 @@ public class SettingsScene extends HSScene {
 
     // ==================== METHODES ===================== //
 
+    private VBox createTitleSection() {
+        Label titleLabel = new Label("PARAMETRES");
+        titleLabel.getStyleClass().add("settings-title-label");
+
+        Button menuButton = new Button("Menu");
+        Dimension2D buttonSize = new Dimension2D(200, 40);
+        menuButton.setPrefSize(buttonSize.getWidth(), buttonSize.getHeight());
+        menuButton.setOnAction(e -> this.eventHome());
+        menuButton.getStyleClass().add("nav-button");
+
+        VBox titleGroup = new VBox(titleLabel, menuButton);
+        for (Node node : titleGroup.getChildren()) {
+            VBox.setMargin(node, (node instanceof Label) ? new Insets(0, 0, 60, 0) : new Insets(10, 0, 10, 0));
+        }
+        titleGroup.setAlignment(Pos.CENTER);
+
+        return titleGroup;
+    }
     /**
      * Méthode pour créer la ligne concernant la modification du niveau atteint.
      * 
@@ -135,23 +151,15 @@ public class SettingsScene extends HSScene {
 
     @Override
     protected void createComponents() {
-        Label titleLabel = new Label("PARAMETRES");
-        titleLabel.setFont(Font.font("Arial", FontWeight.BOLD, 40));
-
-        Button menuButton = new Button("Menu");
-
-        Dimension2D buttonSize = new Dimension2D(200, 40);
-        menuButton.setPrefSize(buttonSize.getWidth(), buttonSize.getHeight());
-        menuButton.setOnAction(e -> this.eventHome());
-
+        VBox titleSection = this.createTitleSection();
         HBox levelSection = this.createLevelSection();
         HBox soundSection = this.createSoundSection();
         HBox animationsSection = this.createAnimationsSection();
 
-        VBox localMenu = new VBox(titleLabel, menuButton, levelSection, soundSection, animationsSection);
+        VBox localMenu = new VBox(titleSection, levelSection, soundSection, animationsSection);
         for (Node node : localMenu.getChildren()) {
             BorderPane.setAlignment(node, Pos.CENTER);
-            VBox.setMargin(node, (node instanceof Label) ? new Insets(0, 0, 60, 0) : new Insets(10, 0, 10, 0));
+            VBox.setMargin(node, new Insets(10, 0, 10, 0));
         }
 
         localMenu.setAlignment(Pos.CENTER);
@@ -175,7 +183,6 @@ public class SettingsScene extends HSScene {
         super.getView().setScene(super.getView().getHomeScene());
     }
 
-    
     /**
      * Evenement lors du clic de mise à jour du niveau atteint.
      * 

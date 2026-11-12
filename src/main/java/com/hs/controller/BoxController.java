@@ -18,10 +18,10 @@ public class BoxController implements Runnable {
 
     // ==================== ATTRIBUTS ==================== //
 
-    /** La box géréé par le contrôleur*/private Box box;
-    /**Le niveau en cours */private Level level;
-    /** Contrôleur principal du niveau */private LevelController controller;
-    /** La vue à actualiser */private LevelScene scene;
+    /** La box géréé par le contrôleur*/private final Box box;
+    /**Le niveau en cours */private final Level level;
+    /** Contrôleur principal du niveau */private final LevelController controller;
+    /** La vue à actualiser */private final LevelScene scene;
 
     // ================== CONSTRUCTEURS ================== //
 
