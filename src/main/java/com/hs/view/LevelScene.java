@@ -283,7 +283,7 @@ public class LevelScene extends HSScene {
         alert.setContentText("Retourner au menu ?");
         alert.showAndWait();
         if (alert.getResult() == ButtonType.OK) {
-            super.getView().setScene(super.getView().getSettingsScene());
+            super.getView().setScene(super.getView().getHomeScene());
         }
     }
 }
