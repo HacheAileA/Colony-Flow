@@ -47,10 +47,10 @@ public class LevelsScene extends HSScene {
     // ==================== METHODES ===================== //
 
     private VBox createTitleSection() {
-        Label titleLabel = new Label("SELECTION DU NIVEAU");
-        titleLabel.getStyleClass().add("settings-title-label");
+        Label label = new Label("SELECTION DU NIVEAU");
+        label.getStyleClass().add("title-label");
 
-        VBox box = new VBox(titleLabel);
+        VBox box = new VBox(label);
         for (Node node : box.getChildren()) {
             VBox.setMargin(node, new Insets(0, 0, 60, 0));
         }
@@ -69,7 +69,7 @@ public class LevelsScene extends HSScene {
      * @since 0.2
      */
     private Button createLevelButton(int level) {
-        Button levelButton = new Button();
+        Button button = new Button();
 
         double imgSize = 150;
         double gapSize = 30;
@@ -79,19 +79,19 @@ public class LevelsScene extends HSScene {
         String imagePath;
         if (level <= UserConfig.getValue(UserConfig.Parameter.LEVEL_VALUE)) {
             imagePath = "/levels/level-" + level + ".png";
-            levelButton.setOnAction(e -> this.eventSelectLevel(level));
-            levelButton.getStyleClass().add("level-preview-button");
+            button.setOnAction(e -> this.eventSelectLevel(level));
+            button.getStyleClass().add("level-preview-button");
         } else {
             imagePath = ImageLoader.lockImageURL;
-            levelButton.getStyleClass().add("level-lock-button");
+            button.getStyleClass().add("level-lock-button");
         }
 
         Canvas canvas = ImagePainter.drawInCanvas(imgSize, imgSize, ImageLoader.getUrl(imagePath));
 
-        levelButton.setGraphic(canvas);
-        levelButton.setPrefSize(buttonDimension.getWidth(), buttonDimension.getHeight());
+        button.setGraphic(canvas);
+        button.setPrefSize(buttonDimension.getWidth(), buttonDimension.getHeight());
 
-        return levelButton;
+        return button;
     }
 
     private GridPane createLevelsSection() {

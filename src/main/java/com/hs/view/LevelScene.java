@@ -17,6 +17,7 @@ import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.RowConstraints;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 
 import java.util.HashMap;
@@ -41,7 +42,7 @@ public class LevelScene extends HSScene {
 
     /** Niveau en cours */private Level level;
 
-    /** Section du haut */private HBox headerSection;
+    /** Section du haut */private VBox headerSection;
     /** Section de l'image */private GridPane levelSection;
     /** Section des Box */private GridPane boxSection;
 
@@ -107,7 +108,11 @@ public class LevelScene extends HSScene {
      * @since 0.2
      */
     private void createHeaderSection() {
-        Label levelNumberLabel = new Label("Niveau" + (String.valueOf(this.level.getLevelNumber())));
+        Label levelNumberLabel = new Label("NIVEAU " + (String.valueOf(this.level.getLevelNumber())));
+        levelNumberLabel.getStyleClass().add("title-label");
+
+        Button settingsButton = new Button("Paramètres");
+        settingsButton.setOnAction(e -> this.eventOpenSettings());
 
         Button restartButton = new Button("Recommencer");
         restartButton.setOnAction(e -> this.eventRestartLevel());
@@ -115,11 +120,18 @@ public class LevelScene extends HSScene {
         Button menuButton = new Button("Menu");
         menuButton.setOnAction(e -> this.eventMenu());
 
-        this.headerSection = new HBox(levelNumberLabel, restartButton, menuButton);
+        HBox buttonSection = new HBox(20, settingsButton, restartButton, menuButton);
+        for (Node node : buttonSection.getChildren()) {
+            node.getStyleClass().add("nav-button");
+        }
+        buttonSection.setAlignment(Pos.CENTER);
+
+        this.headerSection = new VBox(levelNumberLabel, buttonSection);
         for (Node node : this.headerSection.getChildren()) {
             BorderPane.setAlignment(node, Pos.CENTER);
-            HBox.setMargin(node, new Insets(10, 0, 10, 0));
+            VBox.setMargin(node, new Insets(10, 0, 10, 0));
         }
+        this.headerSection.setAlignment(Pos.CENTER);
     }
 
     /**
@@ -210,6 +222,7 @@ public class LevelScene extends HSScene {
         } else {
             boxButton.setOnAction(e -> this.eventChooseBox(box));
         }
+        boxButton.getStyleClass().add("level-box-button");
 
         return boxButton;
     }
@@ -235,7 +248,6 @@ public class LevelScene extends HSScene {
         super.getParent().setTop(this.headerSection);
 
         this.levelSection.setAlignment(Pos.CENTER);
-        this.levelSection.setPadding(new Insets(50, 0, 50, 0));
         super.getParent().setCenter(this.levelSection);
 
         this.boxSection.setAlignment(Pos.CENTER);
@@ -254,6 +266,13 @@ public class LevelScene extends HSScene {
     private void eventChooseBox(Box box) {
         super.getView().getController().chooseBox(box, this);
         this.setupLayout();
+    }
+
+    private void eventOpenSettings() {
+        SettingsScene settingsScene = super.getView().getSettingsScene();
+
+        settingsScene.setPreviousScene(this);
+        super.getView().setScene(settingsScene);
     }
 
     /**

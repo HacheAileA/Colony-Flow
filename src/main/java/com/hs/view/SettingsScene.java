@@ -27,6 +27,8 @@ public class SettingsScene extends HSScene {
 
     // ==================== ATTRIBUTS ==================== //
 
+    protected HSScene previousScene;
+
     // ================== CONSTRUCTEURS ================== //
 
     /**
@@ -42,13 +44,17 @@ public class SettingsScene extends HSScene {
 
     // ==================== ACCESSEURS =================== //
 
+    protected void setPreviousScene(HSScene scene) {
+        this.previousScene = scene;
+    }
+
     // ==================== METHODES ===================== //
 
     private VBox createTitleSection() {
-        Label titleLabel = new Label("PARAMETRES");
-        titleLabel.getStyleClass().add("settings-title-label");
+        Label label = new Label("PARAMETRES");
+        label.getStyleClass().add("title-label");
 
-        VBox box = new VBox(titleLabel);
+        VBox box = new VBox(label);
         for (Node node : box.getChildren()) {
             VBox.setMargin(node, new Insets(0, 0, 60, 0));
         }
@@ -102,13 +108,13 @@ public class SettingsScene extends HSScene {
     }
     
     private VBox createButtonsSection() {
-        Button menuButton = new Button("MENU");
+        Button backButton = new Button("RETOUR");
         Dimension2D buttonSize = new Dimension2D(200, 40);
-        menuButton.setPrefSize(buttonSize.getWidth(), buttonSize.getHeight());
-        menuButton.setOnAction(e -> this.eventHome());
-        menuButton.getStyleClass().add("nav-button");
+        backButton.setPrefSize(buttonSize.getWidth(), buttonSize.getHeight());
+        backButton.setOnAction(e -> this.eventBack());
+        backButton.getStyleClass().add("nav-button");
 
-        VBox box = new VBox(menuButton);
+        VBox box = new VBox(backButton);
         for (Node node : box.getChildren()) {
             VBox.setMargin(node, new Insets(10, 0, 10, 0));
         }
@@ -152,12 +158,12 @@ public class SettingsScene extends HSScene {
     // ==================== EVENEMENTS =================== //
 
     /**
-     * Evenement lors du clic sur le bouton Menu.
+     * Evenement lors du clic sur le bouton Retour.
      * 
      * @since 0.2
      */
-    private void eventHome() {
-        super.getView().setScene(super.getView().getHomeScene());
+    private void eventBack() {
+        super.getView().setScene(this.previousScene);
     }
 
     /**

@@ -119,7 +119,10 @@ public class HomeScene extends HSScene {
      * @since 0.2
      */
     private void eventSettings() {
-        super.getView().setScene(super.getView().getSettingsScene());
+        SettingsScene settingsScene = super.getView().getSettingsScene();
+
+        settingsScene.setPreviousScene(this);
+        super.getView().setScene(settingsScene);
     }
 
     /**
