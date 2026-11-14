@@ -64,22 +64,20 @@ public class HomeScene extends HSScene {
         Button quitButton = new Button("QUITTER");
 
         Dimension2D buttonSize = new Dimension2D(200, 50);
-        playButton.setPrefSize(buttonSize.getWidth(), buttonSize.getHeight());
-        settingsButton.setPrefSize(buttonSize.getWidth(), buttonSize.getHeight());
-        quitButton.setPrefSize(buttonSize.getWidth(), buttonSize.getHeight());
 
         playButton.setOnAction(e -> this.eventPlay());
         settingsButton.setOnAction(e -> this.eventSettings());
         quitButton.setOnAction(e -> this.eventQuit());
 
-        VBox buttonsGroup = new VBox(playButton, settingsButton, quitButton);
-        for (Node node : buttonsGroup.getChildren()) {
+        VBox group = new VBox(playButton, settingsButton, quitButton);
+        for (Node node : group.getChildren()) {
+            ((Button) node).setPrefSize(buttonSize.getWidth(), buttonSize.getHeight());
             node.getStyleClass().add("nav-button");
             VBox.setMargin(node, new Insets(10, 0, 10, 0));
         }
-        buttonsGroup.setAlignment(Pos.CENTER);
+        group.setAlignment(Pos.CENTER);
 
-        return buttonsGroup;
+        return group;
     }
 
     // =============== METHODES REDEFINIES =============== //
@@ -89,13 +87,13 @@ public class HomeScene extends HSScene {
         VBox titleSection = this.createTitleSection();
         VBox buttonsSection = this.createButtonsSection();
 
-        VBox localMenu = new VBox(titleSection, buttonsSection);
-        for (Node node : localMenu.getChildren()) {
+        VBox menu = new VBox(titleSection, buttonsSection);
+        for (Node node : menu.getChildren()) {
             BorderPane.setAlignment(node, Pos.CENTER);
         }
 
-        localMenu.setAlignment(Pos.CENTER);
-        super.getParent().setCenter(localMenu);
+        menu.setAlignment(Pos.CENTER);
+        super.getParent().setCenter(menu);
     }
 
     @Override

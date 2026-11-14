@@ -3,12 +3,13 @@ package com.hs.view;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
-import javafx.scene.text.Font;
-import javafx.scene.text.FontWeight;
+import javafx.scene.layout.VBox;
 
 import com.hs.app.UserConfig;
 import com.hs.model.GameModel;
@@ -27,9 +28,6 @@ public class LevelsScene extends HSScene {
     // ==================== ATTRIBUTS ==================== //
 
     /** Nombre de niveaux par ligne */private static final int MAX_LEVELS_LINE = 4;
-
-    /** Titre du menu */private Label titleLabel;
-    /** Grille des Levels */private GridPane levelsSection;
     
     // ================== CONSTRUCTEURS ================== //
 
@@ -47,6 +45,19 @@ public class LevelsScene extends HSScene {
     // ==================== ACCESSEURS =================== //
 
     // ==================== METHODES ===================== //
+
+    private VBox createTitleSection() {
+        Label titleLabel = new Label("SELECTION DU NIVEAU");
+        titleLabel.getStyleClass().add("settings-title-label");
+
+        VBox box = new VBox(titleLabel);
+        for (Node node : box.getChildren()) {
+            VBox.setMargin(node, new Insets(0, 0, 60, 0));
+        }
+        box.setAlignment(Pos.CENTER);
+
+        return box;
+    }
 
     /**
      * Méthode pour créer le bouton de preview des niveaux.
@@ -83,39 +94,69 @@ public class LevelsScene extends HSScene {
         return levelButton;
     }
 
+    private GridPane createLevelsSection() {
+        GridPane pane = new GridPane();
+        
+        for (int i = 0; i < GameModel.NUMBER_LEVELS; i++) {
+            int gridx = i % LevelsScene.MAX_LEVELS_LINE;
+            int gridy = i / LevelsScene.MAX_LEVELS_LINE;
+
+            Button levelButton = this.createLevelButton(i + 1);
+            GridPane.setMargin(levelButton, new Insets(5, 5, 5, 5));
+            pane.add(levelButton, gridx, gridy);
+        }
+        pane.setAlignment(Pos.CENTER);
+
+        return pane;
+    }
+
+    private VBox createButtonsSection() {
+        Button menuButton = new Button("MENU");
+        Dimension2D buttonSize = new Dimension2D(200, 40);
+        menuButton.setPrefSize(buttonSize.getWidth(), buttonSize.getHeight());
+        menuButton.setOnAction(e -> this.eventHome());
+        menuButton.getStyleClass().add("nav-button");
+
+        VBox box = new VBox(menuButton);
+        for (Node node : box.getChildren()) {
+            VBox.setMargin(node, new Insets(10, 0, 10, 0));
+        }
+        box.setAlignment(Pos.CENTER);
+
+        return box;
+    }
+
     // =============== METHODES REDEFINIES =============== //
 
     @Override
     protected void createComponents() {
-        this.titleLabel = new Label("Sélection du niveau");
-        this.titleLabel.setMaxWidth(Double.MAX_VALUE);
-        this.titleLabel.setFont(Font.font("Arial", FontWeight.BOLD, 40));
+        VBox titleSection = this.createTitleSection();
+        GridPane levelsSection = this.createLevelsSection();
+        VBox buttonsSection = this.createButtonsSection();
 
-        this.levelsSection = new GridPane();
-        for (int i = 0; i < GameModel.NUMBER_LEVELS; i++) {
-            int gridx = i % LevelsScene.MAX_LEVELS_LINE;
-            int gridy = i / LevelsScene.MAX_LEVELS_LINE;
-            
-            Button levelButton = this.createLevelButton(i + 1);
-            GridPane.setMargin(levelButton, new Insets(5, 5, 5, 5));
-            this.levelsSection.add(levelButton, gridx, gridy);
-        }
+        BorderPane.setMargin(titleSection, new Insets(15, 0, 0, 0));
+
+        super.getParent().setTop(titleSection);
+        super.getParent().setCenter(levelsSection);
+        super.getParent().setBottom(buttonsSection);
     }
     
     @Override
     protected void setupLayout() {
         this.createComponents();
-
-        this.titleLabel.setAlignment(Pos.CENTER);
-        super.getParent().setTop(this.titleLabel);
-
-        this.levelsSection.setAlignment(Pos.CENTER);
-        super.getParent().setCenter(this.levelsSection);
-
         super.setAlreadyInit();
     }
 
     // ==================== EVENEMENTS =================== //
+
+    /**
+     * Evenement lors du clic sur le bouton Menu.
+     * 
+     * @since 0.2
+     */
+    private void eventHome() {
+        super.getView().setScene(super.getView().getHomeScene());
+    }
 
     /**
      * Evenement lors de la sélection du niveau.
