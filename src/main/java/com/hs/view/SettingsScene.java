@@ -27,10 +27,10 @@ public class SettingsScene extends HSScene {
 
     // ==================== ATTRIBUTS ==================== //
 
-    protected HSScene previousScene;
-
+    /**Scene précédente */protected HSScene previousScene;
+    
     // ================== CONSTRUCTEURS ================== //
-
+    
     /**
      * Constructeur de SettingsScene.
      * 
@@ -44,12 +44,26 @@ public class SettingsScene extends HSScene {
 
     // ==================== ACCESSEURS =================== //
 
+    /**
+     * Setter de la Scene précédente.
+     * 
+     * @param scene Scene précédente
+     * 
+     * @since 0.2
+     */
     protected void setPreviousScene(HSScene scene) {
         this.previousScene = scene;
     }
 
     // ==================== METHODES ===================== //
 
+    /**
+     * Méthode pour créer la zone de titre.
+     * 
+     * @return Zone de titre
+     * 
+     * @since 0.2
+     */
     private VBox createTitleSection() {
         Label label = new Label("PARAMETRES");
         label.getStyleClass().add("title-label");
@@ -65,6 +79,9 @@ public class SettingsScene extends HSScene {
 
     /**
      * Méthode pour créer une ligne de paramètre.
+     * 
+     * @param text      Texte à afficher
+     * @param isSound   Boolean pour la ligne du son
      * 
      * @return Ligne de paramètre
      * 
@@ -94,9 +111,7 @@ public class SettingsScene extends HSScene {
                         : " ms", ""));
             }
         });
-        slider.valueProperty().addListener((isSound)
-                ? e -> this.eventSaveSound(slider.getValue())
-                : e -> this.eventSaveAnimationsDelay(slider.getValue()));
+        slider.valueProperty().addListener(e -> this.eventSaveValue(isSound, slider.getValue()));
         slider.getStyleClass().add("settings-options-box");
         slider.setMaxWidth(Double.MAX_VALUE);
 
@@ -107,6 +122,13 @@ public class SettingsScene extends HSScene {
         return box;
     }
     
+    /**
+     * Méthode pour créer la zone des boutons.
+     * 
+     * @return Zone des boutons
+     * 
+     * @since 0.2
+     */
     private VBox createButtonsSection() {
         Button backButton = new Button("RETOUR");
         Dimension2D buttonSize = new Dimension2D(200, 40);
@@ -167,20 +189,14 @@ public class SettingsScene extends HSScene {
     }
 
     /**
-     * Evenement lors du clic sur le bouton pour paraméter le son.
+     * Evenement lors du changement de valeur d'un paramètre.
+     * 
+     * @param isSound   Boolean pour le son
+     * @param value     Valeur à enregistrer
      * 
      * @since 0.2
      */
-    private void eventSaveSound(Double value) {
-        UserConfig.setValue(UserConfig.Parameter.SOUND_VALUE, value.intValue());
-    }
-
-    /**
-     * Evenement lors du clic sur le bouton pour paraméter la durée des animations.
-     * 
-     * @since 0.2
-     */
-    private void eventSaveAnimationsDelay(Double value) {
-        UserConfig.setValue(UserConfig.Parameter.ANIMATIONS_VALUE, value.intValue());
+    private void eventSaveValue(boolean isSound, Double value) {
+        UserConfig.setValue(isSound ? UserConfig.Parameter.SOUND_VALUE : UserConfig.Parameter.ANIMATIONS_VALUE, value.intValue());
     }
 }

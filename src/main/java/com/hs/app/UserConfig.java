@@ -118,6 +118,11 @@ public class UserConfig {
 
     // ==================== METHODES ===================== //
 
+    /**
+     * Méthode pour initialiser le fichier de configuration.
+     * 
+     * @since 0.2
+     */
     protected static void initConfig() {
         JsonObject json = getConfig();
 
@@ -134,8 +139,10 @@ public class UserConfig {
 
     /**
      * Getter d'un Parameter.
+     * 
+     * @param parameter Parameter à récupérer
      *
-     * @return Un Parameter du jeu
+     * @return Valeur du Parameter
      *
      * @since 0.2
      */
