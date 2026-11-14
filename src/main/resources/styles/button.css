@@ -2,13 +2,26 @@
     -fx-cursor: hand;
 }
 
+.level-preview-button {
+    -fx-background-color: #D3D9FF;
+    -fx-background-radius: 20px;
+}
+
+.level-lock-button {
+    -fx-background-color: #6D3BE8;
+    -fx-background-radius: 15px;
+    -fx-border-color: #7B44FC;
+    -fx-border-radius: 15px;
+}
+
 .nav-button {
     -fx-background-color: linear-gradient(#A6F208, #4EC307);
-    -fx-background-radius: 10px;
+    -fx-background-radius: 33px;
     -fx-border-color: #67EB00, #FFFFFF;
     -fx-border-insets: 0, 1px;
-    -fx-border-radius: 10px, 8px;
-    -fx-border-width: 1px, 1px;
+    -fx-border-radius: 33px, 31px;
+    -fx-border-width: 1px, 3px;
+    -fx-font-family: "Digitalt";
     -fx-font-size: 24px;
     -fx-font-weight: bold;
     -fx-text-fill: #FFFFFF;

@@ -69,8 +69,10 @@ public class LevelsScene extends HSScene {
         if (level <= UserConfig.getValue(UserConfig.Parameter.LEVEL_VALUE)) {
             imagePath = "/levels/level-" + level + ".png";
             levelButton.setOnAction(e -> this.eventSelectLevel(level));
+            levelButton.getStyleClass().add("level-preview-button");
         } else {
             imagePath = ImageLoader.lockImageURL;
+            levelButton.getStyleClass().add("level-lock-button");
         }
 
         Canvas canvas = ImagePainter.drawInCanvas(imgSize, imgSize, ImageLoader.getUrl(imagePath));

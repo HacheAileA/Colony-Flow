@@ -5,11 +5,10 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
-import javafx.scene.text.Font;
-import javafx.scene.text.FontWeight;
+import javafx.scene.text.Text;
 
 /**
  * Classe HomeScene permettant d'afficher le menu.
@@ -37,27 +36,34 @@ public class HomeScene extends HSScene {
 
     // ==================== METHODES ===================== //
 
+    private StackPane createTitleText(String text, boolean onTop) {        
+        Text shadow = new Text(text);
+        shadow.getStyleClass().add(onTop ? "home-top-shadow-text" : "home-bottom-shadow-text");
+
+        Text title = new Text(text);
+        title.getStyleClass().add(onTop ? "home-top-text" : "home-bottom-text");
+
+        return new StackPane(shadow, title);
+    }
+
     private VBox createTitleSection() {
-        Label titleLabelTop = new Label("COLONY");
-        Label titleLabelBottom = new Label("FLOW");
-        titleLabelTop.getStyleClass().add("home-label-top");
-        titleLabelBottom.getStyleClass().add("home-label-bottom");
+        StackPane titleLabelTop = this.createTitleText("C O L O N Y", true);
+        StackPane titleLabelBottom = this.createTitleText("F L O W", false);
 
         VBox titleGroup = new VBox(titleLabelTop, titleLabelBottom);
-        for (Node node : titleGroup.getChildren()) {
-            VBox.setMargin(node, new Insets(0, 0, 60, 0));
-        }
+        titleGroup.getStyleClass().add("home-title-text");
         titleGroup.setAlignment(Pos.CENTER);
+        titleGroup.setSpacing(10);
 
         return titleGroup;
     }
 
     private VBox createButtonsSection() {
-        Button playButton = new Button("Jouer");
-        Button settingsButton = new Button("Paramètres");
-        Button quitButton = new Button("Quitter");
+        Button playButton = new Button("JOUER");
+        Button settingsButton = new Button("PARAMETRES");
+        Button quitButton = new Button("QUITTER");
 
-        Dimension2D buttonSize = new Dimension2D(200, 40);
+        Dimension2D buttonSize = new Dimension2D(200, 50);
         playButton.setPrefSize(buttonSize.getWidth(), buttonSize.getHeight());
         settingsButton.setPrefSize(buttonSize.getWidth(), buttonSize.getHeight());
         quitButton.setPrefSize(buttonSize.getWidth(), buttonSize.getHeight());
