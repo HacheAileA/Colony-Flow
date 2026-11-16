@@ -153,4 +153,35 @@ public final class LevelController {
         this.organizeBoxOrder();
         return this.level;
     }
+
+    /**
+     * Vérifie si le joueur a gagné.
+     * 
+     * @return true si tous les pixels sont recouverts, false sinon
+     * @since 0.2
+     */
+    public boolean isVictory() {
+    return this.level.getBoxVisibles().isEmpty() && this.level.getBoxHidden().isEmpty();
+}
+
+    /**
+     * Vérifie si le joueur a perdu.
+     * 
+     * @return true si défaite, false sinon
+     * @since 0.2
+     */
+    public boolean isDefeat() {
+    if (isVictory()) {
+        return false;
+    }
+    if (this.level.getBoxVisibles().size() >= Level.MAX_BOX_VISIBLE) {
+        for (Box box : this.level.getBoxVisibles()) {
+            if (!box.isBlocked()) {
+                return false; 
+            }
+        }
+        return true; 
+    }
+    return false;
+}
 }
