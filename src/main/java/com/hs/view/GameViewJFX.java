@@ -1,6 +1,7 @@
 package com.hs.view;
 
 import com.hs.controller.GameController;
+import com.hs.controller.LevelController;
 import com.hs.model.GameModel;
 import com.hs.model.Level;
 
@@ -72,7 +73,7 @@ public class GameViewJFX extends Application {
      * 
      * @since 0.2
      */
-    protected LevelScene getLevelScene() {
+    public LevelScene getLevelScene(){
         return this.levelScene;
     }
 
@@ -83,11 +84,12 @@ public class GameViewJFX extends Application {
      * 
      * @since 0.2
      */
-    protected void setLevelScene(Integer number) {
-        Level level = new Level(number);
-        this.controller.organizeBoxOrder(level);
-        this.levelScene.setLevel(level);
-    }
+    public void setLevelScene(Integer number) {
+    Level level = new Level(number);
+    this.controller.organizeBoxOrder(level);
+    this.levelScene.setLevelController(this.controller.getLevelController());
+    this.levelScene.setLevel(level);
+}
 
     /**
      * Getter du LevelsScene.
@@ -96,7 +98,7 @@ public class GameViewJFX extends Application {
      * 
      * @since 0.2
      */
-    protected LevelsScene getLevelsScene() {
+    public LevelsScene getLevelsScene() {
         return this.levelsScene;
     }
 
@@ -140,7 +142,7 @@ public class GameViewJFX extends Application {
      * 
      * @since 0.2
      */
-    protected void setScene(HSScene scene) {
+    public void setScene(HSScene scene) {
         if (!scene.hasAlreadyInit()) {
             scene.setupLayout();
         }
