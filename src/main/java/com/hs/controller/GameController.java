@@ -1,5 +1,6 @@
 package com.hs.controller;
 
+import com.hs.app.UserConfig;
 import com.hs.model.Box;
 import com.hs.model.GameModel;
 import com.hs.model.Level;
@@ -92,6 +93,30 @@ public final class GameController {
     public Level restartLevel() {
         return this.levelController.restartLevel();
     }
+
+
+
+    /**
+     * Charge le niveau suivant.
+     * 
+     * @since 0.2
+     */
+    public void loadNextLevel() {
+    int currentLevel = this.levelController.getLevel().getLevelNumber();
+    int nextLevel = currentLevel + 1;
+
+    if (nextLevel > UserConfig.getLevel() && nextLevel <= GameModel.NUMBER_LEVELS) {
+        UserConfig.setLevel(nextLevel); 
+    }
+
+    if (nextLevel <= GameModel.NUMBER_LEVELS) {
+        this.view.setLevelScene(nextLevel);
+        this.view.setScene(this.view.getLevelScene());
+    } else {
+        this.view.getLevelsScene().refresh(); 
+        this.view.setScene(this.view.getLevelsScene());
+    }
+}
 
     // =============== METHODES REDEFINIES =============== //
 }
