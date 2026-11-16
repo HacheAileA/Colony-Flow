@@ -44,8 +44,8 @@ public class Box {
      * @since 0.2
      */
     public boolean isBlocked() {
-    return this.blocked;
-}
+        return this.blocked;
+    }
 
     /**
      * Setter de l'état de blocage.
@@ -55,8 +55,9 @@ public class Box {
      * @since 0.2
      */
     public void setBlocked(boolean blocked) {
-    this.blocked = blocked;
-}
+        this.blocked = blocked;
+    }
+
     /**
      * Getter du pixel.
      * 

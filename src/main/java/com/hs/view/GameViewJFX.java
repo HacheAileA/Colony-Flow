@@ -1,7 +1,6 @@
 package com.hs.view;
 
 import com.hs.controller.GameController;
-import com.hs.controller.LevelController;
 import com.hs.model.GameModel;
 import com.hs.model.Level;
 
@@ -85,11 +84,11 @@ public class GameViewJFX extends Application {
      * @since 0.2
      */
     public void setLevelScene(Integer number) {
-    Level level = new Level(number);
-    this.controller.organizeBoxOrder(level);
-    this.levelScene.setLevelController(this.controller.getLevelController());
-    this.levelScene.setLevel(level);
-}
+        Level level = new Level(number);
+        this.controller.organizeBoxOrder(level);
+        this.levelScene.setLevelController(this.controller.getLevelController());
+        this.levelScene.setLevel(level);
+    }
 
     /**
      * Getter du LevelsScene.

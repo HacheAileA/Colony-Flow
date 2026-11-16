@@ -161,8 +161,8 @@ public final class LevelController {
      * @since 0.2
      */
     public boolean isVictory() {
-    return this.level.getBoxVisibles().isEmpty() && this.level.getBoxHidden().isEmpty();
-}
+        return this.level.getBoxVisibles().isEmpty() && this.level.getBoxHidden().isEmpty();
+    }
 
     /**
      * Vérifie si le joueur a perdu.
@@ -171,17 +171,17 @@ public final class LevelController {
      * @since 0.2
      */
     public boolean isDefeat() {
-    if (isVictory()) {
+        if (isVictory()) {
+            return false;
+        }
+        if (this.level.getBoxVisibles().size() >= Level.MAX_BOX_VISIBLE) {
+            for (Box box : this.level.getBoxVisibles()) {
+                if (!box.isBlocked()) {
+                    return false; 
+                }
+            }
+            return true; 
+        }
         return false;
     }
-    if (this.level.getBoxVisibles().size() >= Level.MAX_BOX_VISIBLE) {
-        for (Box box : this.level.getBoxVisibles()) {
-            if (!box.isBlocked()) {
-                return false; 
-            }
-        }
-        return true; 
-    }
-    return false;
-}
 }

@@ -54,8 +54,8 @@ public class LevelsScene extends HSScene {
      * @since 0.2
      */
     public void refresh() {
-    this.setupLayout();
-}
+        this.setupLayout();
+    }
 
     /**
      * Méthode pour créer le bouton de preview des niveaux.

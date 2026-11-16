@@ -110,8 +110,9 @@ public class LevelScene extends HSScene {
      * @since 0.2
      */
     public void setLevelController(LevelController levelController) {
-    this.levelController = levelController;
-}
+        this.levelController = levelController;
+    }
+    
     // ==================== METHODES ===================== //
 
     /**
