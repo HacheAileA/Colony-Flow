@@ -84,8 +84,8 @@ public class UserConfig {
     public static int getLevel() {
         JsonObject json = UserConfig.getConfig();
 
-        return (json.has("level")) ? json.get("level").getAsInt() : 0;
-    }
+        return (json.has("level")) ? json.get("level").getAsInt() : 1;
+}
 
     /**
      * Setter du niveau du jeu.
