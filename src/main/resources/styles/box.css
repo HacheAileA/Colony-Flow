@@ -1,3 +1,11 @@
+.overlay-defeat-box {
+    -fx-background-color: rgba(80, 0, 0, 0.75);
+}
+
+.overlay-victory-box {
+    -fx-background-color: rgba(0, 80, 0, 0.75);
+}
+
 .settings-menu-box {
     -fx-background-color: #FFFFFF;
     -fx-background-radius: 21px;

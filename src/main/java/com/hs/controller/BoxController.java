@@ -103,13 +103,13 @@ public class BoxController implements Runnable {
      */
     @Override
     public void run() {
-        while (this.box.getRest() > 0) {
+        while (this.box.getRest() > 0 && this.scene.getLevel() == this.level) {
             Pixel pixel;
 
             synchronized (this.level.getLevelImage()) {
                 pixel = this.isBoxReachable();
 
-                if ((pixel != null && !pixel.isEmpty())) {
+                if (pixel != null && !pixel.isEmpty()) {
                     this.level.getLevelImage().setRGB(pixel.getX(), pixel.getY(), Pixel.EMPTY_BITS);
                     this.box.decrementeRest();
                 } else {
@@ -118,6 +118,10 @@ public class BoxController implements Runnable {
             }
 
             if (pixel == null) {
+                if (!this.box.isBlocked()) {
+                    this.box.setBlocked(true);
+                    Platform.runLater(() -> this.scene.refresh());
+                }
                 try {
                     Thread.sleep(UserConfig.getValue(UserConfig.Parameter.ANIMATIONS_VALUE));
                 } catch (InterruptedException _) {
@@ -127,21 +131,26 @@ public class BoxController implements Runnable {
                 continue;
             }
 
+            if (this.box.isBlocked()) {
+                this.box.setBlocked(false);
+            }
+
             Platform.runLater(() -> this.scene.refresh());
 
             try {
                 Thread.sleep(UserConfig.getValue(UserConfig.Parameter.ANIMATIONS_VALUE));
-            } catch (InterruptedException e) {
+            } catch (InterruptedException _) {
                 return;
             }
         }
 
-        Platform.runLater(() -> {
-            if (this.box.getRest() == 0) {
-                this.controller.removeEmptyBox(box);
-            }
-            this.scene.refresh();
-        });
+        if (this.scene.getLevel() == this.level) {
+            Platform.runLater(() -> {
+                if (this.box.getRest() == 0) {
+                    this.controller.removeEmptyBox(this.box);
+                }
+                this.scene.refresh();
+            });
+        }
     }
-    
 }

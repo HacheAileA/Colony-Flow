@@ -15,6 +15,7 @@ import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.VBox;
@@ -23,6 +24,7 @@ import javafx.scene.paint.Color;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.hs.controller.LevelController;
 import com.hs.model.Box;
 import com.hs.model.Level;
 import com.hs.model.Pixel;
@@ -43,8 +45,9 @@ public class LevelScene extends HSScene {
     /** Niveau en cours */private Level level;
 
     /** Section du haut */private VBox headerSection;
-    /** Section de l'image */private GridPane levelSection;
+    /** Section de l'image */private StackPane levelSection;
     /** Section des Box */private GridPane boxSection;
+    /** Controleur du niveau */private LevelController levelController;
 
     Canvas canvas;
     /** Mémorisation des colonnes pour éviter le décalage horizontal */private final Map<Box, Integer> boxColumns = new HashMap<>();
@@ -100,6 +103,17 @@ public class LevelScene extends HSScene {
         this.boxColumns.clear();
     }
 
+    /**
+     * Setter du LevelController.
+     * 
+     * @param levelController
+     * 
+     * @since 0.2
+     */
+    public void setLevelController(LevelController levelController) {
+        this.levelController = levelController;
+    }
+    
     // ==================== METHODES ===================== //
 
     /**
@@ -117,10 +131,10 @@ public class LevelScene extends HSScene {
         Button restartButton = new Button("Recommencer");
         restartButton.setOnAction(e -> this.eventRestartLevel());
 
-        Button menuButton = new Button("Menu");
-        menuButton.setOnAction(e -> this.eventMenu());
+        Button levelsButton = new Button("Niveaux");
+        levelsButton.setOnAction(e -> this.eventLevels());
 
-        HBox buttonSection = new HBox(20, settingsButton, restartButton, menuButton);
+        HBox buttonSection = new HBox(20, settingsButton, restartButton, levelsButton);
         for (Node node : buttonSection.getChildren()) {
             node.getStyleClass().add("nav-button");
         }
@@ -140,12 +154,20 @@ public class LevelScene extends HSScene {
      * @since 0.2
      */
     private void createLevelSection() {
-        this.levelSection = new GridPane();
+        this.levelSection = new StackPane();
 
         int imgSize = 500;
         this.canvas = ImagePainter.drawInCanvas(imgSize, imgSize, this.level.getLevelImage());
-        
-        this.levelSection.add(this.canvas, 0, 0);
+        this.levelSection.getChildren().add(this.canvas);
+
+        this.levelController = super.getView().getController().getLevelController();
+
+        if (levelController.isVictory()) {
+            this.levelSection.getChildren().add(this.getResultOverlay(true));
+            super.getView().getController().saveNextLevel();
+        } else if (levelController.isDefeat()) {
+            this.levelSection.getChildren().add(this.getResultOverlay(false));
+        }
     }
 
     /**
@@ -231,6 +253,48 @@ public class LevelScene extends HSScene {
         this.setupLayout();
     }
 
+    /**
+     * Construit l'overlay de résultat du niveau.
+     * 
+     * @param isVictory Indicateur de victoire
+     * 
+     * @return Conteneur de l'overlay
+     * 
+     * @since 0.2
+     */
+    private VBox getResultOverlay(boolean isVictory) {
+        VBox overlay = new VBox(20);
+        overlay.setAlignment(Pos.CENTER);
+        if (isVictory) {
+            overlay.getStyleClass().add("overlay-victory-box");
+        } else {
+            overlay.getStyleClass().add("overlay-defeat-box");
+        }
+
+        Label title = new Label(isVictory ? "NIVEAU TERMINÉ !" : "DÉFAITE...");
+        title.getStyleClass().add("title-label");
+
+        Button resultBtn = new Button(isVictory ? "Niveau Suivant" : "Recommencer");
+        resultBtn.setOnAction(isVictory
+                ? e -> this.eventLoadNextLevel()
+                : e -> {
+                    this.setLevel(super.getView().getController().restartLevel());
+                    this.setupLayout();
+                }
+        );
+
+        Button menuBtn = new Button("Retour aux niveaux");
+        menuBtn.setOnAction(e -> this.eventLevels());
+
+        overlay.getChildren().addAll(title, resultBtn, menuBtn);
+        for (Node node : overlay.getChildren()) {
+            if (node instanceof Button) {
+                node.getStyleClass().add("nav-button");
+            }
+        }
+        return overlay;
+    }
+
     // =============== METHODES REDEFINIES =============== //
 
     @Override
@@ -242,15 +306,18 @@ public class LevelScene extends HSScene {
 
     @Override
     protected void setupLayout() {
+        this.levelController = super.getView().getController().getLevelController();
         this.createComponents();
 
         this.headerSection.setAlignment(Pos.CENTER);
+        this.headerSection.setDisable(this.levelController.isVictory() || this.levelController.isDefeat());
         super.getParent().setTop(this.headerSection);
 
         this.levelSection.setAlignment(Pos.CENTER);
         super.getParent().setCenter(this.levelSection);
 
         this.boxSection.setAlignment(Pos.CENTER);
+        this.boxSection.setDisable(this.levelController.isVictory() || this.levelController.isDefeat());
         super.getParent().setBottom(this.boxSection);
     }
 
@@ -296,13 +363,17 @@ public class LevelScene extends HSScene {
      * 
      * @since 0.2
      */
-    private void eventMenu() {
+    private void eventLevels() {
         Alert alert = new Alert(AlertType.CONFIRMATION);
         alert.setHeaderText("");
-        alert.setContentText("Retourner au menu ?");
+        alert.setContentText("Retourner aux niveaux ?");
         alert.showAndWait();
         if (alert.getResult() == ButtonType.OK) {
-            super.getView().setScene(super.getView().getHomeScene());
+            super.getView().setScene(super.getView().getLevelsScene());
         }
+    }
+
+    private void eventLoadNextLevel() {
+        super.getView().getController().loadNextLevel();
     }
 }

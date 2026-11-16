@@ -60,6 +60,15 @@ public class LevelsScene extends HSScene {
     }
 
     /**
+     * Méthode pour rafraîchir l'affichage de la scène des niveaux.
+     * 
+     * @since 0.2
+     */
+    public void refresh() {
+        this.setupLayout();
+    }
+
+    /**
      * Méthode pour créer le bouton de preview des niveaux.
      * 
      * @param level Niveau
@@ -144,7 +153,6 @@ public class LevelsScene extends HSScene {
     @Override
     protected void setupLayout() {
         this.createComponents();
-        super.setAlreadyInit();
     }
 
     // ==================== EVENEMENTS =================== //

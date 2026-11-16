@@ -1,17 +1,3 @@
-.title-label {
-    -fx-background-color: #9F51FE;
-    -fx-background-radius: 33px;
-    -fx-border-color: #FFFFFF;
-    -fx-border-radius: 33px;
-    -fx-border-width: 6px;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 0, 0, 0, 4);
-    -fx-font-family: "Digitalt";
-    -fx-font-size: 40px;
-    -fx-font-weight: bold;
-    -fx-padding: 8px 24px, 8px, 24px;
-    -fx-text-fill: #FFFFFF;
-}
-
 .settings-option-label {
     -fx-background-color: #06C3F6;
     -fx-background-radius: 30px;
@@ -23,5 +9,19 @@
     -fx-font-size: 28px;
     -fx-font-weight: bold;
     -fx-padding: 16px 16px;
+    -fx-text-fill: #FFFFFF;
+}
+
+.title-label {
+    -fx-background-color: #9F51FE;
+    -fx-background-radius: 33px;
+    -fx-border-color: #FFFFFF;
+    -fx-border-radius: 33px;
+    -fx-border-width: 6px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.15), 0, 0, 0, 4);
+    -fx-font-family: "Digitalt";
+    -fx-font-size: 40px;
+    -fx-font-weight: bold;
+    -fx-padding: 8px 24px, 8px, 24px;
     -fx-text-fill: #FFFFFF;
 }

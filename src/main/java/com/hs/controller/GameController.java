@@ -1,5 +1,6 @@
 package com.hs.controller;
 
+import com.hs.app.UserConfig;
 import com.hs.model.Box;
 import com.hs.model.GameModel;
 import com.hs.model.Level;
@@ -55,6 +56,17 @@ public final class GameController {
         return this.model;
     }
 
+    /**
+     * Getter du LevelController.
+     * 
+     * @return LevelController 
+     * 
+     * @since 0.2
+     */
+    public LevelController getLevelController() {
+        return this.levelController;
+    }
+
     // ==================== METHODES ===================== //
 
     /**
@@ -91,6 +103,34 @@ public final class GameController {
      */
     public Level restartLevel() {
         return this.levelController.restartLevel();
+    }
+
+    public int saveNextLevel() {
+        int currentLevel = this.levelController.getLevel().getLevelNumber();
+        int nextLevel = currentLevel + 1;
+
+        if (nextLevel > UserConfig.getValue(UserConfig.Parameter.LEVEL_VALUE) && nextLevel <= GameModel.NUMBER_LEVELS) {
+            UserConfig.setValue(UserConfig.Parameter.LEVEL_VALUE, nextLevel);
+        }
+        
+        return nextLevel;
+    }
+
+    /**
+     * Charge le niveau suivant.
+     * 
+     * @since 0.2
+     */
+    public void loadNextLevel() {
+        int nextLevel = this.saveNextLevel();
+
+        if (nextLevel <= GameModel.NUMBER_LEVELS) {
+            this.view.setLevelScene(nextLevel);
+            this.view.setScene(this.view.getLevelScene());
+        } else {
+            this.view.getLevelsScene().refresh(); 
+            this.view.setScene(this.view.getLevelsScene());
+        }
     }
 
     // =============== METHODES REDEFINIES =============== //
