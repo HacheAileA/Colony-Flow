@@ -233,6 +233,9 @@ public class LevelScene extends HSScene {
 
     /**
      * Construit l'overlay de victoire.
+     * 
+     * @return Conteneur de l'overlay de défaite
+     * 
      * @since 0.2
      */
     private VBox getVictoryOverlay() {
@@ -257,6 +260,9 @@ public class LevelScene extends HSScene {
 
     /**
      * Construit l'overlay de défaite.
+     * 
+     * @return Conteneur de l'overlay de défaite
+     * 
      * @since 0.2
      */
     private VBox getDefeatOverlay() {
