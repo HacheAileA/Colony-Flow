@@ -49,6 +49,15 @@ public class LevelsScene extends HSScene {
     // ==================== METHODES ===================== //
 
     /**
+     * Méthode pour rafraîchir l'affichage de la scène des niveaux.
+     * 
+     * @since 0.2
+     */
+    public void refresh() {
+    this.setupLayout();
+}
+
+    /**
      * Méthode pour créer le bouton de preview des niveaux.
      * 
      * @param level Niveau
