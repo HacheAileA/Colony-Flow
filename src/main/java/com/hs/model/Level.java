@@ -140,36 +140,7 @@ public class Level {
             }
         }
     }
-/**
-     * Vérifie si le joueur a gagné.
-     * 
-     * @return true si tous les pixels sont recouverts, false sinon
-     * @since 0.2
-     */
-    public boolean isVictory() {
-        for (Integer count : this.pixels.values()) {
-            if (count > 0) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    /**
-     * Vérifie si le joueur a perdu.
-     * 
-     * @return true si défaite, false sinon
-     * @since 0.2
-     */
-    public boolean isDefeat() {
-        if (isVictory()) {
-            return false;
-        }
-        if (this.boxVisible.isEmpty() && this.boxHidden.isEmpty()) {
-            return true;
-        }
-        return false;
-    }
+    
     // =============== METHODES REDEFINIES =============== //
 
     @Override
