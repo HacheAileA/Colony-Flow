@@ -56,6 +56,17 @@ public final class GameController {
         return this.model;
     }
 
+    /**
+     * Getter du LevelController.
+     * 
+     * @return LevelController 
+     * 
+     * @since 0.2
+     */
+    public LevelController getLevelController() {
+    return this.levelController;
+}
+
     // ==================== METHODES ===================== //
 
     /**
