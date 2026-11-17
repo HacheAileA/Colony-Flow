@@ -25,6 +25,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import com.hs.controller.LevelController;
+import com.hs.controller.SoundController;
 import com.hs.model.Box;
 import com.hs.model.Level;
 import com.hs.model.Pixel;
@@ -164,8 +165,10 @@ public class LevelScene extends HSScene {
 
         if (levelController.isVictory()) {
             this.levelSection.getChildren().add(this.getResultOverlay(true));
+            SoundController.playSound("Victory");
             super.getView().getController().saveNextLevel();
         } else if (levelController.isDefeat()) {
+            SoundController.playSound("Defeat");
             this.levelSection.getChildren().add(this.getResultOverlay(false));
         }
     }

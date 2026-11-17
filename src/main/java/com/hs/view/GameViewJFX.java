@@ -1,6 +1,7 @@
 package com.hs.view;
 
 import com.hs.controller.GameController;
+import com.hs.controller.SoundController;
 import com.hs.model.GameModel;
 import com.hs.model.Level;
 
@@ -148,6 +149,7 @@ public class GameViewJFX extends Application {
      * @since 0.2
      */
     public void setScene(HSScene scene) {
+        SoundController.stopSound();
         if (!scene.hasAlreadyInit()) {
             scene.setupLayout();
         }
