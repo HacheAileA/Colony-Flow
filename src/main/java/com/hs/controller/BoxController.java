@@ -120,7 +120,7 @@ public class BoxController implements Runnable {
             if (pixel == null) {
                 if (!this.box.isActive()) {
                     this.box.setActive(true);
-                    Platform.runLater(() -> this.scene.refresh());
+                    Platform.runLater(() -> this.scene.refreshBox(this.box));
                 }
                 try {
                     Thread.sleep(UserConfig.getValue(UserConfig.Parameter.ANIMATIONS_VALUE));
@@ -135,7 +135,7 @@ public class BoxController implements Runnable {
                 this.box.setActive(false);
             }
 
-            Platform.runLater(() -> this.scene.refresh());
+            Platform.runLater(() -> this.scene.refreshBox(this.box));
 
             try {
                 Thread.sleep(UserConfig.getValue(UserConfig.Parameter.ANIMATIONS_VALUE));
@@ -149,7 +149,7 @@ public class BoxController implements Runnable {
                 if (this.box.getRest() == 0) {
                     this.controller.removeEmptyBox(this.box);
                 }
-                this.scene.refresh();
+                this.scene.setupLayout();
             });
         }
     }
