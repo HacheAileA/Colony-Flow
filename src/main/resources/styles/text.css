@@ -1,0 +1,37 @@
+.home-bottom-text {
+    -fx-fill: #FFFFFF;
+    -fx-font-family: "Digitalt";
+    -fx-font-size: 96px;
+    -fx-font-weight: bold;
+    -fx-stroke: #FFFFFF;
+    -fx-stroke-width: 6px;
+}
+
+.home-bottom-shadow-text {
+    -fx-fill: #BC9EFF;
+    -fx-font-family: "Digitalt";
+    -fx-font-size: 96px;
+    -fx-font-weight: bold;
+    -fx-stroke: #BC9EFF;
+    -fx-stroke-width: 6px;
+    -fx-translate-y: 15px;
+}
+
+.home-top-text {
+    -fx-fill: #FDF36D;
+    -fx-font-family: "Digitalt";
+    -fx-font-size: 96px;
+    -fx-font-weight: bold;
+    -fx-stroke: #FDF36D;
+    -fx-stroke-width: 6px;
+}
+
+.home-top-shadow-text {
+    -fx-fill: #FFBE2D;
+    -fx-font-family: "Digitalt";
+    -fx-font-size: 96px;
+    -fx-font-weight: bold;
+    -fx-stroke: #FFBE2D;
+    -fx-stroke-width: 6px;
+    -fx-translate-y: 15px;
+}

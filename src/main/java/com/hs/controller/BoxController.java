@@ -1,5 +1,6 @@
 package com.hs.controller;
 
+import com.hs.app.UserConfig;
 import com.hs.model.Box;
 import com.hs.model.Level;
 import com.hs.model.Pixel;
@@ -17,22 +18,12 @@ public class BoxController implements Runnable {
 
     // ==================== ATTRIBUTS ==================== //
 
-    /** La box géréé par le contrôleur*/
-    private Box box;
+    /** La box géréé par le contrôleur*/private final Box box;
+    /**Le niveau en cours */private final Level level;
+    /** Contrôleur principal du niveau */private final LevelController controller;
+    /** La vue à actualiser */private final LevelScene scene;
 
-    /**Le niveau en cours */
-    private Level level;
-
-    /** Contrôleur principal du niveau */
-    private LevelController controller;
-
-    /** La vue à actualiser */
-    private LevelScene scene;
-
-    /** Délai d'attente (en ms) entre la suppression de deux pixels */
-    private static int DELAY = 5;
-
-        // ================== CONSTRUCTEURS ================== //
+    // ================== CONSTRUCTEURS ================== //
 
     /**
      * 
@@ -132,7 +123,7 @@ public class BoxController implements Runnable {
                     Platform.runLater(() -> this.scene.refresh());
                 }
                 try {
-                    Thread.sleep(50);
+                    Thread.sleep(UserConfig.getValue(UserConfig.Parameter.ANIMATIONS_VALUE));
                 } catch (InterruptedException _) {
                     Thread.currentThread().interrupt();
                     return;
@@ -147,9 +138,8 @@ public class BoxController implements Runnable {
             Platform.runLater(() -> this.scene.refresh());
 
             try {
-                Thread.sleep(BoxController.DELAY);
+                Thread.sleep(UserConfig.getValue(UserConfig.Parameter.ANIMATIONS_VALUE));
             } catch (InterruptedException _) {
-                Thread.currentThread().interrupt();
                 return;
             }
         }

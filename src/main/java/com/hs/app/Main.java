@@ -30,6 +30,8 @@ public final class Main {
      * @since 0.1
      */
     public static void main(String[] args) {
+        UserConfig.initConfig();
+        
         GameViewJFX.launch();
     }
 }

@@ -1,6 +1,7 @@
 package com.hs.view;
 
 import com.hs.controller.GameController;
+import com.hs.controller.SoundController;
 import com.hs.model.GameModel;
 import com.hs.model.Level;
 
@@ -24,6 +25,7 @@ public class GameViewJFX extends Application {
 
     /** MainStage */private Stage mainStage;
 
+    /** HomeScene */private HomeScene homeScene;
     /** LevelScene */private LevelScene levelScene;
     /** LevelsScene */private LevelsScene levelsScene;
     /** SettingsScene */private SettingsScene settingsScene;
@@ -63,6 +65,10 @@ public class GameViewJFX extends Application {
      */
     public void setController(GameController controller) {
         this.controller = controller;
+    }
+
+    protected HomeScene getHomeScene() {
+        return this.homeScene;
     }
 
     /**
@@ -129,6 +135,7 @@ public class GameViewJFX extends Application {
      * @since 0.2
      */
     private void createScenes() {
+        this.homeScene = new HomeScene(this);
         this.levelScene = new LevelScene(this);
         this.levelsScene = new LevelsScene(this);
         this.settingsScene = new SettingsScene(this);
@@ -142,6 +149,7 @@ public class GameViewJFX extends Application {
      * @since 0.2
      */
     public void setScene(HSScene scene) {
+        SoundController.stopSound();
         if (!scene.hasAlreadyInit()) {
             scene.setupLayout();
         }
@@ -173,7 +181,7 @@ public class GameViewJFX extends Application {
         this.mainStage.setResizable(false);
 
         this.createScenes();
-        this.setScene(this.settingsScene);
+        this.setScene(this.homeScene);
 
         this.mainStage.show();
     }

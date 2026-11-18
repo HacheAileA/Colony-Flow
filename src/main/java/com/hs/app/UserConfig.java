@@ -16,23 +16,65 @@ import com.google.gson.JsonObject;
  * 
  * @version 0.2
  */
-
 public class UserConfig {
+
+    // ================ CLASSES INTERNES ================= //
+
+    /**
+     * Classe Parameter pour sauvegarder les configurations utilisateurs.
+     * 
+     * @since 0.2
+     * 
+     * @version 0.2
+     */
+    public enum Parameter {
+        LEVEL_VALUE("level", 1),
+        SOUND_VALUE("sound", 100),
+        ANIMATIONS_VALUE("animations", 5);
+
+        /** Nom du paramètre */private final String label;
+        /** Valeur du paramètre */private final Integer value;
+
+        /**
+         * Constructeur d'un Parameter.
+         * 
+         * @param label Nom
+         * @param value Valeur
+         * 
+         * @since 0.2
+         */
+        private Parameter(String label, Integer value) {
+            this.label = label;
+            this.value = value;
+        }
+    }
 
     // ==================== ATTRIBUTS ==================== //
 
-    /** Fichier de configuration */private static final File CONFIG_FILE = new File("config.json");
+    /** Fichier de configuration */private static File CONFIG_FILE = new File("config.json");
     /** Outil pour lire et écrire */private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
     /** Logger de la classe */private static final Logger LOGGER = Logger.getLogger(UserConfig.class.getName());
 
-    // ==================== METHODES ===================== //
+    // ================== CONSTRUCTEURS ================== //
+
+    /**
+     * Méthode d'initialisation des Parameters.
+     * 
+     * @since 0.2
+     */
+    static {
+        UserConfig.initConfig();
+    }
 
     /**
      * Constructeur privé pour empêcher l'instanciation de la classe.
      * 
      * @since 0.1
      */
-    private UserConfig(){}
+    private UserConfig() {
+    }
+    
+    // ==================== ACCESSEURS =================== //
     
     /**
      * Getter du fichier de configuration.
@@ -52,7 +94,7 @@ public class UserConfig {
                 return json;
             }
 
-        } catch (IOException e) {
+        } catch (IOException _) {
             LOGGER.severe("[ERREUR] Impossible de récupérer le fichier config.json");
         }
 
@@ -69,35 +111,59 @@ public class UserConfig {
     private static void setConfig(JsonObject json) {
         try (FileWriter writer = new FileWriter(CONFIG_FILE)) {
             GSON.toJson(json, writer);
-        } catch (IOException e) {
+        } catch (IOException _) {
             LOGGER.severe("[ERREUR] Impossible d'écrire dans le fichier config.json");
         }
     }
 
-    /**
-     * Getter du niveau du jeu.
-     *
-     * @return Le niveau du jeu
-     *
-     * @since 0.1
-     */
-    public static int getLevel() {
-        JsonObject json = UserConfig.getConfig();
-
-        return (json.has("level")) ? json.get("level").getAsInt() : 1;
-}
+    // ==================== METHODES ===================== //
 
     /**
-     * Setter du niveau du jeu.
-     *
-     * @param level Niveau du jeu
-     *
-     * @since 0.1
+     * Méthode pour initialiser le fichier de configuration.
+     * 
+     * @since 0.2
      */
-    public static void setLevel(int level) {
+    protected static void initConfig() {
+        JsonObject json = getConfig();
+
+        for (Parameter parameter : Parameter.values()) {
+            if (!json.has(parameter.label)) {
+                json.addProperty(parameter.label, parameter.value);
+            }
+        }
+
+        setConfig(json);
+    }
+
+    // ===== LEVEL ===== //
+
+    /**
+     * Getter d'un Parameter.
+     * 
+     * @param parameter Parameter à récupérer
+     *
+     * @return Valeur du Parameter
+     *
+     * @since 0.2
+     */
+    public static int getValue(Parameter parameter) {
         JsonObject json = UserConfig.getConfig();
 
-        json.addProperty("level", level);
+        return (json.has(parameter.label)) ? json.get(parameter.label).getAsInt() : parameter.value;
+    }
+
+    /**
+     * Setter du Parameter du jeu.
+     *
+     * @param parameter Parameter du jeu
+     * @param value Nouvelle valeur
+     *
+     * @since 0.2
+     */
+    public static void setValue(Parameter parameter, Integer value) {
+        JsonObject json = UserConfig.getConfig();
+
+        json.addProperty(parameter.label, value);
         UserConfig.setConfig(json);
     }
 }

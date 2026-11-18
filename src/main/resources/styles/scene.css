@@ -1,0 +1,3 @@
+.background-scene {
+    -fx-background-color: radial-gradient(center 50% 50%, radius 35%, #A659FE 0%, #8D5FF2 55%, #6F53FD 100%);
+}

@@ -105,18 +105,24 @@ public final class GameController {
         return this.levelController.restartLevel();
     }
 
+    public int saveNextLevel() {
+        int currentLevel = this.levelController.getLevel().getLevelNumber();
+        int nextLevel = currentLevel + 1;
+
+        if (nextLevel > UserConfig.getValue(UserConfig.Parameter.LEVEL_VALUE) && nextLevel <= GameModel.NUMBER_LEVELS) {
+            UserConfig.setValue(UserConfig.Parameter.LEVEL_VALUE, nextLevel);
+        }
+        
+        return nextLevel;
+    }
+
     /**
      * Charge le niveau suivant.
      * 
      * @since 0.2
      */
     public void loadNextLevel() {
-        int currentLevel = this.levelController.getLevel().getLevelNumber();
-        int nextLevel = currentLevel + 1;
-
-        if (nextLevel > UserConfig.getLevel() && nextLevel <= GameModel.NUMBER_LEVELS) {
-            UserConfig.setLevel(nextLevel); 
-        }
+        int nextLevel = this.saveNextLevel();
 
         if (nextLevel <= GameModel.NUMBER_LEVELS) {
             this.view.setLevelScene(nextLevel);
