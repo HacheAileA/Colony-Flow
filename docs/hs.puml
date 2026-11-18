@@ -1,0 +1,184 @@
+@startuml
+skinparam classAttributeIconSize 0
+hide circle
+
+package app {
+	class Main {
+		+{static} main(args: String[]): void
+	}
+
+	class UserConfig {
+		-{static} CONFIG_FILE: File = new File("config.json")
+		--
+		#{static} initConfig(): void
+	}
+}
+
+package controller {
+	class BoxController {
+		-box: Box
+		-level: Level
+		-controller: LevelController
+		-scene: LevelScene
+		--
+		#BoxController(box: Box, controller: LevelController, scene: LevelScene)
+		-isBoxReachable(): Pixel
+		-isPixelReachable(pixel: Pixel): boolean
+		+run(): void
+	}
+
+	class GameController {
+		-model: GameModel
+		-view: GameViewJFX
+		-levelController: LevelController
+		--
+		+GameController(model: GameModel, view: GameViewJFX)
+		+organizeBoxOrder(level: Level): void
+		+chooseBox(box: Box, scene: LevelScene): void
+		+restartLevel(): Level
+		+saveNextLevel(): int
+		+loadNextLevel(): void
+		+isVictory(): boolean
+		+isDefeat(): boolean
+	}
+
+	class LevelController {
+		-level: Level
+		--
+		+LevelController()
+		#removeEmptyBox(box: Box): void
+	}
+
+	class SoundController {
+		-{static} SOUNDS: HashMap<String, Sound>
+		-{static} currentSound: Sound
+		--
+		+{static} playSound(name: String): void
+		+{static} stopSound(): void
+		-{static} load(name: String): Sound
+	}
+}
+
+package model {
+	class Box {
+		+{static} MAX_INSECT: int
+		-pixel: Pixel
+		-rest: int
+		-isActive: boolean
+		--
+		+Box(pixel: Pixel, rest: int)
+		+decrementeRest(): void
+	}
+
+	class GameModel {
+		+{static} NUMBER_LEVELS: int
+		-levels: ArrayList<Level>
+		--
+		+GameModel()
+		-createLevels(): void
+		-{static} countLevels(): int
+	}
+
+	class Level {
+		-image: BufferedImage
+		-levelNumber: int
+		-pixels: HashMap<Pixel, Integer>
+		-boxVisible: ArrayList<Box>
+		-boxHidden: ArrayList<Box>
+		+{static} MAX_BOX_VISIBLE: int
+		+{static} MAX_BOX_HIDDEN: int
+		--
+		+Level(levelNumber: int)
+		-createHashMap(): void
+		-createBox(): void
+	}
+
+	class Pixel {
+		-bits: int
+		-coordonnees: Coordonnees
+		+{static} EMPTY_BITS: int
+		--
+		+Pixel()
+		+Pixel(bits: int)
+		+Pixel(bits: int, x: int, y: int)
+	}
+}
+
+package utils {
+	abstract class ImageLoader {
+		+{static} lockImageURL: String
+		--
+		+{static} load(folder: String, name: String): BufferedImage
+		+{static} getUrl(imagePath: String): URL
+	}
+
+	class ImagePainter {
+		-ImagePainter()
+		+{static} drawInCanvas(width: double, height: double, url: URL): Canvas
+		+{static} drawInCanvas(width: double, height: double, bufferedImage: BufferedImage): Canvas
+	}
+
+	abstract class ThemeColors {
+		+{static} isLightColor(color: Color): boolean
+	}
+}
+
+package view {
+	class GameViewJFX {
+		-model: GameModel
+		-controller: GameController
+		-mainStage: Stage
+		--
+		+{static} launch(): void
+		-createScenes(): void
+		+setScene(scene: HSScene): void
+		+start(mainStage: Stage): void
+	}
+
+	class HomeScene {
+	}
+
+	abstract class HSScene {
+		-view: GameViewJFX
+		-alreadyInit: boolean
+		--
+		#HSScene(view: GameViewJFX)
+		#getParent(): BorderPane
+		#createComponents(): void
+		#setupLayout(): void
+		+refresh(): void
+	}
+
+	class LevelScene {
+		-level: Level
+	}
+
+	class LevelsScene {
+		-{static} MAX_LEVELS_LINE: int
+	}
+
+	class SettingsScene {
+		#previousScene: HSScene
+	}
+}
+
+BoxController *-- Box
+BoxController *-- LevelController
+GameController *-- GameModel
+GameController *-- GameViewJFX
+GameController *-- LevelController
+LevelController *-- Level
+LevelController ..> LevelScene
+Box *-- Pixel
+GameModel o-- Level
+Level o-- Pixel
+Level o-- Box
+GameViewJFX *-- GameModel
+GameViewJFX *-- GameController
+HomeScene --|> HSScene
+HSScene *-- GameViewJFX
+LevelScene --|> HSScene
+LevelScene *-- Level
+LevelsScene --|> HSScene
+SettingsScene --|> HSScene
+@enduml

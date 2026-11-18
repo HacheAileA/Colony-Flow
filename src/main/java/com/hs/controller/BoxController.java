@@ -103,7 +103,7 @@ public class BoxController implements Runnable {
      */
     @Override
     public void run() {
-        while (this.box.getRest() > 0 && this.scene.getLevel() == this.level) {
+        while (this.box.getRest() > 0) {
             Pixel pixel;
 
             synchronized (this.level.getLevelImage()) {

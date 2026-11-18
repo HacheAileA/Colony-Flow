@@ -102,14 +102,19 @@ public class HomeScene extends HSScene {
         super.setAlreadyInit();
     }
 
+    @Override
+    public void refresh() {
+        // Empty
+    }
+
     // ==================== EVENEMENTS =================== //
 
-     /**
+    /**
      * Evenement lors du clic sur le bouton Jouer (Choix du niveau).
      * 
      * @since 0.2
      */
-     private void eventPlay() {
+    private void eventPlay() {
         super.getView().setScene(super.getView().getLevelsScene());
     }
 

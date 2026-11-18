@@ -177,6 +177,11 @@ public class SettingsScene extends HSScene {
         super.setAlreadyInit();
     }
 
+    @Override
+    public void refresh() {
+        // Empty
+    }
+
     // ==================== EVENEMENTS =================== //
 
     /**

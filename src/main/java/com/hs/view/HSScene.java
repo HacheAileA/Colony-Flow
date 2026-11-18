@@ -101,4 +101,11 @@ public abstract class HSScene extends Scene {
      * @since 0.2
      */
     protected abstract void setupLayout();
+
+    /**
+     * Méthode pour rafraîchir l'affichage de la scène des niveaux.
+     * 
+     * @since 0.2
+     */
+    public abstract void refresh();
 }

@@ -48,7 +48,6 @@ public class LevelScene extends HSScene {
     /** Section de l'image */private StackPane levelSection;
     /** Section des Box */private GridPane boxSection;
 
-    Canvas canvas;
     /** Mémorisation des colonnes pour éviter le décalage horizontal */private final Map<Box, Integer> boxColumns = new HashMap<>();
 
     // ================== CONSTRUCTEURS ================== //
@@ -145,8 +144,8 @@ public class LevelScene extends HSScene {
         this.levelSection = new StackPane();
 
         int imgSize = 500;
-        this.canvas = ImagePainter.drawInCanvas(imgSize, imgSize, this.level.getLevelImage());
-        this.levelSection.getChildren().add(this.canvas);
+        Canvas canvas = ImagePainter.drawInCanvas(imgSize, imgSize, this.level.getLevelImage());
+        this.levelSection.getChildren().add(canvas);
 
         if (super.getView().getController().isVictory()) {
             this.levelSection.getChildren().add(this.getResultOverlay(true));
@@ -237,10 +236,6 @@ public class LevelScene extends HSScene {
         return boxButton;
     }
 
-    public void refresh() {
-        this.setupLayout();
-    }
-
     /**
      * Construit l'overlay de résultat du niveau.
      * 
@@ -308,6 +303,11 @@ public class LevelScene extends HSScene {
         this.boxSection.setAlignment(Pos.CENTER);
         this.boxSection.setDisable(disableMenu);
         super.getParent().setBottom(this.boxSection);
+    }
+
+    @Override
+    public void refresh() {
+        this.setupLayout();
     }
 
     // ==================== EVENEMENTS =================== //
