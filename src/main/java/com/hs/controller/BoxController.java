@@ -118,8 +118,8 @@ public class BoxController implements Runnable {
             }
 
             if (pixel == null) {
-                if (!this.box.isBlocked()) {
-                    this.box.setBlocked(true);
+                if (!this.box.isActive()) {
+                    this.box.setActive(true);
                     Platform.runLater(() -> this.scene.refresh());
                 }
                 try {
@@ -131,8 +131,8 @@ public class BoxController implements Runnable {
                 continue;
             }
 
-            if (this.box.isBlocked()) {
-                this.box.setBlocked(false);
+            if (this.box.isActive()) {
+                this.box.setActive(false);
             }
 
             Platform.runLater(() -> this.scene.refresh());

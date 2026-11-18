@@ -22,8 +22,6 @@ import java.util.logging.Logger;
 public final class LevelController {
 
     // ==================== ATTRIBUTS ==================== //
-
-    /** GameController principal */private GameController controller;
     
     /** Niveau en cours */private Level level;
 
@@ -34,13 +32,9 @@ public final class LevelController {
     /**
      * Constructeur de LevelController.
      * 
-     * @param controller GameController principal
-     * 
      * @since 0.1
      */
-    public LevelController(GameController controller) {
-        this.controller = controller;
-
+    public LevelController() {
         this.level = null;
     }
 
@@ -118,7 +112,7 @@ public final class LevelController {
                 this.level.getBoxVisibles().add(box);
                 this.level.getBoxHidden().remove(box);
 
-                box.setActive();
+                box.setActive(true);
 
                 LOGGER.info("Déplacement de la box : " + box);
                 new Thread(new BoxController(box, this, scene)).start();
@@ -160,7 +154,7 @@ public final class LevelController {
      * @return true si tous les pixels sont recouverts, false sinon
      * @since 0.2
      */
-    public boolean isVictory() {
+    protected boolean isVictory() {
         return this.level.getBoxVisibles().isEmpty() && this.level.getBoxHidden().isEmpty();
     }
 
@@ -170,13 +164,13 @@ public final class LevelController {
      * @return true si défaite, false sinon
      * @since 0.2
      */
-    public boolean isDefeat() {
+    protected boolean isDefeat() {
         if (isVictory()) {
             return false;
         }
         if (this.level.getBoxVisibles().size() >= Level.MAX_BOX_VISIBLE) {
             for (Box box : this.level.getBoxVisibles()) {
-                if (!box.isBlocked()) {
+                if (!box.isActive()) {
                     return false; 
                 }
             }
