@@ -92,7 +92,6 @@ public class GameViewJFX extends Application {
     public void setLevelScene(Integer number) {
         Level level = new Level(number);
         this.controller.organizeBoxOrder(level);
-        this.levelScene.setLevelController(this.controller.getLevelController());
         this.levelScene.setLevel(level);
     }
 

@@ -24,7 +24,6 @@ import javafx.scene.paint.Color;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.hs.controller.LevelController;
 import com.hs.controller.SoundController;
 import com.hs.model.Box;
 import com.hs.model.Level;
@@ -48,7 +47,6 @@ public class LevelScene extends HSScene {
     /** Section du haut */private VBox headerSection;
     /** Section de l'image */private StackPane levelSection;
     /** Section des Box */private GridPane boxSection;
-    /** Controleur du niveau */private LevelController levelController;
 
     Canvas canvas;
     /** Mémorisation des colonnes pour éviter le décalage horizontal */private final Map<Box, Integer> boxColumns = new HashMap<>();
@@ -103,17 +101,6 @@ public class LevelScene extends HSScene {
         this.level = level;
         this.boxColumns.clear();
     }
-
-    /**
-     * Setter du LevelController.
-     * 
-     * @param levelController
-     * 
-     * @since 0.2
-     */
-    public void setLevelController(LevelController levelController) {
-        this.levelController = levelController;
-    }
     
     // ==================== METHODES ===================== //
 
@@ -161,13 +148,11 @@ public class LevelScene extends HSScene {
         this.canvas = ImagePainter.drawInCanvas(imgSize, imgSize, this.level.getLevelImage());
         this.levelSection.getChildren().add(this.canvas);
 
-        this.levelController = super.getView().getController().getLevelController();
-
-        if (levelController.isVictory()) {
+        if (super.getView().getController().isVictory()) {
             this.levelSection.getChildren().add(this.getResultOverlay(true));
             SoundController.playSound("Victory");
             super.getView().getController().saveNextLevel();
-        } else if (levelController.isDefeat()) {
+        } else if (super.getView().getController().isDefeat()) {
             SoundController.playSound("Defeat");
             this.levelSection.getChildren().add(this.getResultOverlay(false));
         }
@@ -309,18 +294,19 @@ public class LevelScene extends HSScene {
 
     @Override
     protected void setupLayout() {
-        this.levelController = super.getView().getController().getLevelController();
         this.createComponents();
 
+        boolean disableMenu = super.getView().getController().isVictory() || super.getView().getController().isDefeat();
+
         this.headerSection.setAlignment(Pos.CENTER);
-        this.headerSection.setDisable(this.levelController.isVictory() || this.levelController.isDefeat());
+        this.headerSection.setDisable(disableMenu);
         super.getParent().setTop(this.headerSection);
 
         this.levelSection.setAlignment(Pos.CENTER);
         super.getParent().setCenter(this.levelSection);
 
         this.boxSection.setAlignment(Pos.CENTER);
-        this.boxSection.setDisable(this.levelController.isVictory() || this.levelController.isDefeat());
+        this.boxSection.setDisable(disableMenu);
         super.getParent().setBottom(this.boxSection);
     }
 
