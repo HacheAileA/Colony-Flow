@@ -80,6 +80,8 @@ public class Box {
     /**
      * Setter de l'indication d'activité.
      * 
+     * @param active Nouvel état
+     * 
      * @since 0.1
      */
     public void setActive(boolean active) {
