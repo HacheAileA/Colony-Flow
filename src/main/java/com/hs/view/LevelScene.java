@@ -50,6 +50,8 @@ public class LevelScene extends HSScene {
 
     /** Mémorisation des colonnes pour éviter le décalage horizontal */private final Map<Box, Integer> boxColumns = new HashMap<>();
     /** Boutons associés à leurs Box */private final Map<Box, Button> boxButtons = new HashMap<>();
+    
+    /** Taille des boutons des Box */private static final int BOX_DIMENSION = 60;
 
     // ================== CONSTRUCTEURS ================== //
 
@@ -175,6 +177,16 @@ public class LevelScene extends HSScene {
 
         Insets insets = new Insets(5, 10, 5, 10);
 
+        for (int i = 0; i < Level.MAX_BOX_VISIBLE; i++) {
+            StackPane boxSlot = new StackPane();
+            boxSlot.setMinSize(LevelScene.BOX_DIMENSION, LevelScene.BOX_DIMENSION);
+            boxSlot.setMaxSize(LevelScene.BOX_DIMENSION, LevelScene.BOX_DIMENSION);
+            boxSlot.setPrefSize(LevelScene.BOX_DIMENSION, LevelScene.BOX_DIMENSION);
+            boxSlot.getStyleClass().add("box-slot-scene");
+            GridPane.setMargin(boxSlot, insets);
+            this.boxSection.add(boxSlot, i, 0);
+        }
+
         int visibleIndex = 0;
         for (Box box : this.level.getBoxVisibles()){
             Button boxButton = this.createBoxButton(box, false);
@@ -205,7 +217,7 @@ public class LevelScene extends HSScene {
         }
 
         this.boxSection.setAlignment(Pos.CENTER);
-        }
+    }
 
     /**
      * Méthode de création d'un bouton.
@@ -219,7 +231,7 @@ public class LevelScene extends HSScene {
      */
     private Button createBoxButton(Box box, boolean isFirstLine) {
         Button boxButton = new Button(String.valueOf(box.getRest()));
-        Dimension2D boxSize = new Dimension2D(60, 60);
+        Dimension2D boxSize = new Dimension2D(LevelScene.BOX_DIMENSION, LevelScene.BOX_DIMENSION);
         boxButton.setPrefSize(boxSize.getWidth(), boxSize.getHeight());
         boxButton.setMinSize(boxSize.getWidth(), boxSize.getHeight());
         boxButton.setMaxSize(boxSize.getWidth(), boxSize.getHeight());
@@ -227,7 +239,7 @@ public class LevelScene extends HSScene {
 
         Pixel rbg = box.getPixel();
         Color color = Color.rgb(rbg.getRed(), rbg.getGreen(), rbg.getBlue());
-        boxButton.setBackground(new Background(new BackgroundFill(color, CornerRadii.EMPTY, Insets.EMPTY)));
+        boxButton.setBackground(new Background(new BackgroundFill(color, new CornerRadii(10), Insets.EMPTY)));
         boxButton.setTextFill(ThemeColors.isLightColor(color) ? Color.BLACK : Color.WHITE);
 
         if (!isFirstLine || box.isActive()) {
