@@ -14,7 +14,14 @@
 
 ## Description du projet
 
-...
+Le projet consiste à concevoir et programmer en Java un jeu de réflexion en 2D, basé sur le même principe que Colony Flow.
+
+Le joueur choisit des colonnes de cases contenant des insectes mangeurs de pixels afin de faire disparaître progressivement une image en pixel art.
+
+Le projet utilise l'architecture MVC (Modèle-Vue-Contrôleur) pour séparer clairement :
+- la logique des données (modèle)
+- l'interface graphique (vue)
+- la logique métier (contrôleur)
 
 ---
 
@@ -32,12 +39,14 @@ Organisation du projet :
     │   │           ├── app/
     │   │           ├── controller/
     │   │           ├── model/
+    │   │           ├── utils/
     │   │           └── view/
     │   │
     │   └── resources/
     │       ├── images/
     │       ├── levels/
-    │       └── sounds/
+    │       ├── sounds/
+    │       └── styles/
     │
     └── test/
         ├── java/
@@ -68,7 +77,7 @@ Pour compiler, placez-vous à la racine du projet (`./`) pour utiliser les comma
 
 ### Compilation
 
-- **Lancer le build complet :**
+Lancer le build complet :
   ```bash
   mvn clean package
   ```
@@ -76,7 +85,9 @@ Pour compiler, placez-vous à la racine du projet (`./`) pour utiliser les comma
 ### Exécution
 
 Pour exécuter le programme, lancez simplement la commande suivante :
-...
+  ```bash
+  java -jar target/colony-flow-0.2.jar
+  ```
 
 ---
 
@@ -113,6 +124,7 @@ Les tests unitaires (avec JUnit) seront ajoutés au fur et à mesure dans le dos
 
 - GitLab (système de gestion de versions, CI/CD)
 - Java 25
+- JavaFX (interface graphique)
 - Maven (build & dépendances)
 
 ### Dépendences
@@ -127,7 +139,7 @@ Les tests unitaires (avec JUnit) seront ajoutés au fur et à mesure dans le dos
 Les auteurs sont consignés dans le fichier [AUTHORS](./AUTHORS.md).
 
 Projet réalisé dans le cadre de l'UE Compléments de Programmation Orientée Objet (Université Paris Cité – 2026–2027).  
-Serveur GitLab : ...
+Serveur GitLab : https://moule.informatique.univ-paris-diderot.fr/arnaudh/projet-cpoo-5-2627-session-1-arnaud-harisse
 
 Projet académique — Licence libre MIT (voir fichier [LICENSE](./LICENSE)).
 

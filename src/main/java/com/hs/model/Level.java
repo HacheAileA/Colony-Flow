@@ -3,6 +3,8 @@ package com.hs.model;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 import com.hs.utils.ImageLoader;
 
@@ -76,7 +78,7 @@ public class Level {
      * 
      * @since 0.1
      */
-    public HashMap<Pixel, Integer> getPixels() {
+    public Map<Pixel, Integer> getPixels() {
         return this.pixels;
     }
 
@@ -87,7 +89,7 @@ public class Level {
      * 
      * @since 0.1
      */
-    public ArrayList<Box> getBoxVisibles() {
+    public List<Box> getBoxVisibles() {
         return this.boxVisible;
     }
 
@@ -98,7 +100,7 @@ public class Level {
      * 
      * @since 0.1
      */
-    public ArrayList<Box> getBoxHidden() {
+    public List<Box> getBoxHidden() {
         return this.boxHidden;
     }
 
@@ -115,6 +117,10 @@ public class Level {
                 int rgb = this.image.getRGB(i, j);
 
                 Pixel pixel = new Pixel(rgb);
+                if (pixel.isEmpty()) {
+                    continue;
+                }
+                
                 Integer count = this.pixels.get(pixel);
                 if (count == null) {
                     this.pixels.put(pixel, 1);
@@ -131,7 +137,7 @@ public class Level {
      * @since 0.1
      */
     private void createBox() {
-        for (HashMap.Entry<Pixel, Integer> entry : this.pixels.entrySet()) {
+        for (Map.Entry<Pixel, Integer> entry : this.pixels.entrySet()) {
             Integer i = entry.getValue();
             while (i > 0) {
                 int n = Math.min(i, Box.MAX_INSECT);

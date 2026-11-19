@@ -24,7 +24,6 @@ import javafx.scene.paint.Color;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.hs.controller.LevelController;
 import com.hs.controller.SoundController;
 import com.hs.model.Box;
 import com.hs.model.Level;
@@ -48,10 +47,11 @@ public class LevelScene extends HSScene {
     /** Section du haut */private VBox headerSection;
     /** Section de l'image */private StackPane levelSection;
     /** Section des Box */private GridPane boxSection;
-    /** Controleur du niveau */private LevelController levelController;
 
-    Canvas canvas;
     /** Mémorisation des colonnes pour éviter le décalage horizontal */private final Map<Box, Integer> boxColumns = new HashMap<>();
+    /** Boutons associés à leurs Box */private final Map<Box, Button> boxButtons = new HashMap<>();
+    
+    /** Taille des boutons des Box */private static final int BOX_DIMENSION = 60;
 
     // ================== CONSTRUCTEURS ================== //
 
@@ -104,17 +104,6 @@ public class LevelScene extends HSScene {
         this.boxColumns.clear();
     }
 
-    /**
-     * Setter du LevelController.
-     * 
-     * @param levelController
-     * 
-     * @since 0.2
-     */
-    public void setLevelController(LevelController levelController) {
-        this.levelController = levelController;
-    }
-    
     // ==================== METHODES ===================== //
 
     /**
@@ -158,18 +147,16 @@ public class LevelScene extends HSScene {
         this.levelSection = new StackPane();
 
         int imgSize = 500;
-        this.canvas = ImagePainter.drawInCanvas(imgSize, imgSize, this.level.getLevelImage());
-        this.levelSection.getChildren().add(this.canvas);
+        Canvas canvas = ImagePainter.drawInCanvas(imgSize, imgSize, this.level.getLevelImage());
+        this.levelSection.getChildren().add(canvas);
 
-        this.levelController = super.getView().getController().getLevelController();
-
-        if (levelController.isVictory()) {
+        if (super.getView().getController().isVictory()) {
             this.levelSection.getChildren().add(this.getResultOverlay(true));
             SoundController.playSound("Victory");
             super.getView().getController().saveNextLevel();
-        } else if (levelController.isDefeat()) {
-            SoundController.playSound("Defeat");
+        } else if (super.getView().getController().isDefeat()) {
             this.levelSection.getChildren().add(this.getResultOverlay(false));
+            SoundController.playSound("Defeat");
         }
     }
 
@@ -180,6 +167,7 @@ public class LevelScene extends HSScene {
      */
     private void createBoxSection() {
         this.boxSection = new GridPane();
+        this.boxButtons.clear();
 
         int gap = 120;
         RowConstraints visibleRow = new RowConstraints(gap);
@@ -189,9 +177,20 @@ public class LevelScene extends HSScene {
 
         Insets insets = new Insets(5, 10, 5, 10);
 
+        for (int i = 0; i < Level.MAX_BOX_VISIBLE; i++) {
+            StackPane boxSlot = new StackPane();
+            boxSlot.setMinSize(LevelScene.BOX_DIMENSION, LevelScene.BOX_DIMENSION);
+            boxSlot.setMaxSize(LevelScene.BOX_DIMENSION, LevelScene.BOX_DIMENSION);
+            boxSlot.setPrefSize(LevelScene.BOX_DIMENSION, LevelScene.BOX_DIMENSION);
+            boxSlot.getStyleClass().add("box-slot-scene");
+            GridPane.setMargin(boxSlot, insets);
+            this.boxSection.add(boxSlot, i, 0);
+        }
+
         int visibleIndex = 0;
         for (Box box : this.level.getBoxVisibles()){
             Button boxButton = this.createBoxButton(box, false);
+            this.boxButtons.put(box, boxButton);
             GridPane.setMargin(boxButton, insets);
             this.boxSection.add(boxButton, visibleIndex, 0);
             visibleIndex++;
@@ -211,13 +210,14 @@ public class LevelScene extends HSScene {
             int row = rowCounts [col] + 1;
 
             Button boxButton= this.createBoxButton(box, row==1);
+            this.boxButtons.put(box, boxButton);
             GridPane.setMargin(boxButton, insets);
             this.boxSection.add(boxButton, col, row);
             rowCounts[col]++;
         }
 
         this.boxSection.setAlignment(Pos.CENTER);
-        }
+    }
 
     /**
      * Méthode de création d'un bouton.
@@ -231,7 +231,7 @@ public class LevelScene extends HSScene {
      */
     private Button createBoxButton(Box box, boolean isFirstLine) {
         Button boxButton = new Button(String.valueOf(box.getRest()));
-        Dimension2D boxSize = new Dimension2D(60, 60);
+        Dimension2D boxSize = new Dimension2D(LevelScene.BOX_DIMENSION, LevelScene.BOX_DIMENSION);
         boxButton.setPrefSize(boxSize.getWidth(), boxSize.getHeight());
         boxButton.setMinSize(boxSize.getWidth(), boxSize.getHeight());
         boxButton.setMaxSize(boxSize.getWidth(), boxSize.getHeight());
@@ -239,7 +239,7 @@ public class LevelScene extends HSScene {
 
         Pixel rbg = box.getPixel();
         Color color = Color.rgb(rbg.getRed(), rbg.getGreen(), rbg.getBlue());
-        boxButton.setBackground(new Background(new BackgroundFill(color, CornerRadii.EMPTY, Insets.EMPTY)));
+        boxButton.setBackground(new Background(new BackgroundFill(color, new CornerRadii(10), Insets.EMPTY)));
         boxButton.setTextFill(ThemeColors.isLightColor(color) ? Color.BLACK : Color.WHITE);
 
         if (!isFirstLine || box.isActive()) {
@@ -250,10 +250,6 @@ public class LevelScene extends HSScene {
         boxButton.getStyleClass().add("level-box-button");
 
         return boxButton;
-    }
-
-    public void refresh() {
-        this.setupLayout();
     }
 
     /**
@@ -283,8 +279,7 @@ public class LevelScene extends HSScene {
                 : e -> {
                     this.setLevel(super.getView().getController().restartLevel());
                     this.setupLayout();
-                }
-        );
+                });
 
         Button menuBtn = new Button("Retour aux niveaux");
         menuBtn.setOnAction(e -> this.eventLevels());
@@ -298,6 +293,21 @@ public class LevelScene extends HSScene {
         return overlay;
     }
 
+    /**
+     * Méthode pour rafraîchir l'affichage d'une Box.
+     * 
+     * @param box Box à mettre à jour
+     * 
+     * @since 0.2
+     */
+    public void refreshBox(Box box) {
+        Button button = this.boxButtons.get(box);
+        if (button != null) {
+            button.setText(String.valueOf(box.getRest()));
+            this.refresh();
+        }
+    }
+
     // =============== METHODES REDEFINIES =============== //
 
     @Override
@@ -308,20 +318,29 @@ public class LevelScene extends HSScene {
     }
 
     @Override
-    protected void setupLayout() {
-        this.levelController = super.getView().getController().getLevelController();
+    public void setupLayout() {
         this.createComponents();
 
+        boolean disableMenu = super.getView().getController().isVictory() || super.getView().getController().isDefeat();
+
         this.headerSection.setAlignment(Pos.CENTER);
-        this.headerSection.setDisable(this.levelController.isVictory() || this.levelController.isDefeat());
+        this.headerSection.setDisable(disableMenu);
         super.getParent().setTop(this.headerSection);
 
         this.levelSection.setAlignment(Pos.CENTER);
         super.getParent().setCenter(this.levelSection);
 
         this.boxSection.setAlignment(Pos.CENTER);
-        this.boxSection.setDisable(this.levelController.isVictory() || this.levelController.isDefeat());
+        this.boxSection.setDisable(disableMenu);
         super.getParent().setBottom(this.boxSection);
+    }
+
+    @Override
+    public void refresh() {
+        this.createLevelSection();
+
+        this.levelSection.setAlignment(Pos.CENTER);
+        super.getParent().setCenter(this.levelSection);
     }
 
     // ==================== EVENEMENTS =================== //

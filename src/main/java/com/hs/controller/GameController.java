@@ -38,7 +38,7 @@ public final class GameController {
         this.model = model;
         this.view = view;
 
-        this.levelController = new LevelController(this);
+        this.levelController = new LevelController();
 
         this.view.setController(this);
     }
@@ -128,9 +128,29 @@ public final class GameController {
             this.view.setLevelScene(nextLevel);
             this.view.setScene(this.view.getLevelScene());
         } else {
-            this.view.getLevelsScene().refresh(); 
+            this.view.getLevelsScene().refresh();
             this.view.setScene(this.view.getLevelsScene());
         }
+    }
+    
+    /**
+     * Vérifie si le joueur a gagné.
+     * 
+     * @return true si tous les pixels sont recouverts, false sinon
+     * @since 0.2
+     */
+    public boolean isVictory() {
+        return this.levelController.isVictory();
+    }
+
+    /**
+     * Vérifie si le joueur a perdu.
+     * 
+     * @return true si défaite, false sinon
+     * @since 0.2
+     */
+    public boolean isDefeat() {
+        return this.levelController.isDefeat();
     }
 
     // =============== METHODES REDEFINIES =============== //

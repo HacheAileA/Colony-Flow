@@ -1,13 +1,12 @@
 package com.hs.controller;
 
+import javafx.application.Platform;
+
 import com.hs.app.UserConfig;
 import com.hs.model.Box;
 import com.hs.model.Level;
 import com.hs.model.Pixel;
 import com.hs.view.LevelScene;
-
-import javafx.application.Platform;
-
 
 /**
  * Contrôleur gérant l'animation et la logique de suppressions des pixels d'une Box.
@@ -103,14 +102,14 @@ public class BoxController implements Runnable {
      */
     @Override
     public void run() {
-        while (this.box.getRest() > 0 && this.scene.getLevel() == this.level) {
+        while (this.box.getRest() > 0) {
             Pixel pixel;
 
             synchronized (this.level.getLevelImage()) {
                 pixel = this.isBoxReachable();
 
                 if (pixel != null && !pixel.isEmpty()) {
-                    this.level.getLevelImage().setRGB(pixel.getX(), pixel.getY(), Pixel.EMPTY_BITS);
+                    this.level.getLevelImage().setRGB(pixel.getX(), pixel.getY(), Pixel.EMPTY_PIXEL);
                     this.box.decrementeRest();
                 } else {
                     pixel = null;
@@ -118,9 +117,9 @@ public class BoxController implements Runnable {
             }
 
             if (pixel == null) {
-                if (!this.box.isBlocked()) {
-                    this.box.setBlocked(true);
-                    Platform.runLater(() -> this.scene.refresh());
+                if (!this.box.isActive()) {
+                    this.box.setActive(true);
+                    Platform.runLater(() -> this.scene.refreshBox(this.box));
                 }
                 try {
                     Thread.sleep(UserConfig.getValue(UserConfig.Parameter.ANIMATIONS_VALUE));
@@ -131,11 +130,11 @@ public class BoxController implements Runnable {
                 continue;
             }
 
-            if (this.box.isBlocked()) {
-                this.box.setBlocked(false);
+            if (this.box.isActive()) {
+                this.box.setActive(false);
             }
 
-            Platform.runLater(() -> this.scene.refresh());
+            Platform.runLater(() -> this.scene.refreshBox(this.box));
 
             try {
                 Thread.sleep(UserConfig.getValue(UserConfig.Parameter.ANIMATIONS_VALUE));
@@ -149,7 +148,7 @@ public class BoxController implements Runnable {
                 if (this.box.getRest() == 0) {
                     this.controller.removeEmptyBox(this.box);
                 }
-                this.scene.refresh();
+                this.scene.setupLayout();
             });
         }
     }

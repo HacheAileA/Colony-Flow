@@ -2,6 +2,20 @@
     -fx-cursor: hand;
 }
 
+.button:pressed {
+    -fx-translate-y: 4px;
+}
+
+.level-box-button {
+    -fx-border-color: #FFFFFF;
+    -fx-border-width: 3px;
+    -fx-border-radius: 10px;
+    -fx-font-family: "Digitalt";
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, #25206F, 0, 0, 0, 5);
+}
+
 .level-box-button:disabled {
     -fx-opacity: 1;
 }

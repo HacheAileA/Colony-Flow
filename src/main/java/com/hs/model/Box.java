@@ -14,9 +14,8 @@ public class Box {
     /** Valeur indiquant le nombre maximal d'insecte par boîte */public static final int MAX_INSECT = 200;
     
     /** Pixel correspondant */private final Pixel pixel;
-    /** Nombre d'insecte restant */private int rest;
-    /** Indication d'activité */private boolean isActive;
-    /** Indication de boite bloquée ou non*/ private boolean blocked = false;
+    /** Nombre d'insecte restant */private volatile int rest;
+    /** Indication d'activité */private volatile boolean isActive;
 
     // ================== CONSTRUCTEURS ================== //
 
@@ -35,28 +34,6 @@ public class Box {
     }
 
     // ==================== ACCESSEURS =================== //
-
-    /**
-     * Getter de l'état de blocage.
-     * 
-     * @return true si la boite est bloquée, false sinon.
-     * 
-     * @since 0.2
-     */
-    public boolean isBlocked() {
-        return this.blocked;
-    }
-
-    /**
-     * Setter de l'état de blocage.
-     * 
-     * @param blocked
-     * 
-     * @since 0.2
-     */
-    public void setBlocked(boolean blocked) {
-        this.blocked = blocked;
-    }
 
     /**
      * Getter du pixel.
@@ -103,10 +80,12 @@ public class Box {
     /**
      * Setter de l'indication d'activité.
      * 
+     * @param active Nouvel état
+     * 
      * @since 0.1
      */
-    public void setActive() {
-        this.isActive = true;
+    public void setActive(boolean active) {
+        this.isActive = active;
     }
 
     // ==================== METHODES ===================== //
