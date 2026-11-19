@@ -13,8 +13,8 @@ public class Pixel {
 
     private class Coordonnees {
         
-        private int x;
-        private int y;
+        private final int x;
+        private final int y;
 
         private Coordonnees(int x, int y) {
             this.x = x;
@@ -25,9 +25,10 @@ public class Pixel {
     // ==================== ATTRIBUTS ==================== //
 
     /** Couleur avec 8-bits de précision */private int bits;
-    /** Coordonnées dans l'image du niveau */private Coordonnees coordonnees;
+    /** Coordonnées dans l'image du niveau */private final Coordonnees coordonnees;
     
-    /** Pixel vide */public static final int EMPTY_BITS = -1;
+    /** Pixel vide */public static final int EMPTY_PIXEL = -1;
+    /** Pixel sans couleur */public static final int EMPTY_BITS = 0;
 
     // ================== CONSTRUCTEURS ================== //
 
@@ -37,7 +38,7 @@ public class Pixel {
      * @since 0.1
      */
     public Pixel() {
-        this(EMPTY_BITS);
+        this(EMPTY_PIXEL);
     }
 
     /**
@@ -111,7 +112,7 @@ public class Pixel {
      * @since 0.1
      */
     public boolean isEmpty() {
-        return this.bits == EMPTY_BITS;
+        return this.bits == EMPTY_PIXEL || this.bits == EMPTY_BITS;
     }
 
     /**
@@ -120,13 +121,27 @@ public class Pixel {
      * @since 0.1
      */
     public void setEmpty() {
-        this.bits = EMPTY_BITS;
+        this.bits = EMPTY_PIXEL;
     }
 
+    /**
+     * Getter de la Coordonnee X.
+     * 
+     * @return Coordonnee x
+     * 
+     * @since 0.2
+     */
     public int getX() {
         return (this.coordonnees != null) ? this.coordonnees.x : -1;
     }
 
+    /**
+     * Getter de la Coordonnee Y.
+     * 
+     * @return Coordonnee y
+     * 
+     * @since 0.2
+     */
     public int getY() {
         return (this.coordonnees != null) ? this.coordonnees.y : -1;
     }

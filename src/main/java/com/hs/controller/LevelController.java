@@ -72,7 +72,11 @@ public final class LevelController {
 
         for (int x = 0; x < this.level.getLevelImage().getWidth(); x++) {
             for (int y = 0; y < this.level.getLevelImage().getHeight(); y++) {
-                pixels.add(new Pixel(this.level.getLevelImage().getRGB(x, y), x, y));
+                Pixel pixel = new Pixel(this.level.getLevelImage().getRGB(x, y), x, y);
+                if (pixel.isEmpty()) {
+                    continue;
+                }
+                pixels.add(pixel);
             }
         }
 

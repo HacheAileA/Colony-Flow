@@ -1,13 +1,12 @@
 package com.hs.controller;
 
+import javafx.application.Platform;
+
 import com.hs.app.UserConfig;
 import com.hs.model.Box;
 import com.hs.model.Level;
 import com.hs.model.Pixel;
 import com.hs.view.LevelScene;
-
-import javafx.application.Platform;
-
 
 /**
  * Contrôleur gérant l'animation et la logique de suppressions des pixels d'une Box.
@@ -110,7 +109,7 @@ public class BoxController implements Runnable {
                 pixel = this.isBoxReachable();
 
                 if (pixel != null && !pixel.isEmpty()) {
-                    this.level.getLevelImage().setRGB(pixel.getX(), pixel.getY(), Pixel.EMPTY_BITS);
+                    this.level.getLevelImage().setRGB(pixel.getX(), pixel.getY(), Pixel.EMPTY_PIXEL);
                     this.box.decrementeRest();
                 } else {
                     pixel = null;
