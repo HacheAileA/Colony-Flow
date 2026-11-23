@@ -24,7 +24,6 @@ import javafx.scene.paint.Color;
 import java.util.HashMap;
 import java.util.Map;
 
-import com.hs.controller.SoundController;
 import com.hs.model.Box;
 import com.hs.model.Level;
 import com.hs.model.Pixel;
@@ -118,13 +117,10 @@ public class LevelScene extends HSScene {
         Button settingsButton = new Button("Paramètres");
         settingsButton.setOnAction(e -> this.eventOpenSettings());
 
-        Button restartButton = new Button("Recommencer");
-        restartButton.setOnAction(e -> this.eventRestartLevel());
-
         Button levelsButton = new Button("Niveaux");
         levelsButton.setOnAction(e -> this.eventLevels());
 
-        HBox buttonSection = new HBox(20, settingsButton, restartButton, levelsButton);
+        HBox buttonSection = new HBox(20, settingsButton, levelsButton);
         for (Node node : buttonSection.getChildren()) {
             node.getStyleClass().add("nav-button");
         }
@@ -151,12 +147,9 @@ public class LevelScene extends HSScene {
         this.levelSection.getChildren().add(canvas);
 
         if (super.getView().getController().isVictory()) {
-            this.levelSection.getChildren().add(this.getResultOverlay(true));
-            SoundController.playSound("Victory");
-            super.getView().getController().saveNextLevel();
+            super.getView().setScene(new ResultScene(super.getView(), ResultScene.GameResult.VICTORY, this));
         } else if (super.getView().getController().isDefeat()) {
-            this.levelSection.getChildren().add(this.getResultOverlay(false));
-            SoundController.playSound("Defeat");
+            super.getView().setScene(new ResultScene(super.getView(), ResultScene.GameResult.DEFEAT, this));
         }
     }
 
@@ -253,47 +246,6 @@ public class LevelScene extends HSScene {
     }
 
     /**
-     * Construit l'overlay de résultat du niveau.
-     * 
-     * @param isVictory Indicateur de victoire
-     * 
-     * @return Conteneur de l'overlay
-     * 
-     * @since 0.2
-     */
-    private VBox getResultOverlay(boolean isVictory) {
-        VBox overlay = new VBox(20);
-        overlay.setAlignment(Pos.CENTER);
-        if (isVictory) {
-            overlay.getStyleClass().add("overlay-victory-box");
-        } else {
-            overlay.getStyleClass().add("overlay-defeat-box");
-        }
-
-        Label title = new Label(isVictory ? "NIVEAU TERMINÉ !" : "DÉFAITE...");
-        title.getStyleClass().add("title-label");
-
-        Button resultBtn = new Button(isVictory ? "Niveau Suivant" : "Recommencer");
-        resultBtn.setOnAction(isVictory
-                ? e -> this.eventLoadNextLevel()
-                : e -> {
-                    this.setLevel(super.getView().getController().restartLevel());
-                    this.setupLayout();
-                });
-
-        Button menuBtn = new Button("Retour aux niveaux");
-        menuBtn.setOnAction(e -> this.eventLevels());
-
-        overlay.getChildren().addAll(title, resultBtn, menuBtn);
-        for (Node node : overlay.getChildren()) {
-            if (node instanceof Button) {
-                node.getStyleClass().add("nav-button");
-            }
-        }
-        return overlay;
-    }
-
-    /**
      * Méthode pour rafraîchir l'affichage d'une Box.
      * 
      * @param box Box à mettre à jour
@@ -365,22 +317,6 @@ public class LevelScene extends HSScene {
     }
 
     /**
-     * Evénement quand on clique sur le bouton pour recommencer le Level.
-     * 
-     * @since 0.2
-     */
-    private void eventRestartLevel() {
-        Alert alert = new Alert(AlertType.CONFIRMATION);
-        alert.setHeaderText("");
-        alert.setContentText("Recommencer le niveau ?");
-        alert.showAndWait();
-        if (alert.getResult() == ButtonType.OK) {
-            this.setLevel(super.getView().getController().restartLevel());
-            this.setupLayout();
-        }
-    }
-
-    /**
      * Evénement quand on clique sur le bouton pour retourner au menu.
      * 
      * @since 0.2
@@ -393,9 +329,5 @@ public class LevelScene extends HSScene {
         if (alert.getResult() == ButtonType.OK) {
             super.getView().setScene(super.getView().getLevelsScene());
         }
-    }
-
-    private void eventLoadNextLevel() {
-        super.getView().getController().loadNextLevel();
     }
 }

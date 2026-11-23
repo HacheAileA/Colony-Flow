@@ -1,46 +1,45 @@
 .button {
-    -fx-cursor: hand;
+  -fx-cursor: hand;
 }
-
-.button:pressed {
-    -fx-translate-y: 4px;
-}
-
 .level-box-button {
-    -fx-border-color: #FFFFFF;
-    -fx-border-width: 3px;
-    -fx-border-radius: 10px;
-    -fx-font-family: "Digitalt";
-    -fx-font-size: 16px;
-    -fx-font-weight: bold;
-    -fx-effect: dropshadow(gaussian, #25206F, 0, 0, 0, 5);
+  -fx-border-color: #FFFFFF;
+  -fx-border-width: 3px;
+  -fx-border-radius: 10px;
+  -fx-font-family: "Digitalt";
+  -fx-font-size: 16px;
+  -fx-font-weight: bold;
+  -fx-effect: dropshadow(gaussian, #25206F, 0, 0, 0, 5);
 }
 
 .level-box-button:disabled {
-    -fx-opacity: 1;
+  -fx-opacity: 1;
+}
+
+.level-box-button:pressed {
+    -fx-translate-y: 4px;
 }
 
 .level-preview-button {
-    -fx-background-color: #D3D9FF;
-    -fx-background-radius: 20px;
+  -fx-background-color: #D3D9FF;
+  -fx-background-radius: 20px;
 }
 
 .level-lock-button {
-    -fx-background-color: #6D3BE8;
-    -fx-background-radius: 15px;
-    -fx-border-color: #7B44FC;
-    -fx-border-radius: 15px;
+  -fx-background-color: #6D3BE8;
+  -fx-background-radius: 15px;
+  -fx-border-color: #7B44FC;
+  -fx-border-radius: 15px;
 }
 
 .nav-button {
-    -fx-background-color: linear-gradient(#A6F208, #4EC307);
-    -fx-background-radius: 33px;
-    -fx-border-color: #67EB00, #FFFFFF;
-    -fx-border-insets: 0, 1px;
-    -fx-border-radius: 33px, 31px;
-    -fx-border-width: 1px, 3px;
-    -fx-font-family: "Digitalt";
-    -fx-font-size: 24px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #FFFFFF;
+  -fx-background-color: linear-gradient(#A6F208, #4EC307);
+  -fx-background-radius: 33px;
+  -fx-border-color: #67EB00, #FFFFFF;
+  -fx-border-insets: 0, 1px;
+  -fx-border-radius: 33px, 31px;
+  -fx-border-width: 1px, 3px;
+  -fx-font-family: "Digitalt";
+  -fx-font-size: 24px;
+  -fx-font-weight: bold;
+  -fx-text-fill: #FFFFFF;
 }

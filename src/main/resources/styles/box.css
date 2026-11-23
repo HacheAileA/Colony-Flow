@@ -6,6 +6,21 @@
     -fx-background-color: rgba(0, 80, 0, 0.75);
 }
 
+.result-overlay-box {
+    -fx-background-color: linear-gradient(#FFA4EB, #ED36CA);
+    -fx-background-radius: 24px;
+    -fx-border-color: #FFFFFF;
+    -fx-border-radius: 24px;
+    -fx-effect: dropshadow(gaussian, rgba(215, 16, 149, 1), 0, 0, 0, 4);
+    -fx-padding: 14px 20px 18px 20px;
+}
+
+.result-card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 34px;
+    -fx-effect: dropshadow(gaussian, rgba(56, 35, 136, 0.55), 0, 0, 0, 10);
+}
+
 .settings-menu-box {
     -fx-background-color: #FFFFFF;
     -fx-background-radius: 21px;
