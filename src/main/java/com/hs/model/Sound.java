@@ -57,14 +57,19 @@ public class Sound {
      * @since 0.2
      */
     public void setVolume(Integer volume) {
-        if (this.clip != null) {
-            FloatControl volumeControl = (FloatControl) this.clip.getControl(FloatControl.Type.MASTER_GAIN);
+    if (this.clip != null && this.clip.isControlSupported(FloatControl.Type.MASTER_GAIN)) {
+        FloatControl volumeControl = (FloatControl) this.clip.getControl(FloatControl.Type.MASTER_GAIN);
 
-            if (volumeControl != null) {
-                volumeControl.setValue(volume.intValue() == 0 ? 0f : volume.floatValue() / 17f);
-            }
+        if (volume <= 0) {
+            volumeControl.setValue(volumeControl.getMinimum());
+        } else {
+            float gain = volume / 100.0f;
+            float dB = (float) (20.0 * Math.log10(gain));
+            dB = Math.max(volumeControl.getMinimum(), Math.min(volumeControl.getMaximum(), dB));
+            volumeControl.setValue(dB);
         }
     }
+}
 
     /**
      * Méthode pour jouer le Sound.
