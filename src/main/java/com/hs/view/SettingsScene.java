@@ -15,6 +15,7 @@ import javafx.scene.layout.VBox;
 import javafx.util.StringConverter;
 
 import com.hs.app.UserConfig;
+import com.hs.controller.SoundController;
 
 /**
  * Classe SettingsScene permettant d'afficher les paramètres.
@@ -197,6 +198,11 @@ public class SettingsScene extends HSScene {
      * @since 0.2
      */
     private void eventSaveValue(boolean isSound, Double value) {
-        UserConfig.setValue(isSound ? UserConfig.Parameter.SOUND_VALUE : UserConfig.Parameter.ANIMATIONS_VALUE, value.intValue());
+    UserConfig.setValue(isSound ? UserConfig.Parameter.SOUND_VALUE : UserConfig.Parameter.ANIMATIONS_VALUE,value.intValue());
+    if (isSound) {
+        SoundController.updateVolume();
     }
 }
+}
+
+
