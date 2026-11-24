@@ -1,3 +1,8 @@
+.level-settings-box {
+	-fx-background-color: rgba(154, 134, 254, 0.65);
+	-fx-background-radius: 40px;
+}
+
 .overlay-defeat-box {
     -fx-background-color: rgba(80, 0, 0, 0.75);
 }

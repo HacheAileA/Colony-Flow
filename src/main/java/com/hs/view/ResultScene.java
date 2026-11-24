@@ -82,7 +82,7 @@ public class ResultScene extends HSScene {
      * @since 0.2
      */
     private VBox createButtonSection() {
-        Button resultButton = new Button(this.result == GameResult.VICTORY ? "CONTINUE" : "RECOMMENCER");
+        Button resultButton = new Button(this.result == GameResult.VICTORY ? "CONTINUER" : "RECOMMENCER");
 
         resultButton.setOnAction(this.result == GameResult.VICTORY
                 ? e -> this.eventLoadNextLevel()
@@ -142,11 +142,16 @@ public class ResultScene extends HSScene {
      * 
      * @since 0.2
      */
-    private void eventRestartLevel() {
-        this.scene.setLevel(super.getView().getController().restartLevel());
-        super.getView().setScene(this.scene);
-    }
+	private void eventRestartLevel() {
+		this.scene.setLevel(super.getView().getController().restartLevel());
+		super.getView().setScene(this.scene);
+	}
 
+	/**
+	 * Evénement pour charger le prochain Level.
+	 * 
+	 * @since 0.2
+	 */
     private void eventLoadNextLevel() {
         super.getView().getController().loadNextLevel();
     }

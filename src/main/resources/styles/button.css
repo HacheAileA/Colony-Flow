@@ -43,3 +43,22 @@
   -fx-font-weight: bold;
   -fx-text-fill: #FFFFFF;
 }
+
+.settings-icon-button {
+  -fx-background-color: transparent;
+  -fx-background-radius: 50%;
+  -fx-border-color: #FFFFFF;
+  -fx-border-radius: 50%;
+  -fx-border-width: 2px;
+  -fx-pref-width: 40px;
+  -fx-pref-height: 40px;
+  -fx-padding: 8px;
+}
+
+.settings-icon-main-button {
+  -fx-background-color: #B0A1FE;
+  -fx-background-radius: 50%;
+  -fx-pref-width: 40px;
+  -fx-pref-height: 40px;
+  -fx-padding: 10px;
+}

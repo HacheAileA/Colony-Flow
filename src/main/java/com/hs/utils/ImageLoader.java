@@ -21,8 +21,22 @@ public abstract class ImageLoader {
     public static String lockImageURL = "/images/lock.png";
 
     /** Logger de la classe */
-    private static final Logger LOGGER = Logger.getLogger(ImageLoader.class.getName());
+	private static final Logger LOGGER = Logger.getLogger(ImageLoader.class.getName());
     
+	// ================== CONSTRUCTEURS ================== //
+
+	/**
+	 * Constructeur privé pour résoudre le warning de Javadoc.
+	 * 
+	 * @since 0.2
+	 */
+	private ImageLoader() {
+	}
+
+	// ==================== ACCESSEURS =================== //
+
+	// ==================== METHODES ===================== //
+	
     /**
      * Méthode pour charger l'image.
      * 
