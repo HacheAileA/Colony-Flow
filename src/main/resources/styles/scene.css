@@ -15,3 +15,9 @@
     -fx-border-radius: 10px;
     -fx-border-width: 2px;
 }
+
+.result-scene {
+    -fx-background-color: #FFFEFF;
+    -fx-background-radius: 21px;
+    -fx-effect: dropshadow(gaussian, rgba(211, 216, 255, 1), 0, 0, 0, 10);
+}
