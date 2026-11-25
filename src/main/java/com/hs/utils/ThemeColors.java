@@ -10,6 +10,20 @@ import javafx.scene.paint.Color;
  * @version 0.2
  */
 public abstract class ThemeColors {
+
+	// ================== CONSTRUCTEURS ================== //
+
+	/**
+	 * Constructeur privé pour résoudre le warning de Javadoc.
+	 * 
+	 * @since 0.2
+	 */
+	private ThemeColors() {
+	}
+
+	// ==================== ACCESSEURS =================== //
+
+	// ==================== METHODES ===================== //
     
     /**
      * Méthode de récupération du thème de couleur.

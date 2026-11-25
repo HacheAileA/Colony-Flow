@@ -1,3 +1,30 @@
+.level-coin-label {
+	-fx-font-family: "Digitalt";
+	-fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+}
+
+.result-level-label {
+    -fx-font-family: "Digitalt";
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #B20D78;
+}
+
+.result-type-label {
+    -fx-font-family: "Digitalt";
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+    -fx-effect: dropshadow(gaussian, rgba(178, 13, 120, 1), 1, 1, 0, 4);
+}
+
+.result-type-label .text {
+    -fx-stroke: #B20D78;
+    -fx-stroke-width: 2px;
+}
+
 .settings-option-label {
     -fx-background-color: #06C3F6;
     -fx-background-radius: 30px;
