@@ -2,6 +2,8 @@ package com.hs.controller;
 
 import javafx.application.Platform;
 
+import java.util.Arrays;
+
 import com.hs.app.UserConfig;
 import com.hs.model.Box;
 import com.hs.model.Level;
@@ -85,14 +87,11 @@ public class BoxController implements Runnable {
             return true;
         }
 
-        int[][] tabs = { { x, y - 1 }, { x, y + 1 }, { x - 1, y }, { x + 1, y } };
-        for (int[] tab : tabs) {
+		int[][] tabs = { { x, y - 1 }, { x, y + 1 }, { x - 1, y }, { x + 1, y } };
+		return Arrays.stream(tabs).anyMatch(tab -> {
             int rgb = this.level.getLevelImage().getRGB(tab[0], tab[1]);
-            if (new Pixel(rgb).isEmpty()) {
-                return true;
-            }
-        }
-        return false;
+            return new Pixel(rgb).isEmpty();
+        });
     }
 
     /** 

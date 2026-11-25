@@ -136,8 +136,7 @@ public class LevelScene extends HSScene {
 		homeButton.setOnAction(e -> this.eventHome());
 
 		Button settingsButton = new Button();
-		settingsButton
-				.setGraphic(ImagePainter.drawInCanvas(imgSize, imgSize, ImageLoader.getUrl("/images/settings.png")));
+		settingsButton.setGraphic(ImagePainter.drawInCanvas(imgSize, imgSize, ImageLoader.getUrl("/images/settings.png")));
 		settingsButton.setOnAction(e -> this.eventOpenSettings());
 
 		this.settingsSection.getChildren().addAll(menuButton, homeButton, settingsButton);
