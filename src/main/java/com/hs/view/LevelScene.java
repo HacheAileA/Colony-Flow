@@ -24,7 +24,9 @@ import javafx.scene.paint.Color;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.hs.app.UserConfig;
 import com.hs.controller.SoundController;
+import com.hs.model.Bonus;
 import com.hs.model.Box;
 import com.hs.model.Level;
 import com.hs.model.Pixel;
@@ -124,7 +126,10 @@ public class LevelScene extends HSScene {
         Button levelsButton = new Button("Niveaux");
         levelsButton.setOnAction(e -> this.eventLevels());
 
-        HBox buttonSection = new HBox(20, settingsButton, restartButton, levelsButton);
+		Button buySlotButton = new Button("+1");
+		buySlotButton.setOnAction(e -> this.eventBuyBonus(new Bonus(Bonus.BonusType.BOX_SLOT)));
+
+        HBox buttonSection = new HBox(20, settingsButton, restartButton, levelsButton, buySlotButton);
         for (Node node : buttonSection.getChildren()) {
             node.getStyleClass().add("nav-button");
         }
@@ -182,7 +187,11 @@ public class LevelScene extends HSScene {
             boxSlot.setMinSize(LevelScene.BOX_DIMENSION, LevelScene.BOX_DIMENSION);
             boxSlot.setMaxSize(LevelScene.BOX_DIMENSION, LevelScene.BOX_DIMENSION);
             boxSlot.setPrefSize(LevelScene.BOX_DIMENSION, LevelScene.BOX_DIMENSION);
-            boxSlot.getStyleClass().add("box-slot-scene");
+			if (i < this.level.getNbBoxVisible()) {
+				boxSlot.getStyleClass().add("box-slot-scene");
+			} else {
+				boxSlot.getStyleClass().add("box-slot-scene-lock");
+			}
             GridPane.setMargin(boxSlot, insets);
             this.boxSection.add(boxSlot, i, 0);
         }
@@ -385,14 +394,33 @@ public class LevelScene extends HSScene {
      * 
      * @since 0.2
      */
-    private void eventLevels() {
-        Alert alert = new Alert(AlertType.CONFIRMATION);
-        alert.setHeaderText("");
-        alert.setContentText("Retourner aux niveaux ?");
-        alert.showAndWait();
-        if (alert.getResult() == ButtonType.OK) {
-            super.getView().setScene(super.getView().getLevelsScene());
-        }
+	private void eventLevels() {
+		Alert alert = new Alert(AlertType.CONFIRMATION);
+		alert.setHeaderText("");
+		alert.setContentText("Retourner aux niveaux ?");
+		alert.showAndWait();
+		if (alert.getResult() == ButtonType.OK) {
+			super.getView().setScene(super.getView().getLevelsScene());
+		}
+	}
+	
+	/**
+	 * Evénement quand on clique sur le bouton pour acheter un bonus.
+	 * 
+	 * @param bonus Bonus
+	 * 
+	 * @since 0.2
+	 */
+	private void eventBuyBonus(Bonus bonus) {
+		Alert alert = new Alert(AlertType.CONFIRMATION);
+		alert.setHeaderText(bonus.getDescription());
+		alert.setContentText("Ce boost coûte " + bonus.getCost() + " pièces. Vous en avez " + UserConfig.getValue(UserConfig.Parameter.COINS_VALUE) + ". Acheter ?");
+		alert.showAndWait();
+		if (this.level.getNbBoxVisible() < Level.MAX_BOX_VISIBLE && alert.getResult() == ButtonType.OK && super.getView().getController().buyBonus(bonus.getCost())) {
+			this.level.upgradeNbBoxVisible();
+			this.createBoxSection();
+			super.getParent().setBottom(this.boxSection);
+		}
     }
 
     private void eventLoadNextLevel() {

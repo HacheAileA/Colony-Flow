@@ -112,7 +112,7 @@ public final class LevelController {
      */
     protected void chooseBox(Box box, LevelScene scene) {
         if (box != null && !box.isActive() && !this.level.getBoxVisibles().contains(box) && this.level.getBoxHidden().contains(box)) {
-            if (this.level.getBoxVisibles().size() < Level.MAX_BOX_VISIBLE) {
+            if (this.level.getBoxVisibles().size() < this.level.getNbBoxVisible()) {
                 this.level.getBoxVisibles().add(box);
                 this.level.getBoxHidden().remove(box);
 
@@ -172,7 +172,7 @@ public final class LevelController {
         if (isVictory()) {
             return false;
         }
-        if (this.level.getBoxVisibles().size() >= Level.MAX_BOX_VISIBLE) {
+        if (this.level.getBoxVisibles().size() >= this.level.getNbBoxVisible()) {
             for (Box box : this.level.getBoxVisibles()) {
                 if (!box.isActive()) {
                     return false; 

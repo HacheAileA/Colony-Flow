@@ -30,7 +30,8 @@ public class UserConfig {
     public enum Parameter {
         LEVEL_VALUE("level", 1),
         SOUND_VALUE("sound", 100),
-        ANIMATIONS_VALUE("animations", 5);
+		ANIMATIONS_VALUE("animations", 5),
+		COINS_VALUE("coins", 0);
 
         /** Nom du paramètre */private final String label;
         /** Valeur du paramètre */private final Integer value;
@@ -108,36 +109,15 @@ public class UserConfig {
      *
      * @since 0.1
      */
-    private static void setConfig(JsonObject json) {
-        try (FileWriter writer = new FileWriter(CONFIG_FILE)) {
-            GSON.toJson(json, writer);
-        } catch (IOException _) {
-            LOGGER.severe("[ERREUR] Impossible d'écrire dans le fichier config.json");
-        }
-    }
-
-    // ==================== METHODES ===================== //
-
-    /**
-     * Méthode pour initialiser le fichier de configuration.
-     * 
-     * @since 0.2
-     */
-    protected static void initConfig() {
-        JsonObject json = getConfig();
-
-        for (Parameter parameter : Parameter.values()) {
-            if (!json.has(parameter.label)) {
-                json.addProperty(parameter.label, parameter.value);
-            }
-        }
-
-        setConfig(json);
-    }
-
-    // ===== LEVEL ===== //
-
-    /**
+	private static void setConfig(JsonObject json) {
+		try (FileWriter writer = new FileWriter(CONFIG_FILE)) {
+			GSON.toJson(json, writer);
+		} catch (IOException _) {
+			LOGGER.severe("[ERREUR] Impossible d'écrire dans le fichier config.json");
+		}
+	}
+	
+	/**
      * Getter d'un Parameter.
      * 
      * @param parameter Parameter à récupérer
@@ -160,10 +140,41 @@ public class UserConfig {
      *
      * @since 0.2
      */
-    public static void setValue(Parameter parameter, Integer value) {
-        JsonObject json = UserConfig.getConfig();
+	public static void setValue(Parameter parameter, Integer value) {
+		JsonObject json = UserConfig.getConfig();
 
-        json.addProperty(parameter.label, value);
-        UserConfig.setConfig(json);
+		json.addProperty(parameter.label, value);
+		UserConfig.setConfig(json);
+	}
+
+    // ==================== METHODES ===================== //
+
+    /**
+     * Méthode pour initialiser le fichier de configuration.
+     * 
+     * @since 0.2
+     */
+    protected static void initConfig() {
+        JsonObject json = getConfig();
+
+        for (Parameter parameter : Parameter.values()) {
+            if (!json.has(parameter.label)) {
+                json.addProperty(parameter.label, parameter.value);
+            }
+        }
+
+        setConfig(json);
     }
+
+	/**
+	 * Méthode pour ajouter une valeur à un Parameter
+	 * 
+	 * @param parameter Parameter
+	 * @param value		Valeur
+	 * 
+	 * @since 0.2
+	 */
+	public static void addValue(Parameter parameter, Integer value) {
+		UserConfig.setValue(parameter, UserConfig.getValue(parameter) + value);
+	}
 }

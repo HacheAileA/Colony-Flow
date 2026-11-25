@@ -110,7 +110,7 @@ public final class GameController {
         int nextLevel = currentLevel + 1;
 
         if (nextLevel > UserConfig.getValue(UserConfig.Parameter.LEVEL_VALUE) && nextLevel <= GameModel.NUMBER_LEVELS) {
-            UserConfig.setValue(UserConfig.Parameter.LEVEL_VALUE, nextLevel);
+            UserConfig.addValue(UserConfig.Parameter.LEVEL_VALUE, nextLevel);
         }
         
         return nextLevel;
@@ -140,7 +140,11 @@ public final class GameController {
      * @since 0.2
      */
     public boolean isVictory() {
-        return this.levelController.isVictory();
+		if (this.levelController.isVictory()) {
+			UserConfig.addValue(UserConfig.Parameter.COINS_VALUE, 10);
+			return true;
+		}
+		return false;
     }
 
     /**
@@ -149,9 +153,28 @@ public final class GameController {
      * @return true si défaite, false sinon
      * @since 0.2
      */
-    public boolean isDefeat() {
-        return this.levelController.isDefeat();
-    }
+	public boolean isDefeat() {
+		return this.levelController.isDefeat();
+	}
+	
+	/**
+	 * Méthode pour acheter un bonus
+	 * 
+	 * @param cost Coût en pièces
+	 * 
+	 * @return true si le bonus a été acheté, false sinon
+	 * 
+	 * @since 0.2
+	 */
+	public boolean buyBonus(int cost) {
+		int userCoins = UserConfig.getValue(UserConfig.Parameter.COINS_VALUE);
+
+		if (userCoins >= cost) {
+			UserConfig.addValue(UserConfig.Parameter.COINS_VALUE, -cost);
+			return true;
+		}
+		return false;
+	}
 
     // =============== METHODES REDEFINIES =============== //
 }

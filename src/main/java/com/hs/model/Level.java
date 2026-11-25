@@ -24,7 +24,9 @@ public class Level {
     /** Association d'un Pixel à sa présence */private final HashMap<Pixel, Integer> pixels;
     /** Liste des Box visibles */private final ArrayList<Box> boxVisible;
     /** Liste des Box cachées */private final ArrayList<Box> boxHidden;
-    /** Nombre maximal de Box visibles */public static final int MAX_BOX_VISIBLE = 5;
+	/** Nombre de Box visibles */private int nbBoxVisible;
+	/** Nombre minimal de Box visibles */public static final int MIN_BOX_VISIBLE = 5;
+    /** Nombre maximal de Box visibles */public static final int MAX_BOX_VISIBLE = 6;
     /** Nombre maximal de Box cachées (par ligne) */public static final int MAX_BOX_HIDDEN = 4;
 
     // ================== CONSTRUCTEURS ================== //
@@ -41,7 +43,8 @@ public class Level {
         this.image = ImageLoader.load("levels", "level-" + this.levelNumber + ".png");
         this.pixels = new HashMap<>();
         this.boxVisible = new ArrayList<>();
-        this.boxHidden = new ArrayList<>();
+		this.boxHidden = new ArrayList<>();
+		this.nbBoxVisible = Level.MIN_BOX_VISIBLE;
 
         this.createHashMap();
         this.createBox();
@@ -100,9 +103,20 @@ public class Level {
      * 
      * @since 0.1
      */
-    public List<Box> getBoxHidden() {
-        return this.boxHidden;
-    }
+	public List<Box> getBoxHidden() {
+		return this.boxHidden;
+	}
+
+	/**
+	 * Getter du nombre de Box visibles dans le Level.
+	 * 
+	 * @return Nopmbre de Box visibles
+	 * 
+	 * @since 0.2
+	 */
+	public int getNbBoxVisible() {
+		return this.nbBoxVisible;
+	}
 
     // ==================== METHODES ===================== //
 
@@ -136,16 +150,25 @@ public class Level {
      * 
      * @since 0.1
      */
-    private void createBox() {
-        for (Map.Entry<Pixel, Integer> entry : this.pixels.entrySet()) {
-            Integer i = entry.getValue();
-            while (i > 0) {
-                int n = Math.min(i, Box.MAX_INSECT);
-                this.boxHidden.add(new Box(entry.getKey(), n));
-                i -= n;
-            }
-        }
-    }
+	private void createBox() {
+		for (Map.Entry<Pixel, Integer> entry : this.pixels.entrySet()) {
+			Integer i = entry.getValue();
+			while (i > 0) {
+				int n = Math.min(i, Box.MAX_INSECT);
+				this.boxHidden.add(new Box(entry.getKey(), n));
+				i -= n;
+			}
+		}
+	}
+	
+	/**
+	 * Méthode pour augmenter le nombre de Box visibles de 1.
+	 * 
+	 * @since 0.2
+	 */
+	public void upgradeNbBoxVisible() {
+		this.nbBoxVisible = Math.min(this.nbBoxVisible + 1, Level.MAX_BOX_VISIBLE);
+	}
     
     // =============== METHODES REDEFINIES =============== //
 
