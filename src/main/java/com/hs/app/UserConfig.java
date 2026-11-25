@@ -1,5 +1,6 @@
 package com.hs.app;
 
+import java.util.Arrays;
 import java.util.logging.Logger;
 
 import java.io.File;
@@ -157,11 +158,9 @@ public class UserConfig {
     protected static void initConfig() {
         JsonObject json = getConfig();
 
-        for (Parameter parameter : Parameter.values()) {
-            if (!json.has(parameter.label)) {
-                json.addProperty(parameter.label, parameter.value);
-            }
-        }
+		Arrays.stream(Parameter.values())
+				.filter(parameter -> !json.has(parameter.label))
+				.forEach(parameter -> json.addProperty(parameter.label, parameter.value));
 
         setConfig(json);
     }

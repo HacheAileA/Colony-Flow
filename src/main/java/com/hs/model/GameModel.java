@@ -1,6 +1,7 @@
 package com.hs.model;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.io.File;
 
 /**
@@ -40,7 +41,7 @@ public final class GameModel {
      * 
      * @since 0.1
      */
-    public ArrayList<Level> getLevels() {
+    public List<Level> getLevels() {
         return this.levels;
     }
 

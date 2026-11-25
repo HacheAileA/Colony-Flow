@@ -173,21 +173,17 @@ public class Level {
     // =============== METHODES REDEFINIES =============== //
 
     @Override
-    public String toString() {
-        StringBuilder builder = new StringBuilder().append("Niveau " + this.levelNumber + " : {");
-        
-        builder.append("Box visibles : [");
-        for (Box box : this.boxVisible) {
-            builder.append(box.toString()).append(", ");
-        }
-        builder.append("], ");
+	public String toString() {
+		StringBuilder builder = new StringBuilder().append("Niveau " + this.levelNumber + " : {");
 
-        builder.append("Box cachées : [");
-        for (Box box : this.boxHidden) {
-            builder.append(box.toString()).append(", ");
-        }
-        builder.append("]}");
+		builder.append("Box visibles : [");
+		this.boxVisible.forEach(box -> builder.append(box.toString()).append(", "));
+		builder.append("], ");
 
-        return builder.toString();
-    }
+		builder.append("Box cachées : [");
+		this.boxHidden.forEach(box -> builder.append(box.toString()).append(", "));
+		builder.append("]}");
+
+		return builder.toString();
+	}
 }

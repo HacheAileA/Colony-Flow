@@ -46,9 +46,10 @@ public final class LevelController {
      * 
      * @since 0.1
      */
-    protected Level getLevel() {
-        return this.level;
-    }
+	protected Level getLevel() {
+		return this.level;
+	}
+	
     /**
      * Setter du Level.
      * 
@@ -83,21 +84,19 @@ public final class LevelController {
         Collections.shuffle(pixels);
 
         HashMap<Box, Integer> hiddenBoxes = new HashMap<>();
-        ArrayList<Box> res = new ArrayList<>();
+		ArrayList<Box> res = new ArrayList<>();
 
-        for (Pixel pixel : pixels) {
-            int color = this.level.getLevelImage().getRGB(pixel.getX(), pixel.getY());
-
-            for (Box box : this.level.getBoxHidden()) {
-                int count = hiddenBoxes.getOrDefault(box, 0);
-
-                if (box.getPixel().equals(new Pixel(color)) && count < box.getRest()) {
-                    hiddenBoxes.put(box, count + 1);
-                    res.add(box);
-                    break;
-                }
-            }
-        }
+		pixels.forEach(pixel -> {
+			int color = this.level.getLevelImage().getRGB(pixel.getX(), pixel.getY());
+			this.level.getBoxHidden().stream()
+					.filter(box -> box.getPixel().equals(new Pixel(color)) && hiddenBoxes.getOrDefault(box, 0) < box.getRest())
+					.findFirst()
+					.ifPresent(box -> {
+						int count = hiddenBoxes.getOrDefault(box, 0);
+						hiddenBoxes.put(box, count + 1);
+						res.add(box);
+					});
+		});
 
         Collections.reverse(res);
     }
@@ -169,17 +168,13 @@ public final class LevelController {
      * @since 0.2
      */
     protected boolean isDefeat() {
-        if (isVictory()) {
-            return false;
-        }
-        if (this.level.getBoxVisibles().size() >= this.level.getNbBoxVisible()) {
-            for (Box box : this.level.getBoxVisibles()) {
-                if (!box.isActive()) {
-                    return false; 
-                }
-            }
-            return true; 
-        }
-        return false;
+		if (isVictory()) {
+			return false;
+		}
+
+		return (this.level.getBoxVisibles().size() >= this.level.getNbBoxVisible()) &&
+			(this.level.getBoxVisibles().stream()
+					.filter(Box::isActive)
+					.count() > 1);
     }
 }
