@@ -87,4 +87,14 @@ public final class SoundController {
     private static Sound load(String name) {
         return new Sound(name + ".wav");
     }
+
+    /**
+    * Met à jour le volume du son en cours de lecture selon UserConfig.
+    */
+    public static void updateVolume() {
+    if (SoundController.currentSound != null) {
+        Integer volume = UserConfig.getValue(UserConfig.Parameter.SOUND_VALUE);
+        SoundController.currentSound.setVolume(volume);
+    }
+}
 }
