@@ -29,6 +29,8 @@ public class Level {
 	/** Nombre minimal de Box visibles */public static final int MIN_BOX_VISIBLE = 5;
     /** Nombre maximal de Box visibles */public static final int MAX_BOX_VISIBLE = 6;
     /** Nombre maximal de Box cachées (par ligne) */public static final int MAX_BOX_HIDDEN = 4;
+	
+	/** Récompense de fin de Level */public static final int REWARD = 10;
 
     // ================== CONSTRUCTEURS ================== //
 

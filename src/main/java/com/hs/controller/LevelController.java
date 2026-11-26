@@ -172,9 +172,11 @@ public final class LevelController {
 			return false;
 		}
 
-		return (this.level.getBoxVisibles().size() >= this.level.getNbBoxVisible()) &&
-			(this.level.getBoxVisibles().stream()
-					.filter(Box::isActive)
-					.count() > 1);
+		long nbBoxActive = this.level.getBoxVisibles()
+				.stream()
+				.filter(box -> !box.isActive())
+				.count();
+		
+		return (nbBoxActive == 0) && (this.level.getBoxVisibles().size() >= this.level.getNbBoxVisible());
     }
 }

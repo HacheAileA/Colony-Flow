@@ -3,14 +3,30 @@ package com.hs.error;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
+/**
+ * Classe Success permettant de savoir qu'il n'y a pas d'erreur.
+ * 
+ * @param <R> Type de retour
+ * 
+ * @since 0.2
+ * 
+ * @version 0.2
+ */
 public class Success<R> extends Try<R> {
 	
 	// ==================== ATTRIBUTS ==================== //
 
-	private final R result;
+	/** Résultat de l'exécution */private final R result;
 
 	// ================== CONSTRUCTEURS ================== //
 
+	/**
+	 * Constructeur de Success.
+	 * 
+	 * @param result Résultat de l'exécution.
+	 * 
+	 * @since 0.2
+	 */
 	protected Success(R result) {
 		this.result = result;
 	}

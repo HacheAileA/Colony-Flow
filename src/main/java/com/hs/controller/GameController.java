@@ -139,13 +139,9 @@ public final class GameController {
      * @return true si tous les pixels sont recouverts, false sinon
      * @since 0.2
      */
-    public boolean isVictory() {
-		if (this.levelController.isVictory()) {
-			UserConfig.addValue(UserConfig.Parameter.COINS_VALUE, 10);
-			return true;
-		}
-		return false;
-    }
+	public boolean isVictory() {
+		return this.levelController.isVictory();
+	}
 
     /**
      * Vérifie si le joueur a perdu.
@@ -155,6 +151,10 @@ public final class GameController {
      */
 	public boolean isDefeat() {
 		return this.levelController.isDefeat();
+	}
+
+	public void winCoins() {
+		UserConfig.addValue(UserConfig.Parameter.COINS_VALUE, Level.REWARD);
 	}
 	
 	/**

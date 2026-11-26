@@ -9,13 +9,6 @@
     -fx-border-width: 2px;
 }
 
-.box-slot-scene-lock {
-	-fx-background-color: #FF0000;
-    -fx-background-radius: 10px;
-    -fx-border-radius: 10px;
-    -fx-border-width: 2px;
-}
-
 .level-image-scene {
     -fx-background-color: #FFFFFF;
     -fx-background-radius: 10px;

@@ -1,6 +1,11 @@
 .button {
   -fx-cursor: hand;
 }
+
+.box-slot-button {
+	-fx-background-color: transparent;
+}
+
 .level-box-button {
   -fx-border-color: #FFFFFF;
   -fx-border-width: 3px;

@@ -165,10 +165,7 @@ public class LevelScene extends HSScene {
 		coinsLabel.setGraphic(ImagePainter.drawInCanvas(15.21, 17, ImageLoader.getUrl("/images/coin.png")));
         coinsLabel.setContentDisplay(ContentDisplay.RIGHT);
 
-		Button buySlotButton = new Button("+1");
-		buySlotButton.setOnAction(e -> this.eventBuyBonus(new Bonus(Bonus.BonusType.BOX_SLOT)));
-
-		this.objectsSection.getChildren().addAll(coinsLabel, buySlotButton);
+		this.objectsSection.getChildren().addAll(coinsLabel);
 		for (Node node : this.objectsSection.getChildren()) {
 			VBox.setMargin(node, new Insets(5));
 			BorderPane.setAlignment(node, Pos.CENTER);
@@ -201,17 +198,18 @@ public class LevelScene extends HSScene {
      * @since 0.2
      */
     private void createLevelSection() {
-        this.levelSection = new StackPane();
-
-        int imgSize = 500;
-        Canvas canvas = ImagePainter.drawInCanvas(imgSize, imgSize, this.level.getLevelImage());
-        this.levelSection.getChildren().add(canvas);
-
         if (super.getView().getController().isVictory()) {
+            super.getView().getController().winCoins();
             super.getView().setScene(new ResultScene(super.getView(), ResultScene.GameResult.VICTORY, this));
         } else if (super.getView().getController().isDefeat()) {
             super.getView().setScene(new ResultScene(super.getView(), ResultScene.GameResult.DEFEAT, this));
-        }
+		} else {
+			this.levelSection = new StackPane();
+			
+			int imgSize = 500;
+        	Canvas canvas = ImagePainter.drawInCanvas(imgSize, imgSize, this.level.getLevelImage());
+        	this.levelSection.getChildren().add(canvas);
+		}
     }
 
     /**
@@ -236,11 +234,16 @@ public class LevelScene extends HSScene {
             boxSlot.setMinSize(LevelScene.BOX_DIMENSION, LevelScene.BOX_DIMENSION);
             boxSlot.setMaxSize(LevelScene.BOX_DIMENSION, LevelScene.BOX_DIMENSION);
             boxSlot.setPrefSize(LevelScene.BOX_DIMENSION, LevelScene.BOX_DIMENSION);
-			if (i < this.level.getNbBoxVisible()) {
-				boxSlot.getStyleClass().add("box-slot-scene");
-			} else {
-				boxSlot.getStyleClass().add("box-slot-scene-lock");
+			if (i >= this.level.getNbBoxVisible()) {
+				double imgSize = LevelScene.BOX_DIMENSION / 1.25;
+				Button buySlotButton = new Button();
+				buySlotButton.setOnAction(e -> this.eventBuyBonus(new Bonus(Bonus.BonusType.BOX_SLOT)));
+				buySlotButton.setGraphic(ImagePainter.drawInCanvas(imgSize, imgSize, ImageLoader.getUrl("/images/lock.png")));
+				buySlotButton.getStyleClass().add("box-slot-button");
+				
+				boxSlot.getChildren().add(buySlotButton);
 			}
+			boxSlot.getStyleClass().add("box-slot-scene");
             GridPane.setMargin(boxSlot, insets);
             this.boxSection.add(boxSlot, i, 0);
         }
@@ -317,13 +320,18 @@ public class LevelScene extends HSScene {
      * 
      * @since 0.2
      */
-    public void refreshBox(Box box) {
-        Button button = this.boxButtons.get(box);
-        if (button != null) {
-            button.setText(String.valueOf(box.getRest()));
-            this.refresh();
-        }
-    }
+	public void refreshBox(Box box) {
+		Button button = this.boxButtons.get(box);
+		if (button != null) {
+			button.setText(String.valueOf(box.getRest()));
+			this.refresh();
+		}
+	}
+	
+	public void refreshCoins() {
+		Label coinLabel = (Label) this.objectsSection.getChildren().get(0);
+		coinLabel.setText(String.valueOf(UserConfig.getValue(UserConfig.Parameter.COINS_VALUE)));
+	}
 
     // =============== METHODES REDEFINIES =============== //
 
@@ -339,8 +347,6 @@ public class LevelScene extends HSScene {
     @Override
     public void setupLayout() {
         this.createComponents();
-
-		boolean disableMenu = super.getView().getController().isVictory() || super.getView().getController().isDefeat();
 		
 		StackPane.setAlignment(this.settingsSection, Pos.TOP_LEFT);
 		StackPane.setMargin(this.settingsSection, new Insets(22, 0, 0, 15));
@@ -349,14 +355,12 @@ public class LevelScene extends HSScene {
 		StackPane.setMargin(this.objectsSection, new Insets(22, 15, 0, 0));
 
         this.headerSection.setAlignment(Pos.CENTER);
-		this.headerSection.setDisable(disableMenu);
         super.getParent().setTop(this.headerSection);
 
         this.levelSection.setAlignment(Pos.CENTER);
         super.getParent().setCenter(this.levelSection);
 
         this.boxSection.setAlignment(Pos.CENTER);
-        this.boxSection.setDisable(disableMenu);
         super.getParent().setBottom(this.boxSection);
     }
 
@@ -438,10 +442,11 @@ public class LevelScene extends HSScene {
 		alert.showAndWait();
 		if (this.level.getNbBoxVisible() < Level.MAX_BOX_VISIBLE && alert.getResult() == ButtonType.OK && super.getView().getController().buyBonus(bonus.getCost())) {
 			this.level.upgradeNbBoxVisible();
-			this.createObjectsSection();
 			this.createBoxSection();
 
 			super.getParent().setBottom(this.boxSection);
+
+			this.refreshCoins();
 		}
     }
 }

@@ -3,14 +3,30 @@ package com.hs.error;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
+/**
+ * Classe Failure permettant de savoir qu'il y a une erreur.
+ * 
+ * @param <R> Type de retour
+ * 
+ * @since 0.2
+ * 
+ * @version 0.2
+ */
 public class Failure<R> extends Try<R> {
 	
 	// ==================== ATTRIBUTS ==================== //
 
-	private final Throwable error;
+	/** Erreur de l'exécution */private final Throwable error;
 
 	// ================== CONSTRUCTEURS ================== //
 
+	/**
+	 * Constructeur de Failure.
+	 * 
+	 * @param error Erreur enregistrée
+	 * 
+	 * @since 0.2
+	 */
 	protected Failure(Throwable error) {
 		this.error = error;
 	}
