@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.hs.error.Try;
 import com.hs.utils.ImageLoader;
 
 /**
@@ -39,8 +40,10 @@ public class Level {
      * @since 0.1
      */
     public Level(int levelNumber) {
-        this.levelNumber = levelNumber;
-        this.image = ImageLoader.load("levels", "level-" + this.levelNumber + ".png");
+		this.levelNumber = levelNumber;
+		
+		Try<BufferedImage> img = ImageLoader.load("levels", "level-" + this.levelNumber + ".png");
+        this.image = (img.isSuccess()) ? img.get() : null;
         this.pixels = new HashMap<>();
         this.boxVisible = new ArrayList<>();
 		this.boxHidden = new ArrayList<>();
