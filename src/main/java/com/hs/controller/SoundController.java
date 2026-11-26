@@ -3,6 +3,7 @@ package com.hs.controller;
 import java.util.HashMap;
 
 import com.hs.app.UserConfig;
+import com.hs.error.Try;
 import com.hs.model.Sound;
 
 /**
@@ -27,8 +28,8 @@ public final class SoundController {
      * @since 0.2
      */
     static {
-        SoundController.SOUNDS.put("Defeat", SoundController.load("defeat"));
-        SoundController.SOUNDS.put("Victory", SoundController.load("victory"));
+        SoundController.loadSound("Defeat", "defeat.wav");
+        SoundController.loadSound("Victory", "victory.wav");
     }
 
     /**
@@ -84,7 +85,12 @@ public final class SoundController {
      * 
      * @since 0.2
      */
-    private static Sound load(String name) {
-        return new Sound(name + ".wav");
-    }
+	private static void loadSound(String name, String file) {
+		Try<Sound> res = Sound.load(file);
+		res.tryCatch(
+			result -> SOUNDS.put(name, result),
+			error -> {
+			}
+		);
+	}
 }

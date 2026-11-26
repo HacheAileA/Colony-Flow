@@ -1,12 +1,14 @@
 package com.hs.model;
 
+import java.io.FileNotFoundException;
 import java.net.URL;
-import java.util.logging.Logger;
 
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
 import javax.sound.sampled.Clip;
 import javax.sound.sampled.FloatControl;
+
+import com.hs.error.Try;
 
 /**
  * Classe Sound permettant de représenter un son.
@@ -19,10 +21,7 @@ public class Sound {
     
     // ==================== ATTRIBUTS ==================== //
 
-    /** URL du Sound */private URL soundURL;
-    /** Piste audio */private Clip clip;
-
-    /** Logger de la classe */private static final Logger LOGGER = Logger.getLogger(Sound.class.getName());
+    /** Piste audio */private final Clip clip;
 
     // ================== CONSTRUCTEURS ================== //
 
@@ -33,21 +32,36 @@ public class Sound {
      * 
      * @since 0.2
      */
-    public Sound(String path) {
-        try {
-            this.soundURL = Sound.class.getResource("/sounds/" + path);
-
-            AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(this.soundURL);
-            this.clip = AudioSystem.getClip();
-            this.clip.open(audioInputStream);
-        } catch (Exception _) {
-            LOGGER.severe("[ERREUR] Impossible de récupérer le fichier du son " + path);
-        }
-    }
+	private Sound(Clip clip) {
+		this.clip = clip;
+	}
 
     // ==================== ACCESSEURS =================== //
 
-    // ==================== METHODES ===================== //
+	// ==================== METHODES ===================== //
+	
+	/**
+	 * Méthode pour charger un Sound.
+	 * 
+	 * @param path Chemin du Sound
+	 * 
+	 * @return Sound ou erreur
+	 * 
+	 * @since 0.2
+	 */
+	public static Try<Sound> load(String path) {
+		URL url = Sound.class.getResource("/sounds/" + path);
+
+		return (url == null)
+				? Try.failure(new FileNotFoundException("[ERREUR] Impossible de récupérer le fichier du son " + path))
+				: Try.of(() -> {
+					try (AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(url)) {
+						Clip clip = AudioSystem.getClip();
+            			clip.open(audioInputStream);
+                    	return new Sound(clip);
+					}
+				});
+	}
 
     /**
      * Méthode pour définir le volume du Sound.
@@ -56,15 +70,15 @@ public class Sound {
      * 
      * @since 0.2
      */
-    public void setVolume(Integer volume) {
-        if (this.clip != null) {
-            FloatControl volumeControl = (FloatControl) this.clip.getControl(FloatControl.Type.MASTER_GAIN);
+	public void setVolume(Integer volume) {
+		if (this.clip != null) {
+			FloatControl volumeControl = (FloatControl) this.clip.getControl(FloatControl.Type.MASTER_GAIN);
 
-            if (volumeControl != null) {
-                volumeControl.setValue(volume.intValue() == 0 ? 0f : volume.floatValue() / 17f);
-            }
-        }
-    }
+			if (volumeControl != null) {
+				volumeControl.setValue(volume.intValue() == 0 ? 0f : volume.floatValue() / 17f);
+			}
+		}
+	}
 
     /**
      * Méthode pour jouer le Sound.
