@@ -93,4 +93,16 @@ public final class SoundController {
 			}
 		);
 	}
+
+    /**
+	 * Met à jour le volume du son en cours de lecture selon UserConfig.
+	 * 
+	 * @since 0.2
+	 */
+    public static void updateVolume() {
+		if (SoundController.currentSound != null) {
+			Integer volume = UserConfig.getValue(UserConfig.Parameter.SOUND_VALUE);
+			SoundController.currentSound.setVolume(volume);
+		}
+	}
 }
