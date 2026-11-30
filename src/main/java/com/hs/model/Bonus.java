@@ -12,7 +12,8 @@ public class Bonus {
 	// ================ CLASSES INTERNES ================= //
 	 
 	public enum BonusType {
-		BOX_SLOT("Débloque un emplacement de Box en plus", 40);
+		BOX_SLOT("Débloque un emplacement de Box en plus", 40),
+		PIXELS_CLEAR("Supprime tout les Pixels d'une couleur choisie", 100);
 
 		/** Nom du Bonus */private final String description;
 		/** Coût en pièces */private final Integer cost;
@@ -41,6 +42,17 @@ public class Bonus {
 	}
 
 	// ==================== ACCESSEURS =================== //
+
+	/**
+	 * Getter dy type.
+	 * 
+	 * @return Type
+	 * 
+	 * @since 0.2
+	 */
+	public BonusType getType() {
+		return this.type;
+	}
 
 	/**
 	 * Getter de la description.

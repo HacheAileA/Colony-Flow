@@ -109,23 +109,23 @@ public final class LevelController {
      * 
      * @since 0.1
      */
-    protected void chooseBox(Box box, LevelScene scene) {
-        if (box != null && !box.isActive() && !this.level.getBoxVisibles().contains(box) && this.level.getBoxHidden().contains(box)) {
-            if (this.level.getBoxVisibles().size() < this.level.getNbBoxVisible()) {
-                this.level.getBoxVisibles().add(box);
-                this.level.getBoxHidden().remove(box);
+	protected void chooseBox(Box box, LevelScene scene) {
+		if (box != null && !box.isActive() && !this.level.getBoxVisibles().contains(box) && this.level.getBoxHidden().contains(box)) {
+			if (this.level.getBoxVisibles().size() < this.level.getNbBoxVisible()) {
+				this.level.getBoxVisibles().add(box);
+				this.level.getBoxHidden().remove(box);
 
-                box.setActive(true);
+				box.setActive(true);
 
-                LOGGER.info("Déplacement de la box : " + box);
-                new Thread(new BoxController(box, this, scene)).start();
-            } else {
-                LOGGER.warning("Aucune place disponible pour la box : " + box);
-            }
-        } else {
-            LOGGER.warning("Impossible de choisir la box : " + box);
-        }
-    }
+				LOGGER.info("Déplacement de la box : " + box);
+				new Thread(new BoxController(box, this, scene)).start();
+			} else {
+				LOGGER.warning("Aucune place disponible pour la box : " + box);
+			}
+		} else {
+			LOGGER.warning("Impossible de choisir la box : " + box);
+		}
+	}
     
     /** 
      * Retire une Box vide de la liste des visiblesBox
@@ -167,7 +167,7 @@ public final class LevelController {
      * @return true si défaite, false sinon
      * @since 0.2
      */
-    protected boolean isDefeat() {
+	protected boolean isDefeat() {
 		if (isVictory()) {
 			return false;
 		}
@@ -176,7 +176,31 @@ public final class LevelController {
 				.stream()
 				.filter(box -> !box.isActive())
 				.count();
-		
+
 		return (nbBoxActive == 0) && (this.level.getBoxVisibles().size() >= this.level.getNbBoxVisible());
-    }
+	}
+
+	/**
+	 * Méthode pour supprimer tous les Pixels d'une couleur
+	 * 
+	 * @param pixel Pixel à supprimer
+	 * 
+	 * @return true si au moins un Pixel a été supprimé
+	 * 
+	 * @since 0.2
+	 */
+	protected boolean removePixels(Pixel pixel) {		
+		for (int x = 0; x < this.level.getLevelImage().getWidth(); x++) {
+			for (int y = 0; y < this.level.getLevelImage().getHeight(); y++) {
+				Pixel p = new Pixel(this.level.getLevelImage().getRGB(x, y), x, y);
+				if (p.isEmpty() || !p.equals(pixel)) {
+					continue;
+				}
+				this.level.getLevelImage().setRGB(x, y, Pixel.EMPTY_PIXEL);
+			}
+		}
+		
+		return 	this.level.getBoxVisibles().removeIf(box -> box.getPixel().equals(pixel)) &&
+				this.level.getBoxHidden().removeIf(box -> box.getPixel().equals(pixel));
+	}
 }

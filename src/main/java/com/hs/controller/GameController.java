@@ -4,6 +4,7 @@ import com.hs.app.UserConfig;
 import com.hs.model.Box;
 import com.hs.model.GameModel;
 import com.hs.model.Level;
+import com.hs.model.Pixel;
 import com.hs.view.GameViewJFX;
 import com.hs.view.LevelScene;
 
@@ -90,9 +91,9 @@ public final class GameController {
      * 
      * @since 0.1
      */
-    public void chooseBox(Box box, LevelScene scene) {
-        this.levelController.chooseBox(box, scene);
-    }
+	public void chooseBox(Box box, LevelScene scene) {
+		this.levelController.chooseBox(box, scene);
+	}
 
     /**
      * Méthode pour recommencer un Level.
@@ -101,10 +102,17 @@ public final class GameController {
      * 
      * @since 0.1
      */
-    public Level restartLevel() {
-        return this.levelController.restartLevel();
-    }
+	public Level restartLevel() {
+		return this.levelController.restartLevel();
+	}
 
+	/**
+	 * Méthode pour sauvegarder la progression.
+	 * 
+	 * @return Numéro du nouveau Level
+	 * 
+	 * @since 0.2
+	 */
     public int saveNextLevel() {
         int currentLevel = this.levelController.getLevel().getLevelNumber();
         int nextLevel = currentLevel + 1;
@@ -153,6 +161,11 @@ public final class GameController {
 		return this.levelController.isDefeat();
 	}
 
+	/**
+	 * Méthode pour ajouter de l'argent au joueur.
+	 * 
+	 * @since 0.2
+	 */
 	public void winCoins() {
 		UserConfig.addValue(UserConfig.Parameter.COINS_VALUE, Level.REWARD);
 	}
@@ -174,6 +187,21 @@ public final class GameController {
 			return true;
 		}
 		return false;
+	}
+
+	/**
+	 * Méthode pour supprimer tous les Pixels d'une couleur
+	 * 
+	 * @param pixel Pixel à supprimer
+	 * 
+	 * @return true si l'opération a été effectué
+	 * 
+	 * @since 0.2
+	 */
+	public boolean removePixels(Pixel pixel) {
+		return (pixel != null)
+				&& (!pixel.isEmpty())
+				&& (this.levelController.removePixels(pixel));
 	}
 
     // =============== METHODES REDEFINIES =============== //

@@ -1,5 +1,6 @@
 package com.hs.view;
 
+import javafx.collections.FXCollections;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -9,6 +10,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Background;
@@ -23,7 +25,9 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.IntStream;
 
 import com.hs.app.UserConfig;
 import com.hs.model.Bonus;
@@ -163,9 +167,15 @@ public class LevelScene extends HSScene {
 		Label coinsLabel = new Label(String.valueOf(UserConfig.getValue(UserConfig.Parameter.COINS_VALUE)));
 		coinsLabel.getStyleClass().add("level-coin-label");
 		coinsLabel.setGraphic(ImagePainter.drawInCanvas(15.21, 17, ImageLoader.getUrl("/images/coin.png")));
-        coinsLabel.setContentDisplay(ContentDisplay.RIGHT);
+		coinsLabel.setContentDisplay(ContentDisplay.RIGHT);
+		
+		Button removePixelsButton = new Button();
+		removePixelsButton.setOnAction(e -> this.eventBuyBonus(new Bonus(Bonus.BonusType.PIXELS_CLEAR)));
+		removePixelsButton.setGraphic(ImagePainter.drawInCanvas(60, 63, ImageLoader.getUrl("/images/bonus_firework_rocket.png")));
+		removePixelsButton.getStyleClass().add("bonus-button");
+		removePixelsButton.setContentDisplay(ContentDisplay.RIGHT);
 
-		this.objectsSection.getChildren().addAll(coinsLabel);
+		this.objectsSection.getChildren().addAll(coinsLabel, removePixelsButton);
 		for (Node node : this.objectsSection.getChildren()) {
 			VBox.setMargin(node, new Insets(5));
 			BorderPane.setAlignment(node, Pos.CENTER);
@@ -238,8 +248,8 @@ public class LevelScene extends HSScene {
 				double imgSize = LevelScene.BOX_DIMENSION / 1.25;
 				Button buySlotButton = new Button();
 				buySlotButton.setOnAction(e -> this.eventBuyBonus(new Bonus(Bonus.BonusType.BOX_SLOT)));
-				buySlotButton.setGraphic(ImagePainter.drawInCanvas(imgSize, imgSize, ImageLoader.getUrl("/images/lock.png")));
-				buySlotButton.getStyleClass().add("box-slot-button");
+				buySlotButton.setGraphic(ImagePainter.drawInCanvas(imgSize, imgSize, ImageLoader.getUrl("/images/bonus_lock.png")));
+				buySlotButton.getStyleClass().add("bonus-button");
 				
 				boxSlot.getChildren().add(buySlotButton);
 			}
@@ -328,7 +338,12 @@ public class LevelScene extends HSScene {
 		}
 	}
 	
-	public void refreshCoins() {
+	/**
+	 * Méthode pour rafraîchir l'affichage des pièces.
+	 * 
+	 * @since 0.2 
+	 */
+	private void refreshCoins() {
 		Label coinLabel = (Label) this.objectsSection.getChildren().get(0);
 		coinLabel.setText(String.valueOf(UserConfig.getValue(UserConfig.Parameter.COINS_VALUE)));
 	}
@@ -438,13 +453,50 @@ public class LevelScene extends HSScene {
 	private void eventBuyBonus(Bonus bonus) {
 		Alert alert = new Alert(AlertType.CONFIRMATION);
 		alert.setHeaderText(bonus.getDescription());
-		alert.setContentText("Ce boost coûte " + bonus.getCost() + " pièces. Vous en avez " + UserConfig.getValue(UserConfig.Parameter.COINS_VALUE) + ". Acheter ?");
+		alert.setContentText("Ce bonus coûte " + bonus.getCost() + " pièces. Vous en avez " + UserConfig.getValue(UserConfig.Parameter.COINS_VALUE) + ". Acheter ?");
 		alert.showAndWait();
-		if (this.level.getNbBoxVisible() < Level.MAX_BOX_VISIBLE && alert.getResult() == ButtonType.OK && super.getView().getController().buyBonus(bonus.getCost())) {
-			this.level.upgradeNbBoxVisible();
-			this.createBoxSection();
 
-			super.getParent().setBottom(this.boxSection);
+		if (alert.getResult() == ButtonType.OK && super.getView().getController().buyBonus(bonus.getCost())) {
+			switch (bonus.getType()) {
+				case BOX_SLOT:
+					if (this.level.getNbBoxVisible() < Level.MAX_BOX_VISIBLE) {
+						this.level.upgradeNbBoxVisible();
+
+						this.createBoxSection();
+						super.getParent().setBottom(this.boxSection);
+					}
+
+					break;
+
+				case PIXELS_CLEAR:
+                    List<Integer> boxChoices = IntStream.range(0, this.level.getBoxVisibles().size())
+							.map(index -> index + 1)
+							.boxed()
+                            .toList();
+
+                    ComboBox<Integer> comboBox = new ComboBox<>(FXCollections.observableArrayList(boxChoices));
+                    comboBox.setPromptText("Sélectionner une boîte");
+					Alert newAlert = new Alert(AlertType.INFORMATION);
+                    newAlert.setHeaderText("Choisir la boîte");
+					newAlert.getDialogPane().setContent(comboBox);
+					newAlert.showAndWait();
+
+                    Integer index = comboBox.getValue();
+                    if (index == null || index < 1) {
+						break;
+					}
+
+                    Pixel pixel = new Pixel(this.level.getBoxVisibles().get(index - 1).getPixel().getBits());
+
+					if (super.getView().getController().removePixels(pixel)) {
+						this.refresh();
+
+						this.createBoxSection();
+						super.getParent().setBottom(this.boxSection);
+					}
+
+					break;
+			}
 
 			this.refreshCoins();
 		}
