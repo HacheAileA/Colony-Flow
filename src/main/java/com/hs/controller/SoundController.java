@@ -3,7 +3,6 @@ package com.hs.controller;
 import java.util.HashMap;
 
 import com.hs.app.UserConfig;
-import com.hs.error.Try;
 import com.hs.model.Sound;
 
 /**
@@ -28,8 +27,9 @@ public final class SoundController {
      * @since 0.2
      */
     static {
-        SoundController.loadSound("Defeat", "defeat.wav");
-        SoundController.loadSound("Victory", "victory.wav");
+		SoundController.loadSound(Sound.SoundAttributes.DEFEAT);
+		SoundController.loadSound(Sound.SoundAttributes.GAME);
+        SoundController.loadSound(Sound.SoundAttributes.VICTORY);
     }
 
     /**
@@ -55,14 +55,18 @@ public final class SoundController {
         SoundController.stopSound();
 
         SoundController.currentSound = SoundController.SOUNDS.get(name);
-        if (SoundController.currentSound != null) {
-            Integer volume = UserConfig.getValue(UserConfig.Parameter.SOUND_VALUE);
-            SoundController.currentSound.setVolume(volume);
+		if (SoundController.currentSound != null) {
+			Integer volume = UserConfig.getValue(UserConfig.Parameter.SOUND_VALUE);
+			SoundController.currentSound.setVolume(volume);
 
-            if (volume != 0) {
-                SoundController.currentSound.play();
-            }
-        }
+			if (volume != 0) {
+				SoundController.currentSound.play();
+			}
+		}
+		
+		if (name.equals(Sound.SoundAttributes.GAME.getName())) {
+			SoundController.loop();
+		}
     }
 
     /**
@@ -70,25 +74,33 @@ public final class SoundController {
      * 
      * @since 0.2
      */
-    public static void stopSound() {
+	public static void stopSound() {
+		if (SoundController.currentSound != null) {
+			SoundController.currentSound.stop();
+		}
+	}
+
+	/**
+	 * Méthode pour jouer le Sound courant en boucle.
+	 * 
+	 * @since 0.2
+	 */
+    public static void loop() {
         if (SoundController.currentSound != null) {
-            SoundController.currentSound.stop();
+            SoundController.currentSound.loop();
         }
     }
 
     /**
      * Méthode pour charger un Sound.
      * 
-     * @param name Nom
-     * 
-     * @return Sound
+     * @param attributes Attributs du Sound
      * 
      * @since 0.2
      */
-	private static void loadSound(String name, String file) {
-		Try<Sound> res = Sound.load(file);
-		res.tryCatch(
-			result -> SOUNDS.put(name, result),
+	private static void loadSound(Sound.SoundAttributes attributes) {
+		Sound.load(attributes).tryCatch(
+			result -> SOUNDS.put(attributes.getName(), result),
 			error -> {
 			}
 		);

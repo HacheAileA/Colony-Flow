@@ -18,6 +18,14 @@ public class Bonus {
 		/** Nom du Bonus */private final String description;
 		/** Coût en pièces */private final Integer cost;
 
+		/**
+		 * Constructeur d'un BonusType.
+		 * 
+		 * @param description Description
+		 * @param cost Coût
+		 * 
+		 * @since 0.2
+		 */
 		private BonusType(String description, Integer cost) {
 			this.description = description;
 			this.cost = cost;

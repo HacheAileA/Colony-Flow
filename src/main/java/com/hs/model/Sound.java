@@ -18,47 +18,78 @@ import com.hs.error.Try;
  * @version 0.2
  */
 public class Sound {
+
+	// ================ CLASSES INTERNES ================= //
+
+	public enum SoundAttributes {
+		DEFEAT("Defeat", "defeat.wav"),
+		GAME("Game", "game.wav"),
+		VICTORY("Victory", "victory.wav");
+
+		/** Nom du Sound */private final String name;
+		/** Fichier du Sound */private final String file;
+
+		/**
+		 * Constructeur d'un SoundAttributes.
+		 * 
+		 * @param name Nom
+		 * @param file Fichier
+		 * 
+		 * @since 0.2
+		 */
+		private SoundAttributes(String name, String file) {
+			this.name = name;
+			this.file = file;
+		}
+
+		public String getName() {
+			return this.name;
+		}
+	}
     
     // ==================== ATTRIBUTS ==================== //
 
     /** Piste audio */private final Clip clip;
+	/** Attributs du Sound */private final SoundAttributes attributes;
 
     // ================== CONSTRUCTEURS ================== //
 
     /**
-     * Constructeur d'un Sound.
-     * 
-     * @param path Chemin
-     * 
-     * @since 0.2
-     */
-	private Sound(Clip clip) {
+	 * Constructeur d'un Sound.
+	 * 
+	 * @param clip Clip
+	 * @param attributes Attributs
+	 * 
+	 * @since 0.2
+	 */
+	private Sound(Clip clip, SoundAttributes attributes) {
 		this.clip = clip;
+		this.attributes = attributes;
 	}
 
-    // ==================== ACCESSEURS =================== //
+	// ==================== ACCESSEURS =================== //
 
 	// ==================== METHODES ===================== //
 	
 	/**
 	 * Méthode pour charger un Sound.
 	 * 
-	 * @param path Chemin du Sound
+	 * @param attributes Attributs du Sound
 	 * 
 	 * @return Sound ou erreur
 	 * 
 	 * @since 0.2
 	 */
-	public static Try<Sound> load(String path) {
-		URL url = Sound.class.getResource("/sounds/" + path);
+	public static Try<Sound> load(SoundAttributes attributes) {
+		URL url = Sound.class.getResource("/sounds/" + attributes.file);
 
 		return (url == null)
-				? Try.failure(new FileNotFoundException("[ERREUR] Impossible de récupérer le fichier du son " + path))
+				? Try.failure(new FileNotFoundException("[ERREUR] Impossible de récupérer le fichier du son " + attributes.file))
 				: Try.of(() -> {
 					try (AudioInputStream audioInputStream = AudioSystem.getAudioInputStream(url)) {
 						Clip clip = AudioSystem.getClip();
             			clip.open(audioInputStream);
-                    	return new Sound(clip);
+                    	return new Sound(clip, attributes);
 					}
 				});
 	}
@@ -91,13 +122,28 @@ public class Sound {
      * 
      * @since 0.2
      */
-    public void play() {
+	public void play() {
+		if (this.clip != null) {
+			if (this.clip.isRunning()) {
+				this.clip.stop();
+			}
+			this.clip.setFramePosition(0);
+			this.clip.start();
+		}
+	}
+
+	/**
+	 * Méthode pour jouer le Sound en boucle.
+	 * 
+	 * @since 0.2
+	 */
+    public void loop() {
         if (this.clip != null) {
             if (this.clip.isRunning()) {
                 this.clip.stop();
             }
             this.clip.setFramePosition(0);
-            this.clip.start();
+            this.clip.loop(Clip.LOOP_CONTINUOUSLY);
         }
     }
 
@@ -107,7 +153,7 @@ public class Sound {
      * @since 0.2
      */
     public void stop() {
-        if (this.clip != null) {
+        if (this.clip != null && !this.attributes.name.equals(SoundAttributes.GAME.name)) {
             this.clip.stop();
         }
     }
