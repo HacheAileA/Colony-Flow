@@ -23,6 +23,7 @@ import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
+import javafx.scene.layout.ColumnConstraints;
 
 import java.util.HashMap;
 import java.util.List;
@@ -56,7 +57,9 @@ public class LevelScene extends HSScene {
 	/** Section des objets */private VBox objectsSection;
 	
     /** Section de l'image */private StackPane levelSection;
-    /** Section des Box */private GridPane boxSection;
+    /** Section des Box */private VBox boxSection;
+
+    /**Hauteur fixe de la section des Box */private double fixedBoxSectionHeight;
 
     /** Mémorisation des colonnes pour éviter le décalage horizontal */private final Map<Box, Integer> boxColumns = new HashMap<>();
     /** Boutons associés à leurs Box */private final Map<Box, Button> boxButtons = new HashMap<>();
@@ -195,7 +198,7 @@ public class LevelScene extends HSScene {
 
 		VBox centerContent = new VBox(levelNumberLabel);
 		for (Node node : centerContent.getChildren()) {
-			VBox.setMargin(node, new Insets(15, 0, 85, 0));
+			VBox.setMargin(node, new Insets(15, 0,15, 0));
 		}
 		centerContent.setAlignment(Pos.CENTER);
 
@@ -208,6 +211,12 @@ public class LevelScene extends HSScene {
      * @since 0.2
      */
     private void createLevelSection() {
+        this.levelSection = new StackPane();
+
+        int imgSize = 350;
+        Canvas canvas = ImagePainter.drawInCanvas(imgSize, imgSize, this.level.getLevelImage());
+        this.levelSection.getChildren().add(canvas);
+
         if (super.getView().getController().isVictory()) {
             super.getView().getController().winCoins();
             super.getView().setScene(new ResultScene(super.getView(), ResultScene.GameResult.VICTORY, this));
@@ -216,8 +225,6 @@ public class LevelScene extends HSScene {
 		} else {
 			this.levelSection = new StackPane();
 			
-			int imgSize = 500;
-        	Canvas canvas = ImagePainter.drawInCanvas(imgSize, imgSize, this.level.getLevelImage());
         	this.levelSection.getChildren().add(canvas);
 		}
     }
@@ -228,16 +235,19 @@ public class LevelScene extends HSScene {
      * @since 0.2
      */
     private void createBoxSection() {
-        this.boxSection = new GridPane();
+        this.boxSection = new VBox();
         this.boxButtons.clear();
 
         int gap = 120;
+        Insets insets = new Insets(5, 10, 5, 10);
+
+        GridPane visibleGrid = new GridPane();
         RowConstraints visibleRow = new RowConstraints(gap);
         visibleRow.setMinHeight(gap);
         visibleRow.setMaxHeight(gap);
-        this.boxSection.getRowConstraints().add(visibleRow);
+        visibleGrid.getRowConstraints().add(visibleRow);
+        visibleGrid.setAlignment(Pos.CENTER);
 
-        Insets insets = new Insets(5, 10, 5, 10);
 
         for (int i = 0; i < Level.MAX_BOX_VISIBLE; i++) {
             StackPane boxSlot = new StackPane();
@@ -255,7 +265,7 @@ public class LevelScene extends HSScene {
 			}
 			boxSlot.getStyleClass().add("box-slot-scene");
             GridPane.setMargin(boxSlot, insets);
-            this.boxSection.add(boxSlot, i, 0);
+            visibleGrid.add(boxSlot,i, 0);
         }
 
         int visibleIndex = 0;
@@ -263,8 +273,14 @@ public class LevelScene extends HSScene {
             Button boxButton = this.createBoxButton(box, false);
             this.boxButtons.put(box, boxButton);
             GridPane.setMargin(boxButton, insets);
-            this.boxSection.add(boxButton, visibleIndex, 0);
+            visibleGrid.add(boxButton, visibleIndex, 0);
             visibleIndex++;
+        }
+
+        GridPane hiddenGrid = new GridPane();
+        hiddenGrid.setAlignment(Pos.CENTER);
+        for (int c = 0; c < Level.MAX_BOX_HIDDEN; c++){
+            hiddenGrid.getColumnConstraints().add(new ColumnConstraints(LevelScene.BOX_DIMENSION + 20));
         }
 
         if (this.boxColumns.isEmpty()){
@@ -273,21 +289,28 @@ public class LevelScene extends HSScene {
                 this.boxColumns.put(box, index % Level.MAX_BOX_HIDDEN);
                 index++;
             }
+            int initialRows = (int) Math.ceil((double) this.level.getBoxHidden().size() / Level.MAX_BOX_HIDDEN);
+            this.fixedBoxSectionHeight = gap + initialRows * (LevelScene.BOX_DIMENSION + 10) + 15;
         }
 
         int [] rowCounts = new int [Level.MAX_BOX_HIDDEN];
         for (Box box : this.level.getBoxHidden()){
             int col = this.boxColumns.get(box);
-            int row = rowCounts [col] + 1;
+            int row = rowCounts [col];
 
-            Button boxButton= this.createBoxButton(box, row==1);
+            Button boxButton= this.createBoxButton(box, row==0);
             this.boxButtons.put(box, boxButton);
             GridPane.setMargin(boxButton, insets);
-            this.boxSection.add(boxButton, col, row);
+            hiddenGrid.add(boxButton, col, row);
             rowCounts[col]++;
         }
 
-        this.boxSection.setAlignment(Pos.CENTER);
+
+        this.boxSection.getChildren().addAll(visibleGrid, hiddenGrid);
+        this.boxSection.setMinHeight(this.fixedBoxSectionHeight);
+        this.boxSection.setPrefHeight(this.fixedBoxSectionHeight);
+        this.boxSection.setMaxHeight(this.fixedBoxSectionHeight);
+        this.boxSection.setAlignment(Pos.TOP_CENTER);
     }
 
     /**
@@ -372,10 +395,11 @@ public class LevelScene extends HSScene {
         this.headerSection.setAlignment(Pos.CENTER);
         super.getParent().setTop(this.headerSection);
 
-        this.levelSection.setAlignment(Pos.CENTER);
+        this.levelSection.setAlignment(Pos.TOP_CENTER);
+        this.levelSection.setPadding(new Insets(10,0,0,0));
         super.getParent().setCenter(this.levelSection);
 
-        this.boxSection.setAlignment(Pos.CENTER);
+        this.boxSection.setAlignment(Pos.TOP_CENTER);
         super.getParent().setBottom(this.boxSection);
     }
 
@@ -383,7 +407,8 @@ public class LevelScene extends HSScene {
     public void refresh() {
         this.createLevelSection();
 
-        this.levelSection.setAlignment(Pos.CENTER);
+        this.levelSection.setAlignment(Pos.TOP_CENTER);
+        this.levelSection.setPadding(new Insets(10,0,0,0));
         super.getParent().setCenter(this.levelSection);
     }
 
