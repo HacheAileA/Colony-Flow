@@ -35,7 +35,7 @@ public abstract class HSScene extends Scene {
 
         this.getStylesheets().add(this.getClass().getResource("/styles/box.css").toExternalForm());
         this.getStylesheets().add(this.getClass().getResource("/styles/button.css").toExternalForm());
-        this.getStylesheets().add(this.getClass().getResource("/styles/label.css").toExternalForm());
+		this.getStylesheets().add(this.getClass().getResource("/styles/label.css").toExternalForm());
         this.getStylesheets().add(this.getClass().getResource("/styles/scene.css").toExternalForm());
         this.getStylesheets().add(this.getClass().getResource("/styles/text.css").toExternalForm());
 

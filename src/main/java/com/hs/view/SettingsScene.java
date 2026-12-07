@@ -130,14 +130,20 @@ public class SettingsScene extends HSScene {
      * 
      * @since 0.2
      */
-    private VBox createButtonsSection() {
+	private VBox createButtonsSection() {
+		Button creditsButton = new Button("Crédits");
+		Dimension2D creditsButtonSize = new Dimension2D(150, 20);
+		creditsButton.setPrefSize(creditsButtonSize.getWidth(), creditsButtonSize.getHeight());
+		creditsButton.setOnAction(e -> this.eventCredits());
+		creditsButton.getStyleClass().add("settings-credits-button");
+		
         Button backButton = new Button("RETOUR");
-        Dimension2D buttonSize = new Dimension2D(200, 40);
-        backButton.setPrefSize(buttonSize.getWidth(), buttonSize.getHeight());
+        Dimension2D backButtonSize = new Dimension2D(200, 40);
+        backButton.setPrefSize(backButtonSize.getWidth(), backButtonSize.getHeight());
         backButton.setOnAction(e -> this.eventBack());
         backButton.getStyleClass().add("nav-button");
 
-        VBox box = new VBox(backButton);
+        VBox box = new VBox(creditsButton, backButton);
         for (Node node : box.getChildren()) {
             VBox.setMargin(node, new Insets(10, 0, 10, 0));
         }
@@ -202,12 +208,20 @@ public class SettingsScene extends HSScene {
      * 
      * @since 0.2
      */
-    private void eventSaveValue(boolean isSound, Double value) {
-    UserConfig.setValue(isSound ? UserConfig.Parameter.SOUND_VALUE : UserConfig.Parameter.ANIMATIONS_VALUE,value.intValue());
-    if (isSound) {
-        SoundController.updateVolume();
-    }
+	private void eventSaveValue(boolean isSound, Double value) {
+		UserConfig.setValue(isSound ? UserConfig.Parameter.SOUND_VALUE : UserConfig.Parameter.ANIMATIONS_VALUE,
+				value.intValue());
+		if (isSound) {
+			SoundController.updateVolume();
+		}
+	}
+	
+	/**
+     * Evenement lors du clic sur le bouton Crédits.
+     * 
+     * @since 0.2
+     */
+	private void eventCredits() {
+		super.getView().setScene(super.getView().getCreditsScene());
+	}
 }
-}
-
-
