@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import java.util.concurrent.CopyOnWriteArrayList;
 import com.hs.utils.ImageLoader;
 
 /**
@@ -26,7 +27,8 @@ public class Level {
     /** Liste des Box cachées */private final ArrayList<Box> boxHidden;
     /** Nombre maximal de Box visibles */public static final int MAX_BOX_VISIBLE = 5;
     /** Nombre maximal de Box cachées (par ligne) */public static final int MAX_BOX_HIDDEN = 4;
-
+    /** Trou central du niveau */private final Hole hole;
+    /** Liste des fourmis actives */private final List<Ant> ants;
     // ================== CONSTRUCTEURS ================== //
 
     /**
@@ -42,6 +44,8 @@ public class Level {
         this.pixels = new HashMap<>();
         this.boxVisible = new ArrayList<>();
         this.boxHidden = new ArrayList<>();
+        this.hole = new Hole();
+        this.ants = new CopyOnWriteArrayList<>();
 
         this.createHashMap();
         this.createBox();
@@ -103,6 +107,30 @@ public class Level {
     public List<Box> getBoxHidden() {
         return this.boxHidden;
     }
+    
+    /**
+     * Getter du trou du niveau.
+     *
+     * @return Le trou du niveau
+     *
+     * @since 0.1
+     */
+    public Hole getHole() {
+        return this.hole;
+    }
+
+
+    /**
+     * Getter de la liste des fourmis actives.
+     *
+     * @return La liste des fourmis actives
+     *
+     * @since 0.1
+     */
+    public List<Ant> getAnts(){
+    return this.ants;
+}
+
 
     // ==================== METHODES ===================== //
 
