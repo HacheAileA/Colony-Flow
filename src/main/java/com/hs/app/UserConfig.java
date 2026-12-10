@@ -30,7 +30,7 @@ public class UserConfig {
     public enum Parameter {
         LEVEL_VALUE("level", 1),
         SOUND_VALUE("sound", 100),
-        ANIMATIONS_VALUE("animations", 5);
+        ANIMATIONS_VALUE("animations", 18);
 
         /** Nom du paramètre */private final String label;
         /** Valeur du paramètre */private final Integer value;
