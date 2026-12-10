@@ -98,7 +98,7 @@ public class CreditsScene extends HSScene {
 		Platform.runLater(() -> {
 			Timeline scroll = new Timeline(
 					new KeyFrame(Duration.ZERO, new KeyValue(scrollPane.vvalueProperty(), 0)),
-					new KeyFrame(Duration.seconds(2), new KeyValue(scrollPane.vvalueProperty(), 1))
+					new KeyFrame(Duration.seconds(15), new KeyValue(scrollPane.vvalueProperty(), 1))
 			);
 			scroll.play();
 		});

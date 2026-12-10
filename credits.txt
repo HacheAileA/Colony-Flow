@@ -3,25 +3,31 @@
 
 
 
-				COLONY FLOW
+					COLONY FLOW
 
-==============================
+
+==========================================
+
 
 DEVELOPPEMENT
-
-Programmeurs
-	Hugo ARNAUD
-	Sofyane HARISSE
-
-==============================
-
-CONCEPTION
 
 Direction du jeu
 	HARISSE Hugo
 	ARNAUD Sofyane 
 
-==============================
+Programmeurs
+	Hugo ARNAUD
+	Sofyane HARISSE
+
+Graphiste
+	Tahorin
+
+Ingénieur son
+	Pixabay
+
+
+==========================================
+
 
 REMERCIMENTS
 
@@ -37,7 +43,8 @@ beaucoup". Merci à Valentin, qui a trouvé la teinte parfaite
 après 12 vocaux, 47 captures d'écran et un "chez moi c’est
 plus bleu" - le bug était donc dans l’écran, pas dans le code.
 
-==============================
+
+==========================================
 
 
 
@@ -58,6 +65,5 @@ plus bleu" - le bug était donc dans l’écran, pas dans le code.
 
 
 
-
-
+ The MIT License (MIT)
  © 2026 COLONY FLOW
