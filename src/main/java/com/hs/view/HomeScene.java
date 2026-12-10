@@ -1,5 +1,7 @@
 package com.hs.view;
 
+import com.hs.controller.SoundController;
+
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -99,7 +101,9 @@ public class HomeScene extends HSScene {
     @Override
     protected void setupLayout() {
         this.createComponents();
-        super.setAlreadyInit();
+		super.setAlreadyInit();
+		
+		SoundController.playSound("Game");
     }
 
     @Override

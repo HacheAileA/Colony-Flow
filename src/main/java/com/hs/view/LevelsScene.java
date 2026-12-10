@@ -7,6 +7,7 @@ import javafx.scene.Node;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
@@ -94,7 +95,7 @@ public class LevelsScene extends HSScene {
         return button;
     }
 
-    private GridPane createLevelsSection() {
+    private ScrollPane createLevelsSection() {
         GridPane pane = new GridPane();
         
         for (int i = 0; i < GameModel.NUMBER_LEVELS; i++) {
@@ -105,9 +106,10 @@ public class LevelsScene extends HSScene {
             GridPane.setMargin(levelButton, new Insets(5, 5, 5, 5));
             pane.add(levelButton, gridx, gridy);
         }
-        pane.setAlignment(Pos.CENTER);
+		pane.setAlignment(Pos.CENTER);
+		pane.getStyleClass().add("background-scene");
 
-        return pane;
+        return new ScrollPane(pane);
     }
 
     private VBox createButtonsSection() {
@@ -131,7 +133,7 @@ public class LevelsScene extends HSScene {
     @Override
     protected void createComponents() {
         VBox titleSection = this.createTitleSection();
-        GridPane levelsSection = this.createLevelsSection();
+        ScrollPane levelsSection = this.createLevelsSection();
         VBox buttonsSection = this.createButtonsSection();
 
         BorderPane.setMargin(titleSection, new Insets(15, 0, 0, 0));

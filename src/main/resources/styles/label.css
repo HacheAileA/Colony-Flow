@@ -1,8 +1,36 @@
+.credits-text-label {
+	-fx-font-family: "Digitalt";
+	-fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #000000;
+}
+
+.level-coin-label {
+	-fx-font-family: "Digitalt";
+	-fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #FFFFFF;
+}
+
 .result-level-label {
     -fx-font-family: "Digitalt";
     -fx-font-size: 18px;
     -fx-font-weight: bold;
     -fx-text-fill: #B20D78;
+}
+
+.result-reward-title-label {
+	-fx-font-family: "Digitalt";
+	-fx-font-size: 16px;
+	-fx-font-weight: bold;
+    -fx-text-fill: #60CFFF;
+}
+
+.result-reward-value-label {
+	-fx-font-family: "Digitalt";
+	-fx-font-size: 23px;
+	-fx-font-weight: bold;
+    -fx-text-fill: #228AED;
 }
 
 .result-type-label {

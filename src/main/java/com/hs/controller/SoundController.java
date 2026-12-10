@@ -27,8 +27,9 @@ public final class SoundController {
      * @since 0.2
      */
     static {
-        SoundController.SOUNDS.put("Defeat", SoundController.load("defeat"));
-        SoundController.SOUNDS.put("Victory", SoundController.load("victory"));
+		SoundController.loadSound(Sound.SoundAttributes.DEFEAT);
+		SoundController.loadSound(Sound.SoundAttributes.GAME);
+        SoundController.loadSound(Sound.SoundAttributes.VICTORY);
     }
 
     /**
@@ -54,14 +55,18 @@ public final class SoundController {
         SoundController.stopSound();
 
         SoundController.currentSound = SoundController.SOUNDS.get(name);
-        if (SoundController.currentSound != null) {
-            Integer volume = UserConfig.getValue(UserConfig.Parameter.SOUND_VALUE);
-            SoundController.currentSound.setVolume(volume);
+		if (SoundController.currentSound != null) {
+			Integer volume = UserConfig.getValue(UserConfig.Parameter.SOUND_VALUE);
+			SoundController.currentSound.setVolume(volume);
 
-            if (volume != 0) {
-                SoundController.currentSound.play();
-            }
-        }
+			if (volume != 0) {
+				SoundController.currentSound.play();
+			}
+		}
+		
+		if (name.equals(Sound.SoundAttributes.GAME.getName())) {
+			SoundController.loop();
+		}
     }
 
     /**
@@ -69,32 +74,47 @@ public final class SoundController {
      * 
      * @since 0.2
      */
-    public static void stopSound() {
+	public static void stopSound() {
+		if (SoundController.currentSound != null) {
+			SoundController.currentSound.stop();
+		}
+	}
+
+	/**
+	 * Méthode pour jouer le Sound courant en boucle.
+	 * 
+	 * @since 0.2
+	 */
+    public static void loop() {
         if (SoundController.currentSound != null) {
-            SoundController.currentSound.stop();
+            SoundController.currentSound.loop();
         }
     }
 
     /**
      * Méthode pour charger un Sound.
      * 
-     * @param name Nom
-     * 
-     * @return Sound
+     * @param attributes Attributs du Sound
      * 
      * @since 0.2
      */
-    private static Sound load(String name) {
-        return new Sound(name + ".wav");
-    }
+	private static void loadSound(Sound.SoundAttributes attributes) {
+		Sound.load(attributes).tryCatch(
+			result -> SOUNDS.put(attributes.getName(), result),
+			error -> {
+			}
+		);
+	}
 
     /**
-    * Met à jour le volume du son en cours de lecture selon UserConfig.
-    */
+	 * Met à jour le volume du son en cours de lecture selon UserConfig.
+	 * 
+	 * @since 0.2
+	 */
     public static void updateVolume() {
-    if (SoundController.currentSound != null) {
-        Integer volume = UserConfig.getValue(UserConfig.Parameter.SOUND_VALUE);
-        SoundController.currentSound.setVolume(volume);
-    }
-}
+		if (SoundController.currentSound != null) {
+			Integer volume = UserConfig.getValue(UserConfig.Parameter.SOUND_VALUE);
+			SoundController.currentSound.setVolume(volume);
+		}
+	}
 }

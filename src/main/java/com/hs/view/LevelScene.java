@@ -1,35 +1,42 @@
 package com.hs.view;
 
+import javafx.animation.AnimationTimer;
+import javafx.collections.FXCollections;
+import javafx.geometry.Bounds;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.canvas.Canvas;
+import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
-import javafx.scene.layout.ColumnConstraints;
-import javafx.scene.canvas.GraphicsContext;
-import javafx.animation.AnimationTimer;
-import javafx.geometry.Bounds;
-import javafx.scene.layout.Pane;
-
+import javafx.scene.paint.Color;	
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.stream.IntStream;
 
+import com.hs.app.UserConfig;
+import com.hs.model.Ant;
+import com.hs.model.Bonus;
 import com.hs.model.Hole;
 import com.hs.model.Box;
 import com.hs.model.Level;
@@ -37,8 +44,6 @@ import com.hs.model.Pixel;
 import com.hs.utils.ImageLoader;
 import com.hs.utils.ImagePainter;
 import com.hs.utils.ThemeColors;
-import com.hs.app.UserConfig;
-import com.hs.model.Ant;
 
 /**
  * Classe LevelScene permettant d'afficher un niveau.
@@ -59,7 +64,8 @@ public class LevelScene extends HSScene {
     /** Niveau en cours */private Level level;
 
     /** Section du haut */private StackPane headerSection;
-	/** section des paramètres */private VBox settingsSection;
+	/** Section des paramètres */private VBox settingsSection;
+	/** Section des objets */private VBox objectsSection;
 	
     /** Section de l'image */private StackPane levelSection;
     /** Section des Box */private VBox boxSection;
@@ -162,6 +168,33 @@ public class LevelScene extends HSScene {
 		menuButton.getStyleClass().add("settings-icon-main-button");
 		this.eventShowMenu(this.showMenu);
 	}
+	
+	/**
+	 * Méthode de création de la section des objets.
+	 * 
+	 * @since 0.2
+	 */
+	private void createObjectsSection() {
+		this.objectsSection = new VBox();
+		this.objectsSection.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
+
+		Label coinsLabel = new Label(String.valueOf(UserConfig.getValue(UserConfig.Parameter.COINS_VALUE)));
+		coinsLabel.getStyleClass().add("level-coin-label");
+		coinsLabel.setGraphic(ImagePainter.drawInCanvas(15.21, 17, ImageLoader.getUrl("/images/coin.png")));
+		coinsLabel.setContentDisplay(ContentDisplay.RIGHT);
+		
+		Button removePixelsButton = new Button();
+		removePixelsButton.setOnAction(e -> this.eventBuyBonus(new Bonus(Bonus.BonusType.PIXELS_CLEAR)));
+		removePixelsButton.setGraphic(ImagePainter.drawInCanvas(60, 63, ImageLoader.getUrl("/images/bonus_firework_rocket.png")));
+		removePixelsButton.getStyleClass().add("bonus-button");
+		removePixelsButton.setContentDisplay(ContentDisplay.RIGHT);
+
+		this.objectsSection.getChildren().addAll(coinsLabel, removePixelsButton);
+		for (Node node : this.objectsSection.getChildren()) {
+			VBox.setMargin(node, new Insets(5));
+			BorderPane.setAlignment(node, Pos.CENTER);
+		}
+	}
 
     /**
      * Méthode de création de la section du haut.
@@ -180,7 +213,7 @@ public class LevelScene extends HSScene {
 		}
 		centerContent.setAlignment(Pos.CENTER);
 
-		this.headerSection.getChildren().addAll(centerContent, this.settingsSection);
+		this.headerSection.getChildren().addAll(centerContent, this.settingsSection, this.objectsSection);
 	}
 
     /**
@@ -200,14 +233,17 @@ public class LevelScene extends HSScene {
         this.levelSection.getChildren().add(centerBox);
 
         if (super.getView().getController().isVictory()) {
+            super.getView().getController().winCoins();
             this.stopAntTimer();
             super.getView().setScene(new ResultScene(super.getView(), ResultScene.GameResult.VICTORY, this));
         } else if (super.getView().getController().isDefeat()) {
             super.getView().setScene(new ResultScene(super.getView(), ResultScene.GameResult.DEFEAT, this));
-        }
+		} else {
+			this.levelSection = new StackPane();
+			
+        	this.levelSection.getChildren().add(centerBox);
+		}
     }
-
-
 
     /**
      * Méthode de création du Canvas représentant le trou central sous l'image.
@@ -221,8 +257,8 @@ public class LevelScene extends HSScene {
         double width = 140;
         double height = 36;
 
-        Canvas holeCanvas = new Canvas(width, height);
-        GraphicsContext gc = holeCanvas.getGraphicsContext2D();
+        Canvas canvas = new Canvas(width, height);
+        GraphicsContext gc = canvas.getGraphicsContext2D();
 
         double cx = width / 2.0 - 10;
         double cy = height / 2.0;
@@ -241,7 +277,7 @@ public class LevelScene extends HSScene {
         gc.setLineWidth(1.2);
         gc.strokeOval(cx + rx + 4, cy - ry * 0.75, rx * 0.9, ry * 1.5);
 
-        return holeCanvas;
+        return canvas;
     }
 
     /**
@@ -269,7 +305,16 @@ public class LevelScene extends HSScene {
             boxSlot.setMinSize(LevelScene.BOX_DIMENSION, LevelScene.BOX_DIMENSION);
             boxSlot.setMaxSize(LevelScene.BOX_DIMENSION, LevelScene.BOX_DIMENSION);
             boxSlot.setPrefSize(LevelScene.BOX_DIMENSION, LevelScene.BOX_DIMENSION);
-            boxSlot.getStyleClass().add("box-slot-scene");
+			if (i >= this.level.getNbBoxVisible()) {
+				double imgSize = LevelScene.BOX_DIMENSION / 1.25;
+				Button buySlotButton = new Button();
+				buySlotButton.setOnAction(e -> this.eventBuyBonus(new Bonus(Bonus.BonusType.BOX_SLOT)));
+				buySlotButton.setGraphic(ImagePainter.drawInCanvas(imgSize, imgSize, ImageLoader.getUrl("/images/bonus_lock.png")));
+				buySlotButton.getStyleClass().add("bonus-button");
+				
+				boxSlot.getChildren().add(buySlotButton);
+			}
+			boxSlot.getStyleClass().add("box-slot-scene");
             GridPane.setMargin(boxSlot, insets);
             visibleGrid.add(boxSlot,i, 0);
         }
@@ -359,19 +404,30 @@ public class LevelScene extends HSScene {
      * 
      * @since 0.2
      */
-    public void refreshBox(Box box) {
-        Button button = this.boxButtons.get(box);
-        if (button != null) {
-            button.setText(String.valueOf(box.getRest()));
-            this.refresh();
-        }
-    }
+	public void refreshBox(Box box) {
+		Button button = this.boxButtons.get(box);
+		if (button != null) {
+			button.setText(String.valueOf(box.getRest()));
+			this.refresh();
+		}
+	}
+	
+	/**
+	 * Méthode pour rafraîchir l'affichage des pièces.
+	 * 
+	 * @since 0.2 
+	 */
+	private void refreshCoins() {
+		Label coinLabel = (Label) this.objectsSection.getChildren().get(0);
+		coinLabel.setText(String.valueOf(UserConfig.getValue(UserConfig.Parameter.COINS_VALUE)));
+	}
 
     // =============== METHODES REDEFINIES =============== //
 
     @Override
     protected void createComponents() {
 		this.createSettingsSection();
+		this.createObjectsSection();
 		this.createHeaderSection();
         this.createLevelSection();
         this.createBoxSection();
@@ -380,14 +436,14 @@ public class LevelScene extends HSScene {
     @Override
     public void setupLayout() {
         this.createComponents();
-
-		boolean disableMenu = super.getView().getController().isVictory() || super.getView().getController().isDefeat();
 		
 		StackPane.setAlignment(this.settingsSection, Pos.TOP_LEFT);
 		StackPane.setMargin(this.settingsSection, new Insets(22, 0, 0, 15));
 
+		StackPane.setAlignment(this.objectsSection, Pos.TOP_RIGHT);
+		StackPane.setMargin(this.objectsSection, new Insets(22, 15, 0, 0));
+
         this.headerSection.setAlignment(Pos.CENTER);
-		this.headerSection.setDisable(disableMenu);
         super.getParent().setTop(this.headerSection);
 
         this.levelSection.setAlignment(Pos.TOP_CENTER);
@@ -395,7 +451,6 @@ public class LevelScene extends HSScene {
         super.getParent().setCenter(this.levelSection);
 
         this.boxSection.setAlignment(Pos.TOP_CENTER);
-        this.boxSection.setDisable(disableMenu);
         super.getParent().setBottom(this.boxSection);
 
         this.initAntOverlay();
@@ -461,16 +516,76 @@ public class LevelScene extends HSScene {
      * 
      * @since 0.2
      */
-    private void eventHome() {
-        Alert alert = new Alert(AlertType.CONFIRMATION);
-        alert.setHeaderText("");
-        alert.setContentText("Retourner aux niveaux ?");
-        alert.showAndWait();
-        if (alert.getResult() == ButtonType.OK) {
-            this.stopAntTimer();
-            super.getView().setScene(super.getView().getLevelsScene());
-        }
-    }
+	private void eventHome() {
+		Alert alert = new Alert(AlertType.CONFIRMATION);
+		alert.setHeaderText("");
+		alert.setContentText("Retourner aux niveaux ?");
+		alert.showAndWait();
+		if (alert.getResult() == ButtonType.OK) {
+			this.stopAntTimer();
+			super.getView().setScene(super.getView().getLevelsScene());
+		}
+	}
+	
+	/**
+	 * Evénement quand on clique sur le bouton pour acheter un bonus.
+	 * 
+	 * @param bonus Bonus
+	 * 
+	 * @since 0.2
+	 */
+	private void eventBuyBonus(Bonus bonus) {
+		Alert alert = new Alert(AlertType.CONFIRMATION);
+		alert.setHeaderText(bonus.getDescription());
+		alert.setContentText("Ce bonus coûte " + bonus.getCost() + " pièces. Vous en avez "
+				+ UserConfig.getValue(UserConfig.Parameter.COINS_VALUE) + ". Acheter ?");
+		alert.showAndWait();
+
+		if (alert.getResult() == ButtonType.OK && super.getView().getController().buyBonus(bonus.getCost())) {
+			switch (bonus.getType()) {
+				case BOX_SLOT:
+					if (this.level.getNbBoxVisible() < Level.MAX_BOX_VISIBLE) {
+						this.level.upgradeNbBoxVisible();
+
+						this.createBoxSection();
+						super.getParent().setBottom(this.boxSection);
+					}
+
+					break;
+
+				case PIXELS_CLEAR:
+					List<Integer> boxChoices = IntStream.range(0, this.level.getBoxVisibles().size())
+							.map(index -> index + 1)
+							.boxed()
+							.toList();
+
+					ComboBox<Integer> comboBox = new ComboBox<>(FXCollections.observableArrayList(boxChoices));
+					comboBox.setPromptText("Sélectionner une boîte");
+					Alert newAlert = new Alert(AlertType.INFORMATION);
+					newAlert.setHeaderText("Choisir la boîte");
+					newAlert.getDialogPane().setContent(comboBox);
+					newAlert.showAndWait();
+
+					Integer index = comboBox.getValue();
+					if (index == null || index < 1) {
+						break;
+					}
+
+					Pixel pixel = new Pixel(this.level.getBoxVisibles().get(index - 1).getPixel().getBits());
+
+					if (super.getView().getController().removePixels(pixel)) {
+						this.refresh();
+
+						this.createBoxSection();
+						super.getParent().setBottom(this.boxSection);
+					}
+
+					break;
+			}
+
+			this.refreshCoins();
+		}
+	}
     
     /**
      * Initialise le calque transparent des fourmis et démarre la boucle d'animation.
@@ -573,7 +688,7 @@ public class LevelScene extends HSScene {
         double cellH = imgBounds.getHeight() / imgH;
 
         int animDelay = Math.max(1, UserConfig.getValue(UserConfig.Parameter.ANIMATIONS_VALUE));
-        double antSpeed = Math.max(1.0, Math.min(25.0, 90.0 / animDelay));
+		double antSpeed = Math.clamp(90.0 / animDelay, 1.0, 25.0);
 
         for (Ant ant : this.level.getAnts()) {
             double targetX = imgBounds.getMinX() + (ant.getTargetPixelX() + 0.5) * cellW;

@@ -25,6 +25,7 @@ public class GameViewJFX extends Application {
 
     /** MainStage */private Stage mainStage;
 
+	/** CreditsScene */private CreditsScene creditsScene;
     /** HomeScene */private HomeScene homeScene;
     /** LevelScene */private LevelScene levelScene;
     /** LevelsScene */private LevelsScene levelsScene;
@@ -63,9 +64,20 @@ public class GameViewJFX extends Application {
      * 
      * @since 0.1
      */
-    public void setController(GameController controller) {
-        this.controller = controller;
-    }
+	public void setController(GameController controller) {
+		this.controller = controller;
+	}
+	
+	/**
+	 * Getter de la CreditsScene.
+	 * 
+	 * @return La CreditsScene
+	 * 
+	 * @since 0.2
+	 */
+	protected CreditsScene getCreditsScene() {
+		return this.creditsScene;
+	}
 
     protected HomeScene getHomeScene() {
         return this.homeScene;
@@ -133,7 +145,8 @@ public class GameViewJFX extends Application {
      * 
      * @since 0.2
      */
-    private void createScenes() {
+	private void createScenes() {
+		this.creditsScene = new CreditsScene(this);
         this.homeScene = new HomeScene(this);
         this.levelScene = new LevelScene(this);
         this.levelsScene = new LevelsScene(this);

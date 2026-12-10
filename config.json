@@ -1,5 +1,6 @@
 {
   "level": 100,
-  "sound": 76,
-  "animations": 24
+  "sound": 0,
+  "animations": 50,
+  "coins": 99997630
 }

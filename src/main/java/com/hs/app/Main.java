@@ -25,11 +25,9 @@ public final class Main {
     /**
      * Méthode main par défaut.
      * 
-     * @param args Arguments du programme.
-     * 
      * @since 0.1
      */
-    public static void main(String[] args) {
+    public static void main() {
         UserConfig.initConfig();
         
         GameViewJFX.launch();

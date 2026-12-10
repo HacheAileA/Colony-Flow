@@ -1,10 +1,9 @@
 package com.hs.model;
 
-
 /** 
  * Classe représentant le trou central dans lequel les fourmis rapportent les pixels récoltés.
  * 
- * @version 0.1
+ * @version 0.2
  */
 public class Hole {
 
@@ -16,13 +15,12 @@ public class Hole {
     /** Rayon vertical de l'ellipse du trou */private final double radiusY;
     /** Nombre total de pixels rapportés dans le trou */private int collectedCount;
 
-
     // ================== CONSTRUCTEURS ================== //
 
     /**
      * Constructeur d'un Hole initialisant ses dimensions par défaut et son compteur à zéro.
      * 
-     * @since 0.1
+     * @since 0.2
      */
     public Hole() {
         this.radiusX = 40.0;
@@ -37,7 +35,7 @@ public class Hole {
      * 
      * @return Coordonnée X à l'écran
      * 
-     * @since 0.1
+     * @since 0.2
      */
     public double getX() { 
         return this.x; 
@@ -48,7 +46,7 @@ public class Hole {
      * 
      * @return Coordonnée Y à l'écran
      * 
-     * @since 0.1
+     * @since 0.2
      */
     public double getY() { 
         return this.y; 
@@ -60,7 +58,7 @@ public class Hole {
      * 
      * @return Rayon horizontal en pixels
      * 
-     * @since 0.1
+     * @since 0.2
      */
     public double getRadiusX() { 
         return this.radiusX; 
@@ -71,7 +69,7 @@ public class Hole {
      * 
      * @return Rayon vertical en pixels
      * 
-     * @since 0.1
+     * @since 0.2
      */
     public double getRadiusY() { 
         return this.radiusY; 
@@ -82,7 +80,7 @@ public class Hole {
      * 
      * @return Nombre de pixels rapportés par les fourmis
      * 
-     * @since 0.1
+     * @since 0.2
      */
     public int getCollectedCount() { 
         return this.collectedCount; 
@@ -94,22 +92,21 @@ public class Hole {
      * @param x Nouvelle coordonnée X à l'écran
      * @param y Nouvelle coordonnée Y à l'écran
      * 
-     * @since 0.1
+     * @since 0.2
      */
     public void setPosition(double x, double y) {
         this.x = x;
         this.y = y;
     }
 
-
-    // ==================== METHODES ===================== //
+	// ==================== METHODES ===================== //
+	
     /**
      * Incrémente de 1 le compteur de pixels rapportés dans le trou.
      * 
-     * @since 0.1
+     * @since 0.2
      */
     public void incrementCollected() {
         this.collectedCount++;
     }
-
 }

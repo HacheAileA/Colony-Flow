@@ -1,9 +1,13 @@
 package com.hs.view;
 
 import com.hs.controller.SoundController;
+import com.hs.model.Level;
+import com.hs.utils.ImageLoader;
+import com.hs.utils.ImagePainter;
 
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
+import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
@@ -59,20 +63,39 @@ public class ResultScene extends HSScene {
      * 
      * @since 0.2
      */
-    private VBox createTitleSection() {
-        Label levelNumberLabel = new Label("NIVEAU " + (String.valueOf(this.scene.getLevel().getLevelNumber())));
-        levelNumberLabel.getStyleClass().add("result-level-label");
+	private VBox createTitleSection() {
+		Label levelNumberLabel = new Label("NIVEAU " + (String.valueOf(this.scene.getLevel().getLevelNumber())));
+		levelNumberLabel.getStyleClass().add("result-level-label");
 
-        Label resultTypeLabel = new Label(this.result == GameResult.VICTORY ? "TERMINÉ" : "PERDU !");
-        resultTypeLabel.getStyleClass().add("result-type-label");
+		Label resultTypeLabel = new Label(this.result == GameResult.VICTORY ? "TERMINÉ" : "PERDU !");
+		resultTypeLabel.getStyleClass().add("result-type-label");
 
-        VBox group = new VBox(levelNumberLabel, resultTypeLabel);
-        group.setAlignment(Pos.CENTER);
-        group.getStyleClass().add("result-overlay-box");
-        group.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
+		VBox group = new VBox(levelNumberLabel, resultTypeLabel);
+		group.setAlignment(Pos.CENTER);
+		group.getStyleClass().add("result-overlay-box");
+		group.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
 
-        return group;
-    }
+		return group;
+	}
+	
+	private VBox createRewardSection() {
+		if (this.result == GameResult.DEFEAT) {
+			return new VBox();
+		}
+		Label rewardTitleLabel = new Label("RECOMPENSE");
+		rewardTitleLabel.getStyleClass().add("result-reward-title-label");
+
+		Label rewardValueLabel = new Label(String.valueOf(Level.REWARD));
+		rewardValueLabel.getStyleClass().add("result-reward-value-label");
+		rewardValueLabel.setGraphic(ImagePainter.drawInCanvas(39.74, 29, ImageLoader.getUrl("/images/coins.png")));
+		rewardValueLabel.setContentDisplay(ContentDisplay.LEFT);
+
+		VBox group = new VBox(rewardTitleLabel, rewardValueLabel);
+		group.setAlignment(Pos.CENTER);
+		group.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
+
+		return group;
+	}
 
     /**
      * Méthode de création de la section des Buttons.
@@ -99,10 +122,11 @@ public class ResultScene extends HSScene {
 
     @Override
     protected void createComponents() {
-        VBox titleSection = this.createTitleSection();
+		VBox titleSection = this.createTitleSection();
+		VBox rewardSection = this.createRewardSection();
         VBox buttonSection = this.createButtonSection();
 
-        StackPane menu = new StackPane(titleSection, buttonSection);
+        StackPane menu = new StackPane(titleSection, rewardSection, buttonSection);
         menu.setAlignment(Pos.CENTER);
         menu.getStyleClass().add("result-scene");
         menu.setMinSize(0, 0);
@@ -112,7 +136,9 @@ public class ResultScene extends HSScene {
 
 		StackPane.setAlignment(titleSection, Pos.TOP_CENTER);
 		titleSection.prefWidthProperty().bind(menu.widthProperty().multiply(0.75));
-        titleSection.translateYProperty().bind(titleSection.heightProperty().multiply(-0.5));
+		titleSection.translateYProperty().bind(titleSection.heightProperty().multiply(-0.5));
+		
+		StackPane.setAlignment(rewardSection, Pos.CENTER);
 
         StackPane.setAlignment(buttonSection, Pos.BOTTOM_CENTER);
         buttonSection.translateYProperty().bind(menu.heightProperty().multiply(0.290));
