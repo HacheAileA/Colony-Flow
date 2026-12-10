@@ -1,11 +1,14 @@
 package com.hs.view;
 
+import javafx.animation.AnimationTimer;
 import javafx.collections.FXCollections;
+import javafx.geometry.Bounds;
 import javafx.geometry.Dimension2D;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.canvas.Canvas;
+import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
@@ -16,14 +19,15 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.CornerRadii;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
-import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.paint.Color;	
 
 import java.util.HashMap;
 import java.util.List;
@@ -31,7 +35,9 @@ import java.util.Map;
 import java.util.stream.IntStream;
 
 import com.hs.app.UserConfig;
+import com.hs.model.Ant;
 import com.hs.model.Bonus;
+import com.hs.model.Hole;
 import com.hs.model.Box;
 import com.hs.model.Level;
 import com.hs.model.Pixel;
@@ -50,6 +56,11 @@ public class LevelScene extends HSScene {
 
     // ==================== ATTRIBUTS ==================== //
 
+    /** Canvas de l'image du niveau */private Canvas imageCanvas;
+    /** Canvas du trou */private Canvas holeCanvas;
+    /** Calque transparent des fourmis */private Pane antOverlayPane;
+    /** Zone de dessin des fourmis */private Canvas antCanvas;
+    /** Boucle d'animation 60 FPS */private AnimationTimer antTimer;
     /** Niveau en cours */private Level level;
 
     /** Section du haut */private StackPane headerSection;
@@ -214,19 +225,59 @@ public class LevelScene extends HSScene {
         this.levelSection = new StackPane();
 
         int imgSize = 350;
-        Canvas canvas = ImagePainter.drawInCanvas(imgSize, imgSize, this.level.getLevelImage());
-        this.levelSection.getChildren().add(canvas);
+        this.imageCanvas = ImagePainter.drawInCanvas(imgSize, imgSize, this.level.getLevelImage());
+        this.holeCanvas = this.createHoleCanvas();
+
+        VBox centerBox = new VBox(8, this.imageCanvas, this.holeCanvas);
+        centerBox.setAlignment(Pos.CENTER);
+        this.levelSection.getChildren().add(centerBox);
 
         if (super.getView().getController().isVictory()) {
             super.getView().getController().winCoins();
+            this.stopAntTimer();
             super.getView().setScene(new ResultScene(super.getView(), ResultScene.GameResult.VICTORY, this));
         } else if (super.getView().getController().isDefeat()) {
             super.getView().setScene(new ResultScene(super.getView(), ResultScene.GameResult.DEFEAT, this));
 		} else {
 			this.levelSection = new StackPane();
 			
-        	this.levelSection.getChildren().add(canvas);
+        	this.levelSection.getChildren().add(centerBox);
 		}
+    }
+
+    /**
+     * Méthode de création du Canvas représentant le trou central sous l'image.
+     * 
+     * @return Le Canvas contenant le rendu graphique du terrier
+     * 
+     * @since 0.2
+     */
+    private Canvas createHoleCanvas() {
+        Hole hole = this.level.getHole();
+        double width = 140;
+        double height = 36;
+
+        Canvas canvas = new Canvas(width, height);
+        GraphicsContext gc = canvas.getGraphicsContext2D();
+
+        double cx = width / 2.0 - 10;
+        double cy = height / 2.0;
+        double rx = hole.getRadiusX();
+        double ry = hole.getRadiusY();
+
+        gc.setFill(Color.web("#8D6E63"));
+        gc.fillOval(cx - rx - 3, cy - ry - 2, (rx + 3) * 2, (ry + 2) * 2);
+
+        gc.setFill(Color.web("#2B1B17"));
+        gc.fillOval(cx - rx, cy - ry, rx * 2, ry * 2);
+
+        gc.setFill(Color.web("#C8A98E"));
+        gc.fillOval(cx + rx + 4, cy - ry * 0.75, rx * 0.9, ry * 1.5);
+        gc.setStroke(Color.web("#8D6E63"));
+        gc.setLineWidth(1.2);
+        gc.strokeOval(cx + rx + 4, cy - ry * 0.75, rx * 0.9, ry * 1.5);
+
+        return canvas;
     }
 
     /**
@@ -401,6 +452,9 @@ public class LevelScene extends HSScene {
 
         this.boxSection.setAlignment(Pos.TOP_CENTER);
         super.getParent().setBottom(this.boxSection);
+
+        this.initAntOverlay();
+        this.antOverlayPane.toFront();
     }
 
     @Override
@@ -410,6 +464,10 @@ public class LevelScene extends HSScene {
         this.levelSection.setAlignment(Pos.TOP_CENTER);
         this.levelSection.setPadding(new Insets(10,0,0,0));
         super.getParent().setCenter(this.levelSection);
+
+        if (this.antOverlayPane != null) {
+            this.antOverlayPane.toFront();
+        }
     }
 
     // ==================== EVENEMENTS =================== //
@@ -464,6 +522,7 @@ public class LevelScene extends HSScene {
 		alert.setContentText("Retourner aux niveaux ?");
 		alert.showAndWait();
 		if (alert.getResult() == ButtonType.OK) {
+			this.stopAntTimer();
 			super.getView().setScene(super.getView().getLevelsScene());
 		}
 	}
@@ -478,7 +537,8 @@ public class LevelScene extends HSScene {
 	private void eventBuyBonus(Bonus bonus) {
 		Alert alert = new Alert(AlertType.CONFIRMATION);
 		alert.setHeaderText(bonus.getDescription());
-		alert.setContentText("Ce bonus coûte " + bonus.getCost() + " pièces. Vous en avez " + UserConfig.getValue(UserConfig.Parameter.COINS_VALUE) + ". Acheter ?");
+		alert.setContentText("Ce bonus coûte " + bonus.getCost() + " pièces. Vous en avez "
+				+ UserConfig.getValue(UserConfig.Parameter.COINS_VALUE) + ". Acheter ?");
 		alert.showAndWait();
 
 		if (alert.getResult() == ButtonType.OK && super.getView().getController().buyBonus(bonus.getCost())) {
@@ -494,24 +554,24 @@ public class LevelScene extends HSScene {
 					break;
 
 				case PIXELS_CLEAR:
-                    List<Integer> boxChoices = IntStream.range(0, this.level.getBoxVisibles().size())
+					List<Integer> boxChoices = IntStream.range(0, this.level.getBoxVisibles().size())
 							.map(index -> index + 1)
 							.boxed()
-                            .toList();
+							.toList();
 
-                    ComboBox<Integer> comboBox = new ComboBox<>(FXCollections.observableArrayList(boxChoices));
-                    comboBox.setPromptText("Sélectionner une boîte");
+					ComboBox<Integer> comboBox = new ComboBox<>(FXCollections.observableArrayList(boxChoices));
+					comboBox.setPromptText("Sélectionner une boîte");
 					Alert newAlert = new Alert(AlertType.INFORMATION);
-                    newAlert.setHeaderText("Choisir la boîte");
+					newAlert.setHeaderText("Choisir la boîte");
 					newAlert.getDialogPane().setContent(comboBox);
 					newAlert.showAndWait();
 
-                    Integer index = comboBox.getValue();
-                    if (index == null || index < 1) {
+					Integer index = comboBox.getValue();
+					if (index == null || index < 1) {
 						break;
 					}
 
-                    Pixel pixel = new Pixel(this.level.getBoxVisibles().get(index - 1).getPixel().getBits());
+					Pixel pixel = new Pixel(this.level.getBoxVisibles().get(index - 1).getPixel().getBits());
 
 					if (super.getView().getController().removePixels(pixel)) {
 						this.refresh();
@@ -525,5 +585,150 @@ public class LevelScene extends HSScene {
 
 			this.refreshCoins();
 		}
+	}
+    
+    /**
+     * Initialise le calque transparent des fourmis et démarre la boucle d'animation.
+     * 
+     * @since 0.2
+     */
+    private void initAntOverlay() {
+        if (this.antOverlayPane == null) {
+            this.antOverlayPane = new Pane();
+            this.antOverlayPane.setManaged(false);
+            this.antOverlayPane.setMouseTransparent(true);
+
+            this.antCanvas = new Canvas();
+            this.antCanvas.widthProperty().bind(super.getParent().widthProperty());
+            this.antCanvas.heightProperty().bind(super.getParent().heightProperty());
+            this.antOverlayPane.getChildren().add(this.antCanvas);
+
+            super.getParent().getChildren().add(this.antOverlayPane);
+        }
+
+        if (this.antTimer == null) {
+            this.antTimer = new AnimationTimer() {
+                @Override
+                public void handle(long now) {
+                    renderAnts();
+                }
+            };
+        }
+        this.antTimer.start();
+    }
+
+
+    /**
+     * Arrête la boucle d'animation des fourmis.
+     * 
+     * @since 0.2
+     */
+    private void stopAntTimer() {
+        if (this.antTimer != null) {
+            this.antTimer.stop();
+        }
+    }
+
+
+    /**
+     * Fait apparaître une fourmi au sommet d'une Box pour aller récolter un pixel cible.
+     * 
+     * @param box   Box d'où part la fourmi
+     * @param pixel Pixel cible à récolter sur l'image
+     * 
+     * @since 0.2
+     */
+    public void spawnAnt(Box box, Pixel pixel) {
+        if (this.level == null || box == null || pixel == null || this.antOverlayPane == null) {
+            return;
+        }
+
+        Button btn = this.boxButtons.get(box);
+        if (btn == null || btn.getScene() == null || this.antOverlayPane.getScene() == null) {
+            return;
+        }
+
+        Bounds btnBounds = this.antOverlayPane.sceneToLocal(btn.localToScene(btn.getBoundsInLocal()));
+        double startX = (btnBounds.getMinX() + btnBounds.getMaxX()) / 2.0;
+        double startY = btnBounds.getMinY() + 6.0;
+
+        Pixel boxPixel = box.getPixel();
+        Color antColor = Color.rgb(boxPixel.getRed(), boxPixel.getGreen(), boxPixel.getBlue());
+        this.level.getAnts().add(new Ant(startX, startY, pixel.getX(), pixel.getY(), antColor));
+    }
+
+
+    /**
+     * Met à jour la position et dessine l'ensemble des fourmis actives à chaque frame.
+     * 
+     * @since 0.2
+     */
+    private void renderAnts() {
+        if (this.antCanvas == null || this.level == null || this.imageCanvas == null || this.holeCanvas == null) {
+            return;
+        }
+        if (this.antOverlayPane.getScene() == null || this.imageCanvas.getScene() == null || this.holeCanvas.getScene() == null) {
+            return;
+        }
+
+        GraphicsContext gc = this.antCanvas.getGraphicsContext2D();
+        gc.clearRect(0, 0, this.antCanvas.getWidth(), this.antCanvas.getHeight());
+
+        Bounds imgBounds = this.antOverlayPane.sceneToLocal(this.imageCanvas.localToScene(this.imageCanvas.getBoundsInLocal()));
+        Bounds holeBounds = this.antOverlayPane.sceneToLocal(this.holeCanvas.localToScene(this.holeCanvas.getBoundsInLocal()));
+
+        Hole hole = this.level.getHole();
+        double holeX = holeBounds.getMinX() + (holeBounds.getWidth() / 2.0) - (hole.getRadiusX() * 0.4);
+        double holeY = (holeBounds.getMinY() + holeBounds.getMaxY()) / 2.0;
+        hole.setPosition(holeX, holeY);
+
+        int imgW = this.level.getLevelImage().getWidth();
+        int imgH = this.level.getLevelImage().getHeight();
+        double cellW = imgBounds.getWidth() / imgW;
+        double cellH = imgBounds.getHeight() / imgH;
+
+        int animDelay = Math.max(1, UserConfig.getValue(UserConfig.Parameter.ANIMATIONS_VALUE));
+		double antSpeed = Math.clamp(90.0 / animDelay, 1.0, 25.0);
+
+        for (Ant ant : this.level.getAnts()) {
+            double targetX = imgBounds.getMinX() + (ant.getTargetPixelX() + 0.5) * cellW;
+            double targetY = imgBounds.getMinY() + (ant.getTargetPixelY() + 0.5) * cellH;
+
+            boolean enteredHole = ant.update(targetX, targetY, holeX, holeY, antSpeed);
+            if (enteredHole) {
+                hole.incrementCollected();
+                this.level.getAnts().remove(ant);
+                continue;
+            }
+
+            gc.save();
+            gc.translate(ant.getX(), ant.getY());
+            gc.rotate(Math.toDegrees(ant.getAngle()));
+
+            gc.setStroke(Color.web("#3E2723"));
+            gc.setLineWidth(1.2);
+            double legOffset = Math.sin(ant.getWalkPhase()) * 2.0;
+            for (int i = -1; i <= 1; i++) {
+                double lx = i * 3.0;
+                double swing = (i % 2 == 0) ? legOffset : -legOffset;
+                gc.strokeLine(lx, 0, lx + swing, -6);
+                gc.strokeLine(lx, 0, lx - swing, 6);
+            }
+
+            gc.setFill(Color.web("#3E2723"));
+            gc.fillOval(-7, -3.2, 6.5, 6.4);
+            gc.fillOval(-1.5, -2.2, 4.5, 4.4);
+            gc.fillOval(2.5, -2.5, 4.2, 5.0);
+
+            if (ant.isCarryingPixel()) {
+                gc.setFill(ant.getColor());
+                gc.fillRect(-6, -3.5, 6, 6);
+                gc.setStroke(Color.WHITE);
+                gc.setLineWidth(0.7);
+                gc.strokeRect(-6, -3.5, 6, 6);
+            }
+
+            gc.restore();
+        }
     }
 }

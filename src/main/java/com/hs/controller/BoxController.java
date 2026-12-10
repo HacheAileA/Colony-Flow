@@ -133,7 +133,11 @@ public class BoxController implements Runnable {
                 this.box.setActive(false);
             }
 
-            Platform.runLater(() -> this.scene.refreshBox(this.box));
+            final Pixel targetPixel = pixel;
+            Platform.runLater(() -> {
+                this.scene.spawnAnt(this.box, targetPixel);
+                this.scene.refreshBox(this.box);
+            });
 
             try {
                 Thread.sleep(UserConfig.getValue(UserConfig.Parameter.ANIMATIONS_VALUE));
