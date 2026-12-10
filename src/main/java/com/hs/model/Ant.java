@@ -151,8 +151,17 @@ public class Ant {
     }
 
     /**
-     * Avance la fourmi d'une frame.
-     * @return true quand la fourmi est entrée dans le trou (elle peut être supprimée).
+     * Avance la fourmi d'une frame vers sa destination courante.
+     * 
+     * @param pixelScreenX Coordonnée X du pixel cible
+     * @param pixelScreenY Coordonnée Y du pixel cible
+     * @param holeX        Coordonnée X du centre du trou
+     * @param holeY        Coordonnée Y du centre du trou 
+     * @param speed        Vitesse de déplacement en pixels par frame
+     * 
+     * @return true quand la fourmi est entrée dans le trou et peut être supprimée, false sinon
+     * 
+     * @since 0.1
      */
     public boolean update(double pixelScreenX, double pixelScreenY, double holeX, double holeY, double speed) {
         double destX = (this.state == State.TO_PIXEL) ? pixelScreenX : holeX;
