@@ -1,6 +1,8 @@
 package com.hs.model;
 
 import java.util.ArrayList;
+import java.util.List;
+import java.io.File;
 
 /**
  * Classe GameController gérant le modèle du jeu.
@@ -13,7 +15,7 @@ public final class GameModel {
 
     // ==================== ATTRIBUTS ==================== //
     
-    /** Nombre de niveaux totaux */public static final int NUMBER_LEVELS = 7;
+    /** Nombre de niveaux totaux */public static final int NUMBER_LEVELS = countLevels();
     /** Liste des Levels */private final ArrayList<Level> levels;
 
     // ================== CONSTRUCTEURS ================== //
@@ -39,7 +41,7 @@ public final class GameModel {
      * 
      * @since 0.1
      */
-    public ArrayList<Level> getLevels() {
+    public List<Level> getLevels() {
         return this.levels;
     }
 
@@ -55,6 +57,22 @@ public final class GameModel {
         for (int i = 1; i <= NUMBER_LEVELS; i++) {
             this.levels.add(new Level(i));
         }
+    }
+
+    /** Nombvre total de niveaux disponibles dans le jeu
+     * 
+     * @return le nombre de niveaux, ou 1 par défaut.
+     * @since 0.2
+     */
+    private static int countLevels(){
+        File levelsFolder = new File("src/main/resources/levels");
+        if (levelsFolder.exists()&& levelsFolder.isDirectory()){
+            File [] files = levelsFolder.listFiles();
+            if(files!=null){
+                return files.length;
+            }
+        }
+        return 1;
     }
 
     // =============== METHODES REDEFINIES =============== //

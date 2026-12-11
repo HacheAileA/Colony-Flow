@@ -1,20 +1,34 @@
 package com.hs.model;
 
 /**
- * Classe Pixel permettant de représenter un pixel avec une couleur et un indicateur de cible.
+ * Classe Pixel permettant de représenter un pixel avec une couleur, un indicateur de cible et des coordonnées.
  * 
  * @since 0.1
  * 
- * @version 0.1
+ * @version 0.2
  */
 public class Pixel {
+
+    // ================ CLASSES INTERNES ================= //
+
+    private class Coordonnees {
+        
+        private final int x;
+        private final int y;
+
+        private Coordonnees(int x, int y) {
+            this.x = x;
+            this.y = y;
+        }
+    }
     
     // ==================== ATTRIBUTS ==================== //
 
     /** Couleur avec 8-bits de précision */private int bits;
-    /** Pixel ciblé par un insecte */private boolean isTarget;
-
-    /** Pixel vide */public static final int EMPTY_BITS = -1;
+    /** Coordonnées dans l'image du niveau */private final Coordonnees coordonnees;
+    
+    /** Pixel vide */public static final int EMPTY_PIXEL = -1;
+    /** Pixel sans couleur */public static final int EMPTY_BITS = 0;
 
     // ================== CONSTRUCTEURS ================== //
 
@@ -24,7 +38,7 @@ public class Pixel {
      * @since 0.1
      */
     public Pixel() {
-        this(EMPTY_BITS);
+        this(EMPTY_PIXEL);
     }
 
     /**
@@ -36,7 +50,12 @@ public class Pixel {
      */
     public Pixel(int bits) {
         this.bits = bits;
-        this.isTarget = false;
+        this.coordonnees = null;
+    }
+
+    public Pixel(int bits, int x, int y) {
+        this.bits = bits;
+        this.coordonnees = new Coordonnees(x, y);
     }
 
     // ==================== ACCESSEURS =================== //
@@ -53,14 +72,36 @@ public class Pixel {
     }
 
     /**
-     * Getter de "est ciblé par un insecte".
+     * Getter du rouge.
      * 
-     * @return L'indicateur de cible
+     * @return Le rouge
      * 
-     * @since 0.1
+     * @since 0.2
      */
-    public boolean hasTargeted() {
-        return this.isTarget;
+    public int getRed() {
+        return (this.bits >> 16) & 0xFF;
+    }
+
+    /**
+     * Getter du vert.
+     * 
+     * @return Le vert
+     * 
+     * @since 0.2
+     */
+    public int getGreen() {
+        return (this.bits >> 8) & 0xFF;
+    }
+
+    /**
+     * Getter du bleu.
+     * 
+     * @return Le bleu
+     * 
+     * @since 0.2
+     */
+    public int getBlue() {
+        return this.bits & 0xFF;
     }
 
     /**
@@ -71,7 +112,7 @@ public class Pixel {
      * @since 0.1
      */
     public boolean isEmpty() {
-        return this.bits == EMPTY_BITS;
+        return this.bits == EMPTY_PIXEL || this.bits == EMPTY_BITS;
     }
 
     /**
@@ -80,7 +121,29 @@ public class Pixel {
      * @since 0.1
      */
     public void setEmpty() {
-        this.bits = EMPTY_BITS;
+        this.bits = EMPTY_PIXEL;
+    }
+
+    /**
+     * Getter de la Coordonnee X.
+     * 
+     * @return Coordonnee x
+     * 
+     * @since 0.2
+     */
+    public int getX() {
+        return (this.coordonnees != null) ? this.coordonnees.x : -1;
+    }
+
+    /**
+     * Getter de la Coordonnee Y.
+     * 
+     * @return Coordonnee y
+     * 
+     * @since 0.2
+     */
+    public int getY() {
+        return (this.coordonnees != null) ? this.coordonnees.y : -1;
     }
 
     // ==================== METHODES ===================== //
