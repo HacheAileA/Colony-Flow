@@ -1,6 +1,7 @@
 package com.hs.utils;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -19,8 +20,8 @@ public class TestImagePainter {
 		try {
 			Platform.startup(() -> {
 			});
-		} finally {
-			// Commentaire
+		} catch (UnsatisfiedLinkError _) {
+			assumeTrue(false, "");
 		}
 	}
 
