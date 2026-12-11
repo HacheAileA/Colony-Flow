@@ -1,4 +1,4 @@
-package utils;
+package com.hs.utils;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
@@ -9,15 +9,13 @@ import java.awt.image.BufferedImage;
 
 import javafx.application.Platform;
 
-import com.hs.utils.ImagePainter;
-
 public class TestImagePainter {
 
 	private double imgSize = 24;
 	private String path = "/images/coin.png";
 
 	@BeforeAll
-	static void setUp() {
+	static void setup() {
 		try {
 			Platform.startup(() -> {
 			});

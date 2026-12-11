@@ -1,4 +1,4 @@
-package utils;
+package com.hs.utils;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -6,13 +6,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
-import com.hs.utils.ImageLoader;
-
 public class TestImageLoader {
 
-	private String folderTrue = "images";
+	private String folderTrue = "levels";
 	private String folderFalse = "videos";
-	private String name = "coin.png";
+	private String name = "level-1.png";
 
 	@Test
 	void testLoad() {

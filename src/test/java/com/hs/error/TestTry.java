@@ -1,4 +1,4 @@
-package error;
+package com.hs.error;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -8,10 +8,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import java.io.IOException;
-
-import com.hs.error.Try;
 
 public class TestTry {
 
@@ -26,7 +22,7 @@ public class TestTry {
 	}
 
 	@BeforeEach
-	void setUp() {
+	void setup() {
 		test1 = TestTry.divide(1, 0);
 		test2 = TestTry.divide(50, 2);
 		test3 = Try.of(() -> test1.isSuccess() || !test2.isSuccess());
@@ -83,7 +79,7 @@ public class TestTry {
 				.map(x -> 5 * x);
 		assertEquals(185, test4.get());
 
-		Try<Integer> test5 = Try.failure(new IOException());
+		Try<Integer> test5 = Try.failure(new Exception());
 		assertNotNull(test5.map(x -> x * 2).getError());
 
 		Try<Integer> test6 = Try.success(10).map(x -> {
@@ -99,7 +95,7 @@ public class TestTry {
 				.flatMap(x -> TestTry.divide(x, 2));
 		assertEquals(1, test4.get());
 
-		Try<Integer> test5 = Try.failure(new IOException());
+		Try<Integer> test5 = Try.failure(new Exception());
 		assertNotNull(test5.flatMap(x -> TestTry.divide(x, 2)).getError());
 
 		Try<Integer> test6 = Try.success(10).flatMap(x -> {
