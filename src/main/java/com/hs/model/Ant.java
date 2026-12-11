@@ -2,30 +2,28 @@ package com.hs.model;
 
 import javafx.scene.paint.Color;
 
-
 /**
  * Classe représentant une fourmi chargée de récolter un pixel et de le rapporter au trou.
  * 
- * @version 0.1
+ * @version 0.2
  */
-
-   
 public class Ant {
 
     // ================ CLASSES INTERNES ================= //
 
-    /**
-     * Enumération State qui définit les 2 étapes du trajet d'une fourmi.
-     * 
-     * @since 0.1
-     * 
-     * @version 0.1
-     */
-
-    public enum State {
-        TO_PIXEL,
-        TO_HOLE
-    }
+	/**
+	 * Enumération State qui définit les 2 étapes du trajet d'une fourmi.
+	 * 
+	 * @since 0.2
+	 * 
+	 * @version 0.2
+	 */
+	public enum State {
+		TO_PIXEL,
+		TO_HOLE
+	}
+	
+	// ==================== ATTRIBUTS ==================== //
 
     /** Position horizontale de la fourmi */private double x;
     /**Position verticale de la fourmi */private double y;
@@ -34,8 +32,9 @@ public class Ant {
     /**Couleur du pixel transporté par la fourmi */private final Color color;
     /**Angle d'orientation de la fourmi (en radians)*/private double angle;
     /**Animation des pattes */private double walkPhase;
-    /** Etat courant de déplacement de la fourmi */private State state;
-    // ================== CONSTRUCTEURS ================== //
+	/** Etat courant de déplacement de la fourmi */private State state;
+    
+	// ================== CONSTRUCTEURS ================== //
 
     /**
      * Constructeur d'une fourmi.
@@ -46,7 +45,7 @@ public class Ant {
      * @param targetPixelY Coordonnée Y du pixel cible sur l'image
      * @param color Couleur du pixel associé
      * 
-     * @since 0.1
+     * @since 0.2
      */
     public Ant(double startX, double startY, int targetPixelX, int targetPixelY, Color color) {
         this.x = startX;
@@ -61,13 +60,12 @@ public class Ant {
 
     // ==================== ACCESSEURS =================== //
 
-
     /**
      * Getter de la position X de la fourmi.
      * 
      * @return Coordonnée X à l'écran
      * 
-     * @since 0.1
+     * @since 0.2
      */
     public double getX() { 
         return this.x; 
@@ -78,7 +76,7 @@ public class Ant {
      * 
      * @return Coordonnée Y à l'écran
      * 
-     * @since 0.1
+     * @since 0.2
      */
     public double getY() { 
         return this.y; 
@@ -89,7 +87,7 @@ public class Ant {
      * 
      * @return Coordonnée X sur la grille de l'image
      * 
-     * @since 0.1
+     * @since 0.2
      */
     public int getTargetPixelX() { 
         return this.targetPixelX; 
@@ -100,7 +98,7 @@ public class Ant {
      * 
      * @return Coordonnée Y sur la grille de l'image
      * 
-     * @since 0.1
+     * @since 0.2
      */
     public int getTargetPixelY() { 
         return this.targetPixelY; 
@@ -111,7 +109,7 @@ public class Ant {
      * 
      * @return Couleur JavaFX du pixel
      * 
-     * @since 0.1
+     * @since 0.2
      */
     public Color getColor() { 
         return this.color; 
@@ -122,7 +120,7 @@ public class Ant {
      * 
      * @return Angle en radians
      * 
-     * @since 0.1
+     * @since 0.2
      */
     public double getAngle() { 
         return this.angle; 
@@ -133,7 +131,7 @@ public class Ant {
      * 
      * @return Valeur de la phase de marche
      * 
-     * @since 0.1
+     * @since 0.2
      */
     public double getWalkPhase() { 
         return this.walkPhase; 
@@ -144,11 +142,13 @@ public class Ant {
      * 
      * @return true si la fourmi est en phase de retour, false sinon
      * 
-     * @since 0.1
+     * @since 0.2
      */
-    public boolean isCarryingPixel() { 
-        return this.state == State.TO_HOLE; 
-    }
+	public boolean isCarryingPixel() {
+		return this.state == State.TO_HOLE;
+	}
+	
+	// ==================== METHODES ===================== //
 
     /**
      * Avance la fourmi d'une frame vers sa destination courante.
@@ -161,7 +161,7 @@ public class Ant {
      * 
      * @return true quand la fourmi est entrée dans le trou et peut être supprimée, false sinon
      * 
-     * @since 0.1
+     * @since 0.2
      */
     public boolean update(double pixelScreenX, double pixelScreenY, double holeX, double holeY, double speed) {
         double destX = (this.state == State.TO_PIXEL) ? pixelScreenX : holeX;
@@ -190,6 +190,4 @@ public class Ant {
         this.y += (dy / dist) * speed;
         return false;
     }
-
-    
 }

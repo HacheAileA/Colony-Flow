@@ -16,16 +16,16 @@ import javafx.scene.image.WritableImage;
  */
 public class ImagePainter {
 
-        // ================== CONSTRUCTEURS ================== //
+	// ================== CONSTRUCTEURS ================== //
 
-        /** 
-         * Constructeur privé (classe utilitaire).
-         * 
-         * @since 0.2
-         */
-        private ImagePainter(){}
+	/** 
+	 * Constructeur privé (classe utilitaire).
+	 * 
+	 * @since 0.2
+	 */
+	private ImagePainter(){}
 
-        // ==================== METHODES ===================== //
+	// ==================== METHODES ===================== //
 
     /**
      * Crée un Canvas JavaFX et y dessine une image chargée depuis une URL.
