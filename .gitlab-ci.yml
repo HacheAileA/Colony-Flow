@@ -7,11 +7,20 @@ stages:
   - build
   - quality
   - export
-  - deploy
 
 cache:
   paths:
     - .m2/repository
+
+before_script:
+  - |
+    if echo "$CI_RUNNER_TAGS" | grep -q "local"; then
+      echo "Runner avec tag 'local' détecté. Configuration sans proxy."
+    else
+      echo "Runner sans tag 'local'. Configuration avec proxy."
+      mkdir -p $HOME/.m2
+      echo "<settings><proxies><proxy><id>ci-proxy</id><active>true</active><protocol>http</protocol><host>$PROXY_HOST</host><port>$PROXY_PORT</port><nonProxyHosts>localhost|127.0.0.1|*.u-paris.fr</nonProxyHosts></proxy></proxies></settings>" > $HOME/.m2/settings.xml
+    fi
 
 compile:
   stage: build
@@ -51,16 +60,3 @@ docs:
     expire_in: 1 week
   allow_failure: true
 
-pages:
-  stage: deploy
-  image: alpine:latest
-  dependencies:
-    - docs
-  script:
-    - mkdir -p public
-    - cp -R target/site/apidocs/* public/
-  artifacts:
-    paths:
-      - public
-  rules:
-    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
