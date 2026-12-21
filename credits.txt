@@ -1,0 +1,69 @@
+
+
+
+
+
+					COLONY FLOW
+
+
+==========================================
+
+
+DEVELOPPEMENT
+
+Direction du jeu
+	HARISSE Hugo
+	ARNAUD Sofyane 
+
+Programmeurs
+	Hugo ARNAUD
+	Sofyane HARISSE
+
+Graphiste
+	Tahorin
+
+Ingénieur son
+	Pixabay
+
+
+==========================================
+
+
+REMERCIMENTS
+
+Merci à Tahorin pour avoir conçu la maquette du
+jeu, la police, les couleurs, les ombres, la mise en page,
+le style, les icônes et les images - autrement dit, tout
+ce qui fait qu’on ne dirait pas un style de Swing ou AWT.
+Sprite-AI pour les assets de niveaux : le joueur peut
+enfin regarder du vrai pixel art.
+Merci à Paul d’avoir testé le jeu en avant-première, survécu
+aux crashs et confirmé que "75 couleurs pour un niveau, c’est
+beaucoup". Merci à Valentin, qui a trouvé la teinte parfaite
+après 12 vocaux, 47 captures d'écran et un "chez moi c’est
+plus bleu" - le bug était donc dans l’écran, pas dans le code.
+
+
+==========================================
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ The MIT License (MIT)
+ © 2026 COLONY FLOW

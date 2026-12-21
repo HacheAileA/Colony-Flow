@@ -1,0 +1,224 @@
+@startuml
+!theme plain
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+skinparam shadowing false
+skinparam roundcorner 8
+skinparam nodesep 60
+skinparam ranksep 60
+
+hide circle
+hide empty members
+
+package app {
+	class Main {
+		+{static} main(): void
+	}
+
+	class UserConfig {
+		#{static} initConfig(): void
+	}
+}
+
+package controller {
+	class BoxController {
+		-box: Box
+		-level: Level
+		-controller: LevelController
+		-scene: LevelScene
+		-stack: Stack<Pixel>
+		--
+		+run(): void
+	}
+
+	class GameController {
+		-model: GameModel
+		-view: GameViewJFX
+		-levelController: LevelController
+		--
+		+organizeBoxOrder(level: Level): void
+		+chooseBox(box: Box, scene: LevelScene): void
+		+restartLevel(): Level
+		+saveNextLevel(): int
+		+loadNextLevel(): void
+		+isVictory(): boolean
+		+isDefeat(): boolean
+		+winCoins(): void
+  		+buyBonus(cost: int): boolean
+  		+removePixels(pixel: Pixel): boolean
+	}
+
+	class LevelController {
+		-level: Level
+		--
+		#removeEmptyBox(box: Box): void
+		#removePixels(pixel: Pixel): boolean
+	}
+
+	class SoundController {
+		-{static} SOUNDS: HashMap<String, Sound>
+		-{static} currentSound: Sound
+		--
+		+{static} playSound(name: String): void
+		+{static} stopSound(): void
+		+{static} loop(): void
+		+{static} updateVolume(): void
+	}
+}
+
+package error {
+	class Failure {
+		-error: Throwable
+	}
+
+	class Success {
+		-result: R
+	}
+
+	abstract class Try {
+		+{static} success(result: R): Success<R>
+		+{static} failure(error: Throwable): Failure<R>
+		+{static} of(block: Callable<R>): Try<R>
+		+isSuccess(): boolean
+		+get(): R
+		+getError(): Throwable
+		+tryCatch(onSuccess: Consumer<R>, onFailure: Consumer<Throwable>): void
+		+map(onSuccess: Function<R,U>): Try<U>
+		+flatMap(onSuccess: Function<R,Try<U>>): Try<U>
+	}
+}
+
+package model {
+	class Ant {
+		-x: double
+		-y: double
+		-targetPixelX: int
+		-targetPixelY: int
+		-state: State
+		--
+		+update(pixelScreenX: double, pixelScreenY: double, holeX: double, holeY: double, speedPxPerSec: double, dt: double): boolean
+	}
+
+	class Bonus {
+		-type: BonusType
+	}
+	
+	class Box {
+		-pixel: Pixel
+		-rest: int
+		-isActive: boolean
+		--
+		+decrementeRest(): void
+	}
+
+	class GameModel {
+		-levels: ArrayList<Level>
+		--
+		+GameModel()
+	}
+
+	class Hole {
+		-collectedCount: int
+		--
+		+incrementCollected(): void
+	}
+
+	class Level {
+		-image: BufferedImage
+		-levelNumber: int
+		-pixels: HashMap<Pixel, Integer>
+		-boxVisible: ArrayList<Box>
+		-boxHidden: ArrayList<Box>
+		-hole: Hole
+  		-ants: List<Ant>
+		--
+		+Level(levelNumber: int)
+		+upgradeNbBoxVisible(): void
+	}
+
+	class Pixel {
+		-bits: int
+		-coordonnees: Coordonnees
+	}
+
+	class Coordonnees {
+		-Coordonnees(x: int, y: int)
+	}
+
+	class Sound {
+		-clip: Clip
+		--
+		+{static} load(attributes: SoundAttributes): Try<Sound>
+		+play(): void
+		+loop(): void
+		+stop(): void
+	}
+}
+
+package utils {
+	abstract class ImageLoader {
+		+{static} load(folder: String, name: String): Try<BufferedImage>
+		+{static} getUrl(imagePath: String): URL
+	}
+
+	abstract class ImagePainter {
+		+{static} drawInCanvas(width: double, height: double, url: URL): Canvas
+		+{static} drawInCanvas(width: double, height: double, bufferedImage: BufferedImage): Canvas
+	}
+
+	abstract class ThemeColors {
+		+{static} isLightColor(color: Color): boolean
+	}
+}
+
+package view {
+	class GameViewJFX {
+		-model: GameModel
+		-controller: GameController
+		-mainStage: Stage
+		--
+		+{static} launch(): void
+		+start(mainStage: Stage): void
+	}
+
+	abstract class HSScene {
+		-view: GameViewJFX
+		--
+		#HSScene(view: GameViewJFX)
+		#createComponents(): void
+		#setupLayout(): void
+		+refresh(): void
+	}
+
+	class LevelScene {
+		-level: Level
+		--
+		+refreshBox(box: Box): void
+		+spawnAnt(box: Box, pixel: Pixel): void
+	}
+}
+
+Box *-- Pixel
+BoxController *-- Box
+BoxController *-- LevelController
+Failure --|> Try
+GameController *-- GameModel
+GameController *-- GameViewJFX
+GameController *-- LevelController
+GameModel o-- Level
+GameViewJFX *-- GameController
+GameViewJFX *-- GameModel
+GameViewJFX ..> HSScene
+HSScene *-- GameViewJFX
+Level o-- Ant
+Level o-- Box
+Level *-- Hole
+Level o-- Pixel
+LevelController *-- Level
+LevelController ..> LevelScene
+LevelScene --|> HSScene
+LevelScene *-- Level
+Pixel +-- Coordonnees
+Success --|> Try
+
+@enduml
